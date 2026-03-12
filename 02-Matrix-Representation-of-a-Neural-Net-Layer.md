@@ -17,7 +17,7 @@ where
 - $W^{(l)}$ is the weight parameter of the layer
 - $b^{(l)}$ is the bias parameter of the layer
 
-For a layer with $n^{(l-1)}$ input neurons and $n^{(l)}$ output neurons, the dimension of the matrices are as follow
+For a layer with $n^{(l-1)}$ input neurons and $n^{(l)}$ output neurons, the dimension of the matrices are as follows:
 
 |Matrix|Dimension|
 |-------|---------|
