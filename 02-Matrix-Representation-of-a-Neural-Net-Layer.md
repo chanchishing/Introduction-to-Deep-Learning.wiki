@@ -1,6 +1,6 @@
 ## Matrix Representation
 
-For a Neural Net layer $l$ that takes its input from its previous layer $l-1$.  We can represent the input, weight/bias parameters and output of the layer using matrix notation as follows:
+For a Neural Net layer $l$ that takes its input from its previous layer $l-1$, we can represent the input, weight/bias parameters and output of the layer using matrix notation as follows:
 
 $$
 z^{(l)}=W^{(l)}a^{(l-1)}+b^{(l)}
@@ -19,13 +19,13 @@ where
 
 For a layer with $n^{(l-1)}$ input neurons and $n^{(l)}$ output neurons, the dimension of the matrices are as follows:
 
-|Matrix|Dimension (single sample)|Dimension (Batch Processing B samples)|
+|Matrix|Dimension (single sample)|Dimension (Batch/GPU Processing B samples)|
 |-------|---------|--|
 |$z^{(l)}$|$n^{(l)} \times 1$|$n^{(l)} \times B$|
-|$b^{(l)}$|$n^{(l)} \times 1$|$n^{(l)} \times B$|
+|$b^{(l)}$|$n^{(l)} \times 1$|$n^{(l)} \times 1$|
 |$W^{(l)}$|$n^{(l)} \times n^{(l-1)}$|$n^{(l)} \times n^{(l-1)}$|
 |$a^{(l-1)}$|$n^{(l-1)} \times 1$|$n^{(l-1)} \times B$|
 |$a^{(l)}$|$n^{(l)} \times 1$|$n^{(l)} \times B$|
 
-
+Note: $b^{(l)}$ is broadcast across all $B$ samples during batch computation.
    
