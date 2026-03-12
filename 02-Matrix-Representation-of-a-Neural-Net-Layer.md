@@ -28,4 +28,7 @@ For a layer with $n^{(l-1)}$ input neurons and $n^{(l)}$ output neurons, the dim
 |$a^{(l)}$|$n^{(l)} \times 1$|$n^{(l)} \times B$|
 
 Note: $b^{(l)}$ is broadcast across all $B$ samples during batch computation.
+
+In general the number of parameter in a Neural Net with $L$ layers, the total number of parameter is:
+
    
