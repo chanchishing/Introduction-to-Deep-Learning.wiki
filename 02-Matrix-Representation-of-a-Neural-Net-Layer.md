@@ -23,9 +23,9 @@ For a layer with $n^{(l-1)}$ input neurons and $n^{(l)}$ output neurons, the dim
 |-------|---------|
 |$z^{(l)}$|$n^{(l)} \times 1$|
 |$b^{(l)}$|$n^{(l)} \times x1$|
-|$W^{(l)}$|$n^{(l)} \times $n^{(l-1)}$|
+|$W^{(l)}$|$n^{(l)} \times n^{(l-1)}$|
 |$a^{(l-1)}$|$n^{(l-1)} \times 1$|
-|$a^{(l)}$|$n^{(l)}$ \times 1$|
+|$a^{(l)}$|$n^{(l)} \times 1$|
 
 
    
