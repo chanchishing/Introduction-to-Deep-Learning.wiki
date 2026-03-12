@@ -47,4 +47,4 @@ $$
 \end{alignat*}
 $$
 
-For ReLU, the gradient will be always 1 when z is greater than zero. I mean we will always learn something when z is is greater than zero.
+For ReLU, the gradient will be always 1 when z is greater than zero. It mean swe will always make some progress in Gradient Descent when z is is greater than zero.
