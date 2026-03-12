@@ -19,13 +19,13 @@ where
 
 For a layer with $n^{(l-1)}$ input neurons and $n^{(l)}$ output neurons, the dimension of the matrices are as follows:
 
-|Matrix|Dimension|
-|-------|---------|
-|$z^{(l)}$|$n^{(l)} \times 1$|
-|$b^{(l)}$|$n^{(l)} \times x1$|
-|$W^{(l)}$|$n^{(l)} \times n^{(l-1)}$|
-|$a^{(l-1)}$|$n^{(l-1)} \times 1$|
-|$a^{(l)}$|$n^{(l)} \times 1$|
+|Matrix|Dimension (single sample)|Dimension (Batch Processing B samples)|
+|-------|---------|--|
+|$z^{(l)}$|$n^{(l)} \times 1$|$n^{(l)} \times B$|
+|$b^{(l)}$|$n^{(l)} \times 1$|$n^{(l)} \times B$|
+|$W^{(l)}$|$n^{(l)} \times n^{(l-1)}$|$n^{(l)} \times n^{(l-1)}$|
+|$a^{(l-1)}$|$n^{(l-1)} \times 1$|$n^{(l-1)} \times B$|
+|$a^{(l)}$|$n^{(l)} \times 1$|$n^{(l)} \times B$|
 
 
    
