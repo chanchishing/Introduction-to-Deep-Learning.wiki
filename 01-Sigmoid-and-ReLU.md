@@ -18,6 +18,20 @@ $$
 
 Sigmoid function is still being used as the activation function for the output layer of binary classification as its output is always between 0 and 1.
 
-## ReLU Function
+## ReLU Function (Rectified Linear Unit)
 
-In later neural network studies, ReLU replaced Sigmoid as activation function in Hidden Layer as in ReLU has a better derivative shape that the would coverage quicker when the input is greater than zero. 
+In later neural network studies, ReLU replaced Sigmoid as activation function in Hidden Layer as in ReLU has a better derivative shape that the would coverage quicker when the input is greater than zero. ReLU is defined as:
+
+
+$$
+\begin{alignat*}{3}
+ReLU(z)& =\max(0,z) && \\
+&=
+    \begin{cases}
+        3x + 5y + z = 3 \\
+        7x - 2y + 4z = 4 \\
+        -6x + 3y + 2z = 2
+    \end{cases}
+&& \\
+\end{alignat*}
+$$
