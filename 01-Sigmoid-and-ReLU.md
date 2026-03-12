@@ -28,10 +28,23 @@ $$
 ReLU(z)& =\max(0,z) && \\
 &=
     \begin{cases}
-        3x + 5y + z = 3 \\
-        7x - 2y + 4z = 4 \\
-        -6x + 3y + 2z = 2
+        0 && z\le 0 \\
+        z && z\gt 0 \\
     \end{cases}
 && \\
 \end{alignat*}
 $$
+
+$$
+\begin{alignat*}{3}
+\dfrac{d}{dz}ReLU(z)
+&=
+    \begin{cases}
+        0 && z\le 0 \\
+        1 && z\gt 0 \\
+    \end{cases}
+&& \\
+\end{alignat*}
+$$
+
+For ReLU, the gradient will be always 1 when z is greater than zero. I mean we will always learn something when z is is greater than zero.
