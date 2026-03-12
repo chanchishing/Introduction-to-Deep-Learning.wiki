@@ -19,7 +19,7 @@ where
 
 For a layer with $n^{(l-1)}$ input neurons and $n^{(l)}$ output neurons, the dimension of the matrices are as follows:
 
-|Matrix|Dimension (single sample)|Dimension (Batch/GPU Processing B samples)|
+|Matrix/Vector|Dimension (single sample)|Dimension (Batch/GPU Processing B samples)|
 |-------|---------|--|
 |$z^{(l)}$|$n^{(l)} \times 1$|$n^{(l)} \times B$|
 |$b^{(l)}$|$n^{(l)} \times 1$|$n^{(l)} \times 1$|
@@ -29,6 +29,12 @@ For a layer with $n^{(l-1)}$ input neurons and $n^{(l)}$ output neurons, the dim
 
 Note: $b^{(l)}$ is broadcast across all $B$ samples during batch computation.
 
-In general the number of parameter in a Neural Net with $L$ layers, the total number of parameter is:
+In general the number of parameter in a Neural Net with $L$ layers, the total number of parameter is the sum of no. of entries in the Weight Matrix and Bias Vector of all layers:
 
+$$
+\begin{alignat*}{3}
+\text{Total Number of Parameters} &= \sum_{l=1}^{L} (n^{(l)} \times n^{(l-1)}) + (n^{(l)} \times 1)&&\\
+&= \sum_{l=1}^{L} (n^{(l)}) \times (n^{(l-1)} + 1) && \\
+\end{alignat*}
+$$
    
