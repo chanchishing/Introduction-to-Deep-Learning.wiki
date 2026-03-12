@@ -5,5 +5,11 @@ The Sigmoid Function $\sigma(z)=\dfrac{1}{1+e^{-z}}$ was traditionally use as th
 Sigmoid is replaced by ReLU function as activation function in Hidden Layer as in ReLU has a better derivative shape that the would coverage quicker when the input is greater than zero.  Sigmoid function is still being used as the activation function for the output layer of binary classification as its ouput is always between 0 and 1.
 
 $$
-$$    
-
+\begin{alignat*}{3}
+\sigma(z) &= \dfrac {1}{1-e^{-z}} &&\\
+\dfrac{d}{dz} \sigma(z)&= \dfrac{d}{dz} \left(\dfrac {1}{1-e^{-z}} \right)&&\\
+                       &= \dfrac{d}{dz} (1-e^{-z})^{-1} &&\\
+                       &= -(1-e^{-z})^{-2} \dfrac{d}{dz} (1-e^{-z}) &&\\
+                       &= -(1-e^{-z})^{-2}~(-e^{-z}) &&\\
+\end{alignat*}
+$$
