@@ -14,5 +14,6 @@ $$
                        &= \dfrac{e^{-z}}{(1-e^{-z})^{2}} &&\\
                        &= \dfrac{1}{(1-e^{-z})}~\dfrac{e^{-z}}{(1-e^{-z})} &&\\
                        &= \sigma(z)~\sigma(z)~e^{-z} &&\\
+                       &= \sigma(z)~(1-\sigma(z)) &&\because \sigma(z)=\dfrac {1}{1-e^{-z}} \Rightarrow \sigma(z)~e^{-z}=(1-\sigma(z))\\
 \end{alignat*}
 $$
