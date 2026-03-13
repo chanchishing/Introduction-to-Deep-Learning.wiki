@@ -56,6 +56,18 @@ $$
 
 The Gradient of BCE is much steeper than that of MSE when the prediction is wrong (e.g $y=1$ but $\widehat{y}$ is close to zero).  This is one of the reasons BCE is preferred over MSE used as Loss Function in Binary Classification.
 
+## Multi-Class Classification Loss - Category Cross Entropy
+
+For Multi-Class Classification, the Loss function is Category Cross Entropy.
+
+$$L_{CCE}=- \dfrac{1}{n} \sum_{i=1}^{n} \sum_{k=1}^{K} y_{i,k}log(\widehat{y}_{i,k})$$
+
+For $K$ classes of one-hot encoded label of $n$ samples.
+
+For the i-th sample of a 3-class classification:
+- one-hot encoded truth label $y_{i}=[0,1,0]$
+- The predicted probability $\widehat{y}_{i}=[0.2,0.7,0.1]$
+- $Loss=-log(0.7)\approx 0.357$
 
 
 
