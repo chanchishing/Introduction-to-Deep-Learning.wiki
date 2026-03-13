@@ -1,6 +1,6 @@
 ## Loss Function
 
-Loss Function ($L$)measures prediction errors. 
+Loss Function ($L$) measures prediction errors. 
 
 $$
 L(y,\widehat{y})=\text{how wrong is $\widehat{y}$ when truth is $y$ ?}
@@ -44,7 +44,8 @@ Where
 - the truth $y_i$ is 1 or 0 act as a indicator variable
 - $\widehat{y}_i$ is the predicted probability of $y_i=1$, it is between 0 and 1.
 
-The Gradient of a single sample is:
+The BCE Gradient (in vector form) is:
+
 $$
-\dfrac{\partial L}{\partial \widehat{y}} = -2 (y-\widehat{y}_i) = 2 (\widehat{y}_i-y)
+\dfrac{\partial L}{\partial \widehat{y}} = y_i \dfrac{1}{\widehat{y}} + (1-y_i) \dfrac{-1}{1-\widehat{y}}
 $$
