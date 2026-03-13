@@ -19,13 +19,13 @@ In order for Gradient Descent to find $W$ and $b$ that minimize the Loss, the Lo
 For Regression Task (predicting continuous values), Mean Squared Error (MSE) is choosed as the Loss Function.
 
 $$
-L_{MSE}=\sum_{i=1}^{n} (y_i-\widehat{y}_i)^2
+L_{MSE}=\dfrac{1}{n} \sum_{i=1}^{n} (y_i-\widehat{y}_i)^2
 $$
 
-The Gradient of $L_{MSE}$ is:
+The MSE Gradient (in vector form) is:
 
 $$
-\dfrac{\partial L}{\partial \widehat{y}} = -2 (y_i-\widehat{y}_i) = 2 (\widehat{y}_i-y_i)
+\dfrac{\partial L}{\partial \widehat{y}} = -2 (y-\widehat{y}) = 2 (\widehat{y}-y)
 $$
 
 if $\widehat{y}_i \gt y_i$ (gradient is +ve), decrease $\widehat{y}_i$
@@ -43,3 +43,8 @@ $$
 Where 
 - the truth $y_i$ is 1 or 0 act as a indicator variable
 - $\widehat{y}_i$ is the predicted probability of $y_i=1$, it is between 0 and 1.
+
+The Gradient of a single sample is:
+$$
+\dfrac{\partial L}{\partial \widehat{y}} = -2 (y-\widehat{y}_i) = 2 (\widehat{y}_i-y)
+$$
