@@ -48,16 +48,15 @@ Where
 The BCE Gradient (in vector form) is:
 
 $$
-\dfrac{\partial L}{\partial \widehat{y}} = -\dfrac{1}{n} \left(y_i \dfrac{\ \ 1\ \ }{\widehat{y}} + (1-y_i) \dfrac{-1}{1-\widehat{y}}\right)
+\begin{alignat*}{3}
+\dfrac{\partial L}{\partial \widehat{y}} &=  -\dfrac{1}{n} \left(y \dfrac{\ \ 1\ \ }{\widehat{y}} + (1-y) \dfrac{-1}{1-\widehat{y}}\right) &&\\
+&= \dfrac{1}{n} \left( (1-y) \dfrac{1}{1-\widehat{y}} - y \dfrac{\ \ 1\ \ }{\widehat{y}} \right)&&\\
+\end{alignat*}
 $$
 
-correct
+The Gradient of BCE is much steeper than that of MSE when the prediction is wrong (e.g $y=1$ but $\widehat{y}$ is close to zero).  This is one of the reasons BCE is preferred over MSE used as Loss Function in Binary Classification.
 
-$$ \frac{\partial l_i}{\partial \widehat{y}_i} = - \left( \frac{y_i}{\widehat{y}_i} - \frac{1-y_i}{1-\widehat{y}_i} \right) $$
 
-$$ \frac{\partial l_i}{\partial \widehat{y}_i} = \frac{1-y_i}{1-\widehat{y}_i} - \frac{y_i}{\widehat{y}_i} $$
-
-$$ \frac{\partial L}{\partial \widehat{y}} = \frac{1}{n} \left( \frac{\widehat{y} - y}{\widehat{y}(1-\widehat{y})} \right) $$
 
 
 
