@@ -31,3 +31,15 @@ $$
 if $\widehat{y}_i \gt y_i$ (gradient is +ve), decrease $\widehat{y}_i$
 
 if $\widehat{y}_i \lt y_i$ (gradient is -ve), increase $\widehat{y}_i$
+
+## Binary Classification Loss - Binary Cross Entrophy
+
+For Binary Classificaiton, the Loss function is Cross Entrophy
+
+$$
+L_{BCE}=-\dfrac{1}{n} \sum_{i=1}^{n} \left( y_i log(\widehat{y}_i) + (1-y_i) log(1-\widehat{y}_i) \right)
+$$
+
+Where 
+- the truth $y_i$ is 1 or 0 act as a indicator variable
+- $\widehat{y}_i$ is the predicted probability of $y_i=1$, it is between 0 and 1.
