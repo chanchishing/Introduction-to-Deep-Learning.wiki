@@ -58,13 +58,11 @@ The Gradient of BCE is much steeper than that of MSE when the prediction is wron
 
 ## Multi-Class Classification Loss - Category Cross Entropy
 
-For Multi-Class Classification, the Loss function is Category Cross Entropy.
+For Multi-Class Classification, the Loss Function is Category Cross Entropy. For a $K$-classes one-hot encoded label $n$ samples dataset the CCE is:
 
 $$L_{CCE}=- \dfrac{1}{n} \sum_{i=1}^{n} \sum_{k=1}^{K} y_{i,k}log(\widehat{y}_{i,k})$$
 
-For $K$ classes of one-hot encoded label of $n$ samples.
-
-For the i-th sample of a 3-class classification:
+For example, if the prediction result of i-th sample of a 3-class classification is :
 - one-hot encoded truth label $y_{i}=[0,1,0]$
 - The predicted probability $\widehat{y}_{i}=[0.2,0.7,0.1]$
 - $Loss=-log(0.7)\approx 0.357$
