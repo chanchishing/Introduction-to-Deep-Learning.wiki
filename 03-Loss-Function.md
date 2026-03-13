@@ -47,5 +47,5 @@ Where
 The BCE Gradient (in vector form) is:
 
 $$
-\dfrac{\partial L}{\partial \widehat{y}} = y_i \dfrac{1}{\widehat{y}} + (1-y_i) \dfrac{-1}{1-\widehat{y}}
+\dfrac{\partial L}{\partial \widehat{y}} = y_i \dfrac{\ \ 1\ \ }{\widehat{y}} + (1-y_i) \dfrac{-1}{1-\widehat{y}}
 $$
