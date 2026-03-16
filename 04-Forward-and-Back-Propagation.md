@@ -14,3 +14,10 @@ $$
 
 **Intuitive Explanation**
 - If a car travels twice as fast as a bicycle and the bicycle is four times as fast as a walking man, then the car travels 2 × 4 = 8 times as fast as the man.
+
+## Applying Chain Rule on Loss Function of Neurons
+
+$$
+L=L(\widehat{y})
+$$
+
