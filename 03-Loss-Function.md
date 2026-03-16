@@ -68,6 +68,12 @@ For example, if the prediction result of i-th sample of a 3-class classification
 - $Loss=-log(0.7)\approx 0.357$
 
 
+The CCE Gradient (in vector form) is:
 
+$$
+\begin{alignat*}{3}
+\dfrac{\partial L}{\partial \widehat{y}} &=  -\dfrac{1}{n} \left(y \dfrac{\ \ 1\ \ }{\widehat{y}}\right) &&\\
+\end{alignat*}
+$$
 
 
