@@ -17,7 +17,22 @@ $$
 
 ## Applying Chain Rule on Loss Function of Neurons
 
+Loss depends on weight through many intermediate steps, we need to find $w$ that minimize $L$ 
+
 $$
-L=L(\widehat{y})
+\begin{alignat*}{3}
+L &= L(\widehat{y}) &&\\
+\widehat{y} &= \sigma(z) && \\
+z &= wx + b && \\
+\end{alignat*}
 $$
 
+Chain Rule helps in tracing how changes in $w$ propagate to $L$:
+
+$$
+\dfrac{\partial  L} {\partial w}= \dfrac{\partial } {\partial} \cdot \dfrac{\partial} {\partial} \cdot \dfrac{\partial} {\partial}
+$$
+
+
+
+   
