@@ -6,7 +6,7 @@ $$
 L(y,\widehat{y})=\text{how wrong is $\widehat{y}$ when truth is $y$ ?}
 $$
 
-In Neural Net, we train the model to find the Weights (and Basis) that minimize the average loss.
+In Neural Net, we train the model to find the Weights (and Biases) that minimize the average loss.
 
 $$
 \min_{W,b} \dfrac{1}{n} \sum_{i=1}^{n} L(y_i,\widehat{y}_i)
@@ -16,7 +16,7 @@ In order for Gradient Descent to find $W$ and $b$ that minimize the Loss, the Lo
 
 ## Regression Loss - Mean Squared Error
 
-For Regression Task (predicting continuous values), Mean Squared Error (MSE) is choosed as the Loss Function.
+For Regression Task (predicting continuous values), Mean Squared Error (MSE) is chosen as the Loss Function.
 
 $$
 L_{MSE}=\dfrac{1}{n} \sum_{i=1}^{n} (y_i-\widehat{y}_i)^2
@@ -56,9 +56,9 @@ $$
 
 The Gradient of BCE is much steeper than that of MSE when the prediction is wrong (e.g $y=1$ but $\widehat{y}$ is close to zero).  This is one of the reasons BCE is preferred over MSE used as Loss Function in Binary Classification.
 
-## Multi-Class Classification Loss - Category Cross Entropy
+## Multi-Class Classification Loss - Categorical Cross Entropy
 
-For Multi-Class Classification, the Loss Function is Category Cross Entropy. For a $K$-classes one-hot encoded label $n$ samples dataset the CCE is:
+For Multi-Class Classification, the Loss Function is Categorical Cross Entropy. For a $K$-classes one-hot encoded label $n$ samples dataset the CCE is:
 
 $$L_{CCE}=- \dfrac{1}{n} \sum_{i=1}^{n} \sum_{k=1}^{K} y_{i,k}log(\widehat{y}_{i,k})$$
 
@@ -68,12 +68,13 @@ For example, if the prediction result of i-th sample of a 3-class classification
 - $Loss=-log(0.7)\approx 0.357$
 
 
-The CCE Gradient (in vector form) is:
+The CCE Gradient (in vector form) is for class $k$ is:
 
 $$
 \begin{alignat*}{3}
-\dfrac{\partial L}{\partial \widehat{y}} &=  -\dfrac{1}{n} \left(y \dfrac{\ \ 1\ \ }{\widehat{y}}\right) &&\\
+\dfrac{\partial L}{\partial \widehat{y}}_k &=  -\dfrac{1}{n} \left(y_k \dfrac{\ \ 1\ \ }{\widehat{y}}_k\right) && \\
 \end{alignat*}
 $$
 
+(Note: $y_k$ is zero for all incorrect classes, the gradient is non-zero only for the true class).
 
