@@ -247,6 +247,51 @@ $$
 > - $\mathbb{1}[\mathbf{z}^{(1)} > 0]$ is the derivative of ReLU. It is a mask of 1s where $z$ was positive, and 0s where $z$ was negative.
 > - Intuitively: If the neuron didn't fire (0 output), it doesn't learn (0 gradient).
 
+
+### Step 4: Gradient through Activation (ReLU)
+
+**Context:**
+In Step 3, we calculated the error at the output of the hidden layer ($\frac{\partial L}{\partial \mathbf{a}^{(1)}}$).
+Now, we need to pass this error through the **ReLU activation function** to get the error at the pre-activation state ($\mathbf{z}^{(1)}$). This is necessary to update the weights $W^{(1)}$ later.
+
+**The Chain Rule Path:**
+The Loss depends on $\mathbf{a}^{(1)}$, and $\mathbf{a}^{(1)}$ depends on $\mathbf{z}^{(1)}$ via the activation function:
+
+$$ \mathbf{a}^{(1)} = \text{ReLU}(\mathbf{z}^{(1)}) $$
+
+Therefore, by the Chain Rule:
+
+$$ \delta^{(1)} = \dfrac{\partial L}{\partial \mathbf{z}^{(1)}} = \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} \cdot \dfrac{\partial \mathbf{a}^{(1)}}{\partial \mathbf{z}^{(1)}} $$
+
+**1. The First Term (Upstream Gradient):**
+We calculated this in Step 3:
+$$ \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} = (W^{(2)})^T \cdot \delta^{(2)} $$
+
+**2. The Second Term (Local Gradient):**
+This is the derivative of the activation function itself. Since $\mathbf{a}^{(1)} = \text{ReLU}(\mathbf{z}^{(1)})$, the derivative is simply:
+$$ \dfrac{\partial \mathbf{a}^{(1)}}{\partial \mathbf{z}^{(1)}} = \sigma'_{\text{ReLU}}(\mathbf{z}^{(1)}) = \begin{cases} 1 & \text{if } z > 0 \\ 0 & \text{if } z \le 0 \end{cases} $$
+*(This is often written as the indicator function $\mathbb{1}[\mathbf{z}^{(1)} > 0]$).*
+
+**3. Combine (Element-wise Multiplication):**
+Unlike the weights (which mix all inputs together via matrix multiplication), the activation function operates on every neuron **independently**.
+*   Neuron 1's activation only depends on Neuron 1's $z$.
+*   Neuron 2's activation only depends on Neuron 2's $z$.
+
+Because there is no "mixing" between neurons here, we use **Element-wise Multiplication** (Hadamard Product, denoted by $\odot$), not Matrix Multiplication.
+
+$$
+\begin{aligned}
+\delta^{(1)} &= \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} \odot \sigma'_{\text{ReLU}}(\mathbf{z}^{(1)}) \\
+&= \left( (W^{(2)})^T \delta^{(2)} \right) \odot \mathbb{1}[\mathbf{z}^{(1)} > 0]
+\end{aligned}
+$$
+
+**Intuition:**
+Think of the ReLU derivative as a **Gate**:
+*   If the neuron fired ($z > 0$), the gate is Open (1). The error flows through unchanged.
+*   If the neuron was dead ($z \le 0$), the gate is Closed (0). The error is killed, and no gradient flows back to update the weights for this specific neuron.
+
+
 ### Step 5: Gradients for Layer 1 Parameters ($W^{(1)}, b^{(1)}$)
 
 Finally, we calculate gradients for the first layer weights. This follows the exact same pattern as Step 2.
