@@ -265,11 +265,14 @@ $$ \delta^{(1)} = \dfrac{\partial L}{\partial \mathbf{z}^{(1)}} = \dfrac{\partia
 
 **1. The First Term (Upstream Gradient):**
 We calculated this in Step 3:
+
 $$ \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} = (W^{(2)})^T \cdot \delta^{(2)} $$
 
 **2. The Second Term (Local Gradient):**
 This is the derivative of the activation function itself. Since $\mathbf{a}^{(1)} = \text{ReLU}(\mathbf{z}^{(1)})$, the derivative is simply:
+
 $$ \dfrac{\partial \mathbf{a}^{(1)}}{\partial \mathbf{z}^{(1)}} = \sigma'_{\text{ReLU}}(\mathbf{z}^{(1)}) = \begin{cases} 1 & \text{if } z > 0 \\ 0 & \text{if } z \le 0 \end{cases} $$
+
 *(This is often written as the indicator function $\mathbb{1}[\mathbf{z}^{(1)} > 0]$).*
 
 **3. Combine (Element-wise Multiplication):**
