@@ -134,31 +134,55 @@ $$
 
 $$ \delta^{(2)} = \widehat{y} - y $$
 
-
 ### Step 2: Gradients for Layer 2 Parameters ($W^{(2)}, b^{(2)}$)
 
-Now we find the gradients to update the weights connecting Layer 1 to Layer 2.
+**Context:**
+Now that we know the error at the output ($\delta^{(2)}$), we need to calculate how much each weight in Matrix $W^{(2)}$ contributed to that error, so we can update them.
+
+We need to find $\dfrac{\partial L}{\partial W^{(2)}}$.
+
+**The Chain Rule Path:**
+The Loss depends on $z^{(2)}$, and $z^{(2)}$ depends on the weights $W^{(2)}$:
+
+$$ \dfrac{\partial L}{\partial W^{(2)}} = \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} \cdot \dfrac{\partial \mathbf{z}^{(2)}}{\partial W^{(2)}} $$
+
+**1. The First Term:**
+We calculated this in Step 1.
+
+$$ \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} = \delta^{(2)} $$
+
+**2. The Second Term:**
+Look at the linear equation: $\mathbf{z}^{(2)} = W^{(2)}\mathbf{a}^{(1)} + \mathbf{b}^{(2)}$.
+The derivative of $z$ with respect to the weight matrix is simply the input vector $\mathbf{a}^{(1)}$.
+
+**3. Combine and Transpose (Matrix Calculus):**
+Mathematically, we are multiplying the error $\delta^{(2)}$ by the input $\mathbf{a}^{(1)}$. However, we must align dimensions to match the shape of the weight matrix $W^{(2)}$.
+
+*   **Goal:** The gradient matrix $\frac{\partial L}{\partial W^{(2)}}$ must have the same shape as $W^{(2)}$: $(n_{out}, n_{hidden})$.
+*   **We have:**
+    *   Error $\delta^{(2)}$ is a **Column Vector** $(n_{out}, 1)$.
+    *   Input $\mathbf{a}^{(1)}$ is a **Column Vector** $(n_{hidden}, 1)$.
+
+To get a Matrix of size $(n_{out}, n_{hidden})$ from two column vectors, we must perform an **Outer Product**. This requires turning the second vector (the input) into a **Row Vector** by transposing it.
 
 $$
 \begin{aligned}
-\dfrac{\partial L}{\partial W^{(2)}} &= \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} \cdot \dfrac{\partial \mathbf{z}^{(2)}}{\partial W^{(2)}} \\
-&= \delta^{(2)} \cdot (\mathbf{a}^{(1)})^T
+\dfrac{\partial L}{\partial W^{(2)}} &= \delta^{(2)} \cdot (\mathbf{a}^{(1)})^T \\
+(n_{out}, n_{hidden}) &= (n_{out}, 1) \cdot (1, n_{hidden})
 \end{aligned}
 $$
 
+**Intuition:**
+Think of it as: `Gradient = Error * Input`.
+*   If the input $\mathbf{a}^{(1)}$ was large (strong signal), the weight contributed more to the error.
+*   If the error $\delta^{(2)}$ is large, the weight needs a larger update.
+*   The Outer Product calculates this "contribution" for every possible pair of (Output Node, Input Node).
+
+**4. Bias Gradient:**
+For the bias $b^{(2)}$, the input is effectively always 1. So the gradient is simply the error itself:
+
 $$ \dfrac{\partial L}{\partial \mathbf{b}^{(2)}} = \delta^{(2)} $$
 
-> **Why the Transpose?**
-> In Vector Calculus, we must match dimensions.
-> - $\delta^{(2)}$ is a column vector of shape $(n_{out}, 1)$.
-> - $\mathbf{a}^{(1)}$ is the input from the previous layer, shape $(n_{hidden}, 1)$.
-> - $W^{(2)}$ is a matrix of shape $(n_{out}, n_{hidden})$.
->
-> To get a matrix of the same shape as $W^{(2)}$, we perform an **Outer Product**:
-
-> $$ (\text{col vector}) \times (\text{row vector}) = \text{Matrix} $$
-
-> Therefore, we take $\delta^{(2)} \times (\mathbf{a}^{(1)})^T$.
 
 ### Step 3: Propagate Gradient to Hidden Layer (Layer 1 Error)
 
