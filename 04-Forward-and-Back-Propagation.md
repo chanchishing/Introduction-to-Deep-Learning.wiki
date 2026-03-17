@@ -39,7 +39,7 @@ $$
 \begin{alignat*}{3}
 z &= wx + b && \Rightarrow \dfrac{\partial z} {\partial w}=x\\
 a &= \sigma(z) = \dfrac{1}{1+e^{-z}}&& \Rightarrow \dfrac{\partial a} {\partial z}=\sigma(z)(1-\sigma(z))=a(1-a)\\
-L &= -[y~\log(a)+(1-y)~\log(1-a)] &&\Rightarrow \dfrac{\partial L} {\partial a}=-\dfrac{y}{a} \dfrac{(1-y)}{(1-a)}\\
+L &= -[y~\log(a)+(1-y)~\log(1-a)] &&\Rightarrow \dfrac{\partial L} {\partial a}=-\dfrac{y}{a} + \dfrac{(1-y)}{(1-a)}\\
 \end{alignat*}
 $$
 
@@ -51,7 +51,7 @@ $$
 $$
 \begin{alignat*}{3}
 \therefore \dfrac{\partial  L} {\partial w}& = \dfrac{\partial L} {\partial a} \cdot \dfrac{\partial a} {\partial z} \cdot \dfrac{\partial z} {\partial w} &&\\
-&=\left(-\dfrac{y}{a} \dfrac{(1-y)}{(1-a)} \right) \cdot a(1-a) \cdot x && \\
+&=\left(-\dfrac{y}{a} + \dfrac{(1-y)}{(1-a)} \right) \cdot a(1-a) \cdot x && \\
 &=(a-y) \cdot x && \\
 \end{alignat*}
 $$
