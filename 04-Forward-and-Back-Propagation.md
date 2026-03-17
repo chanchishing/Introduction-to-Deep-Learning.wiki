@@ -103,20 +103,6 @@ We calculate gradients starting from the Loss and moving backward to the input. 
 
 ### Step 1: Gradient at Output (Layer 2 Error)
 
-We need the derivative of Loss w.r.t the raw output score $\mathbf{z}^{(2)}$.
-
-$$ \delta^{(2)} = \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} = \widehat{y} - y $$
-
-> **Math Gap: Why is it just subtraction?**
-> This combines the derivative of BCE Loss and the Sigmoid activation (Chain Rule):
-
-> $$ \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} = \dfrac{\partial L}{\partial \widehat{y}} \cdot \dfrac{\partial \widehat{y}}{\partial \mathbf{z}^{(2)}} $$
-
-> From previous sections, we know this simplifies to $(\widehat{y} - y)$.
-
-
-### Step 1: Gradient at Output (Layer 2 Error)
-
 We need the derivative of Loss w.r.t the raw output score $\mathbf{z}^{(2)}$. We apply the Chain Rule:
 
 $$ \delta^{(2)} = \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} = \dfrac{\partial L}{\partial \widehat{y}} \cdot \dfrac{\partial \widehat{y}}{\partial \mathbf{z}^{(2)}} $$
@@ -125,10 +111,12 @@ To solve this, we derive the two parts separately and multiply them:
 
 **1. Derivative of BCE Loss w.r.t Prediction ($\widehat{y}$):**
 From the definition of Binary Cross Entropy:
+
 $$ \dfrac{\partial L}{\partial \widehat{y}} = -\dfrac{y}{\widehat{y}} + \dfrac{1-y}{1-\widehat{y}} = \dfrac{\widehat{y} - y}{\widehat{y}(1-\widehat{y})} $$
 
 **2. Derivative of Sigmoid Activation w.r.t Logit ($z$):**
 From the definition of Sigmoid:
+
 $$ \dfrac{\partial \widehat{y}}{\partial \mathbf{z}^{(2)}} = \sigma'(\mathbf{z}^{(2)}) = \widehat{y}(1-\widehat{y}) $$
 
 **3. Combine them (The Cancellation):**
@@ -143,13 +131,8 @@ $$
 $$
 
 **Result:**
+
 $$ \delta^{(2)} = \widehat{y} - y $$
-
-
-
-
-
-
 
 
 ### Step 2: Gradients for Layer 2 Parameters ($W^{(2)}, b^{(2)}$)
@@ -172,6 +155,7 @@ $$ \dfrac{\partial L}{\partial \mathbf{b}^{(2)}} = \delta^{(2)} $$
 > - $W^{(2)}$ is a matrix of shape $(n_{out}, n_{hidden})$.
 >
 > To get a matrix of the same shape as $W^{(2)}$, we perform an **Outer Product**:
+
 > $$ (\text{col vector}) \times (\text{row vector}) = \text{Matrix} $$
 > Therefore, we take $\delta^{(2)} \times (\mathbf{a}^{(1)})^T$.
 
