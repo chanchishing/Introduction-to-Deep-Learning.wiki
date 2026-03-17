@@ -38,8 +38,8 @@ For example, a neuron with sigmoid and binary cross-entropy
 $$
 \begin{alignat*}{3}
 z &= wx + b && \Rightarrow \dfrac{\partial z} {\partial w}=x\\
-a &= \sigma(z) = \dfrac{1}{1+e^-z}&& \\
-L &= -[y~\log(a)+(1-y)~\log(1-a)] &&\\
+a &= \sigma(z) = \dfrac{1}{1+e^{-z}}&& \Rightarrow \dfrac{\partial a} {\partial z}=\sigma(z)(1-\sigma(z))=a(1-a)\\
+L &= -[y~\log(a)+(1-y)~\log(1-a)] &&\Rightarrow \dfrac{\partial L} {\partial a}=-\dfrac{y}{a} \dfrac{1-y}{1-a}\\
 \end{alignat*}
 $$
 
