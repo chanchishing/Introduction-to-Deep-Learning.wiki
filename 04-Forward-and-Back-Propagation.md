@@ -61,5 +61,124 @@ $$
 
 
 
+-------------
+# 2-Layer Neural Network: Forward & Backward Propagation
 
+This section details the math for a simple 2-layer Neural Network used for Binary Classification.
+- **Layer 1 (Hidden):** Uses ReLU activation.
+- **Layer 2 (Output):** Uses Sigmoid activation.
+- **Loss:** Binary Cross Entropy.
+
+## 1. The Forward Pass (Prediction)
+
+We compute the activations layer by layer.
+
+**Layer 1 (Hidden):**
+$$
+\begin{aligned}
+\mathbf{z}^{(1)} &= W^{(1)}\mathbf{x} + \mathbf{b}^{(1)} \\
+\mathbf{a}^{(1)} &= \text{ReLU}(\mathbf{z}^{(1)})
+\end{aligned}
+$$
+
+**Layer 2 (Output):**
+$$
+\begin{aligned}
+\mathbf{z}^{(2)} &= W^{(2)}\mathbf{a}^{(1)} + \mathbf{b}^{(2)} \\
+\widehat{y} = \mathbf{a}^{(2)} &= \sigma(\mathbf{z}^{(2)})
+\end{aligned}
+$$
+
+**Loss Calculation:**
+$$ L = -\left[ y \log(\widehat{y}) + (1-y) \log(1-\widehat{y}) \right] $$
+
+---
+
+## 2. The Backward Pass (Gradient Calculation)
+
+We calculate gradients starting from the Loss and moving backward to the input. We use the Chain Rule recursively.
+
+### Step 1: Gradient at Output (Layer 2 Error)
+
+We need the derivative of Loss w.r.t the raw output score $\mathbf{z}^{(2)}$.
+
+$$ \delta^{(2)} = \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} = \widehat{y} - y $$
+
+> **Math Gap: Why is it just subtraction?**
+> This combines the derivative of BCE Loss and the Sigmoid activation (Chain Rule):
+> $$ \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} = \dfrac{\partial L}{\partial \widehat{y}} \cdot \dfrac{\partial \widehat{y}}{\partial \mathbf{z}^{(2)}} $$
+> From previous sections, we know this simplifies to $(\widehat{y} - y)$.
+
+### Step 2: Gradients for Layer 2 Parameters ($W^{(2)}, b^{(2)}$)
+
+Now we find the gradients to update the weights connecting Layer 1 to Layer 2.
+
+$$
+\begin{aligned}
+\dfrac{\partial L}{\partial W^{(2)}} &= \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} \cdot \dfrac{\partial \mathbf{z}^{(2)}}{\partial W^{(2)}} \\
+&= \delta^{(2)} \cdot (\mathbf{a}^{(1)})^T
+\end{aligned}
+$$
+
+$$ \dfrac{\partial L}{\partial \mathbf{b}^{(2)}} = \delta^{(2)} $$
+
+> **Math Gap: Why the Transpose?**
+> In Vector Calculus, we must match dimensions.
+> - $\delta^{(2)}$ is a column vector of shape $(n_{out}, 1)$.
+> - $\mathbf{a}^{(1)}$ is the input from the previous layer, shape $(n_{hidden}, 1)$.
+> - $W^{(2)}$ is a matrix of shape $(n_{out}, n_{hidden})$.
+>
+> To get a matrix of the same shape as $W^{(2)}$, we perform an **Outer Product**:
+> $$ (\text{col vector}) \times (\text{row vector}) = \text{Matrix} $$
+> Therefore, we take $\delta^{(2)} \times (\mathbf{a}^{(1)})^T$.
+
+### Step 3: Propagate Gradient to Hidden Layer (Layer 1 Error)
+
+We need to pass the error *through* the weights $W^{(2)}$ back to Layer 1.
+
+$$ \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} = (W^{(2)})^T \cdot \delta^{(2)} $$
+
+> **Math Gap: Why Transpose $W$?**
+> Looking at the forward pass: $\mathbf{z}^{(2)} = W^{(2)}\mathbf{a}^{(1)}$.
+> When taking the derivative w.r.t $\mathbf{a}^{(1)}$, the weight matrix $W^{(2)}$ is involved.
+> Since we are backpropagating a vector error $\delta^{(2)}$ backwards to get a vector error for $\mathbf{a}^{(1)}$, we multiply by the transpose of the weight matrix to align dimensions correctly.
+
+### Step 4: Gradient through Activation (ReLU)
+
+Now we move from $\mathbf{a}^{(1)}$ (post-activation) to $\mathbf{z}^{(1)}$ (pre-activation).
+
+$$
+\begin{aligned}
+\delta^{(1)} = \dfrac{\partial L}{\partial \mathbf{z}^{(1)}} &= \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} \odot \sigma'_{\text{ReLU}}(\mathbf{z}^{(1)}) \\
+&= \left( (W^{(2)})^T \delta^{(2)} \right) \odot \mathbb{1}[\mathbf{z}^{(1)} > 0]
+\end{aligned}
+$$
+
+> **Math Notation:**
+> - $\odot$ represents **Element-wise multiplication** (Hadamard product).
+> - $\mathbb{1}[\mathbf{z}^{(1)} > 0]$ is the derivative of ReLU. It is a mask of 1s where $z$ was positive, and 0s where $z$ was negative.
+> - Intuitively: If the neuron didn't fire (0 output), it doesn't learn (0 gradient).
+
+### Step 5: Gradients for Layer 1 Parameters ($W^{(1)}, b^{(1)}$)
+
+Finally, we calculate gradients for the first layer weights. This follows the exact same pattern as Step 2.
+
+$$
+\begin{aligned}
+\dfrac{\partial L}{\partial W^{(1)}} &= \delta^{(1)} \cdot (\mathbf{x})^T \\
+\dfrac{\partial L}{\partial \mathbf{b}^{(1)}} &= \delta^{(1)}
+\end{aligned}
+$$
+
+## Summary Algorithm (General Form)
+
+For any layer $l$:
+
+1.  **Compute Error term ($\delta^{(l)}$):**
+    *   Output Layer: $\widehat{y} - y$
+    *   Hidden Layer: $(W^{(l+1)})^T \delta^{(l+1)} \odot \sigma'(\mathbf{z}^{(l)})$
+2.  **Compute Weight Gradient:**
+    *   $\delta^{(l)} \cdot (\mathbf{a}^{(l-1)})^T$
+3.  **Compute Bias Gradient:**
+    *   $\delta^{(l)}$
 
