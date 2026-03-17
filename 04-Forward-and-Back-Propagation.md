@@ -148,7 +148,7 @@ $$
 
 $$ \dfrac{\partial L}{\partial \mathbf{b}^{(2)}} = \delta^{(2)} $$
 
-> **Math Gap: Why the Transpose?**
+> **Why the Transpose?**
 > In Vector Calculus, we must match dimensions.
 > - $\delta^{(2)}$ is a column vector of shape $(n_{out}, 1)$.
 > - $\mathbf{a}^{(1)}$ is the input from the previous layer, shape $(n_{hidden}, 1)$.
@@ -157,6 +157,7 @@ $$ \dfrac{\partial L}{\partial \mathbf{b}^{(2)}} = \delta^{(2)} $$
 > To get a matrix of the same shape as $W^{(2)}$, we perform an **Outer Product**:
 
 > $$ (\text{col vector}) \times (\text{row vector}) = \text{Matrix} $$
+
 > Therefore, we take $\delta^{(2)} \times (\mathbf{a}^{(1)})^T$.
 
 ### Step 3: Propagate Gradient to Hidden Layer (Layer 1 Error)
