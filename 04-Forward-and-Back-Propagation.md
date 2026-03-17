@@ -43,3 +43,5 @@ L &= -[y~\log(a)+(1-y)~\log(1-a)] &&\Rightarrow \dfrac{\partial L} {\partial a}=
 \end{alignat*}
 $$
 
+- Details of $\dfrac{\partial a} {\partial z}$ [see here](https://github.com/chanchishing/Introduction-to-Deep-Learning/wiki/03-Loss-Function#binary-classification-loss---binary-cross-entropy)
+- Details of $\dfrac{\partial L} {\partial a}$ [see here](https://github.com/chanchishing/Introduction-to-Deep-Learning/wiki/03-Loss-Function#binary-classification-loss---binary-cross-entropy)
