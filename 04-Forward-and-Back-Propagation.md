@@ -46,3 +46,10 @@ $$
 - Deriviation of $\dfrac{\partial a} {\partial z}$ [see here](https://github.com/chanchishing/Introduction-to-Deep-Learning/wiki/01-Sigmoid,-ReLU-and-Softmax#sigmoid-function)
 
 - Derivation of $\dfrac{\partial L} {\partial a}$ [see here](https://github.com/chanchishing/Introduction-to-Deep-Learning/wiki/03-Loss-Function#binary-classification-loss---binary-cross-entropy)
+
+$$
+\begin{alignat*}{3}
+\dfrac{\partial  L} {\partial w}& = \dfrac{\partial L} {\partial a} \cdot \dfrac{\partial a} {\partial z} \cdot \dfrac{\partial z} {\partial w} &&\\
+&=-\dfrac{y}{a} \dfrac{1-y}{1-a} a(1-a) x
+\end{alignat*}
+$$
