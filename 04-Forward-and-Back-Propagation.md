@@ -33,23 +33,27 @@ $$
 \dfrac{\partial  L} {\partial w}= \dfrac{\partial L} {\partial a} \cdot \dfrac{\partial a} {\partial z} \cdot \dfrac{\partial z} {\partial w}
 $$
 
-For example, a neuron with sigmoid and binary cross-entropy
+For example, a neuron with input $x$, weight $w$, activation is sigmoid and the Loss in Binary Cross Entropy is:
 
 $$
 \begin{alignat*}{3}
 z &= wx + b && \Rightarrow \dfrac{\partial z} {\partial w}=x\\
 a &= \sigma(z) = \dfrac{1}{1+e^{-z}}&& \Rightarrow \dfrac{\partial a} {\partial z}=\sigma(z)(1-\sigma(z))=a(1-a)\\
-L &= -[y~\log(a)+(1-y)~\log(1-a)] &&\Rightarrow \dfrac{\partial L} {\partial a}=-\dfrac{y}{a} \dfrac{1-y}{1-a}\\
+L &= -[y~\log(a)+(1-y)~\log(1-a)] &&\Rightarrow \dfrac{\partial L} {\partial a}=-\dfrac{y}{a} \dfrac{(1-y)}{(1-a)}\\
 \end{alignat*}
 $$
 
-- Deriviation of $\dfrac{\partial a} {\partial z}$ [see here](https://github.com/chanchishing/Introduction-to-Deep-Learning/wiki/01-Sigmoid,-ReLU-and-Softmax#sigmoid-function)
+
+- Derivation of $\dfrac{\partial a} {\partial z}$ [see here](https://github.com/chanchishing/Introduction-to-Deep-Learning/wiki/01-Sigmoid,-ReLU-and-Softmax#sigmoid-function)
 
 - Derivation of $\dfrac{\partial L} {\partial a}$ [see here](https://github.com/chanchishing/Introduction-to-Deep-Learning/wiki/03-Loss-Function#binary-classification-loss---binary-cross-entropy)
 
 $$
 \begin{alignat*}{3}
-\dfrac{\partial  L} {\partial w}& = \dfrac{\partial L} {\partial a} \cdot \dfrac{\partial a} {\partial z} \cdot \dfrac{\partial z} {\partial w} &&\\
-&=-\dfrac{y}{a} \dfrac{1-y}{1-a} a(1-a) x
+\therefore \dfrac{\partial  L} {\partial w}& = \dfrac{\partial L} {\partial a} \cdot \dfrac{\partial a} {\partial z} \cdot \dfrac{\partial z} {\partial w} &&\\
+&=\left(-\dfrac{y}{a} \dfrac{(1-y)}{(1-a)} \right) \cdot a(1-a) \cdot x && \\
+&=(a-y) \cdot x && \\
 \end{alignat*}
 $$
+
+We can calculate $a$ from $w$ and $x$ than find $L$ (Forward Propagation), then find the gradient $\dfrac{\partial  L} {\partial w}$ from $L$ to input $x$ (Backward Propagation)
