@@ -57,7 +57,7 @@ $$
 $$
 
 - **Forward Propagation:** Calculate $z$, then $a$, then Loss $L$.
-- **Backward Propagation:** Calculate the gradient from $a$ and truth label $y$, $\frac{\partial L}{\partial w} = (a-y)x$.
+- **Back Propagation:** Calculate the gradient from $a$ and truth label $y$, $\frac{\partial L}{\partial w} = (a-y)x$.
 
 
 
