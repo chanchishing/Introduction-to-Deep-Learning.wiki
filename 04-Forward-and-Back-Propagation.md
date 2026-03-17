@@ -74,6 +74,7 @@ This section details the math for a simple 2-layer Neural Network used for Binar
 We compute the activations layer by layer.
 
 **Layer 1 (Hidden):**
+
 $$
 \begin{aligned}
 \mathbf{z}^{(1)} &= W^{(1)}\mathbf{x} + \mathbf{b}^{(1)} \\
@@ -82,6 +83,7 @@ $$
 $$
 
 **Layer 2 (Output):**
+
 $$
 \begin{aligned}
 \mathbf{z}^{(2)} &= W^{(2)}\mathbf{a}^{(1)} + \mathbf{b}^{(2)} \\
@@ -90,6 +92,7 @@ $$
 $$
 
 **Loss Calculation:**
+
 $$ L = -\left[ y \log(\widehat{y}) + (1-y) \log(1-\widehat{y}) \right] $$
 
 ---
@@ -106,7 +109,9 @@ $$ \delta^{(2)} = \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} = \widehat{y} - 
 
 > **Math Gap: Why is it just subtraction?**
 > This combines the derivative of BCE Loss and the Sigmoid activation (Chain Rule):
+
 > $$ \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} = \dfrac{\partial L}{\partial \widehat{y}} \cdot \dfrac{\partial \widehat{y}}{\partial \mathbf{z}^{(2)}} $$
+
 > From previous sections, we know this simplifies to $(\widehat{y} - y)$.
 
 ### Step 2: Gradients for Layer 2 Parameters ($W^{(2)}, b^{(2)}$)
