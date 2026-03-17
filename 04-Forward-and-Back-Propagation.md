@@ -162,17 +162,6 @@ $$ \dfrac{\partial L}{\partial \mathbf{b}^{(2)}} = \delta^{(2)} $$
 
 ### Step 3: Propagate Gradient to Hidden Layer (Layer 1 Error)
 
-We need to pass the error *through* the weights $W^{(2)}$ back to Layer 1.
-
-$$ \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} = (W^{(2)})^T \cdot \delta^{(2)} $$
-
-> **Math Gap: Why Transpose $W$?**
-> Looking at the forward pass: $\mathbf{z}^{(2)} = W^{(2)}\mathbf{a}^{(1)}$.
-> When taking the derivative w.r.t $\mathbf{a}^{(1)}$, the weight matrix $W^{(2)}$ is involved.
-> Since we are backpropagating a vector error $\delta^{(2)}$ backwards to get a vector error for $\mathbf{a}^{(1)}$, we multiply by the transpose of the weight matrix to align dimensions correctly.
-
-### Step 3: Propagate Gradient to Hidden Layer (Layer 1 Error)
-
 **Context:**
 In Step 1, we calculated the error at the output ($\delta^{(2)}$). Now, we need to send this error **backwards** to the hidden layer so we can update Layer 1's weights later.
 
@@ -185,13 +174,16 @@ $$ \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} = \dfrac{\partial L}{\partial \
 
 **1. The First Term:**
 We already calculated this in Step 1.
+
 $$ \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} = \delta^{(2)} $$
 
 **2. The Second Term:**
 Look at the linear equation for Layer 2:
+
 $$ \mathbf{z}^{(2)} = W^{(2)}\mathbf{a}^{(1)} + \mathbf{b}^{(2)} $$
 
 To find the derivative w.r.t $\mathbf{a}^{(1)}$, we treat $W^{(2)}$ as a constant coefficient:
+
 $$ \dfrac{\partial \mathbf{z}^{(2)}}{\partial \mathbf{a}^{(1)}} = W^{(2)} $$
 
 **3. Combine and Transpose (Matrix Calculus):**
