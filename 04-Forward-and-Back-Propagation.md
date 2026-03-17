@@ -56,4 +56,10 @@ $$
 \end{alignat*}
 $$
 
-We can calculate $a$ from $w$ and $x$ than find $L$ (Forward Propagation), then find the gradient $\dfrac{\partial  L} {\partial w}$ from $L$ and the true label $y$ (Backward Propagation)
+- **Forward Propagation:** Calculate $z$, then $a$, then Loss $L$.
+- **Backward Propagation:** Calculate the gradient from $a$ and truth label $y$, $\frac{\partial L}{\partial w} = (a-y)x$.
+
+
+
+
+
