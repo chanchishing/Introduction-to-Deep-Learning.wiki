@@ -171,6 +171,50 @@ $$ \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} = (W^{(2)})^T \cdot \delta^{(2)
 > When taking the derivative w.r.t $\mathbf{a}^{(1)}$, the weight matrix $W^{(2)}$ is involved.
 > Since we are backpropagating a vector error $\delta^{(2)}$ backwards to get a vector error for $\mathbf{a}^{(1)}$, we multiply by the transpose of the weight matrix to align dimensions correctly.
 
+### Step 3: Propagate Gradient to Hidden Layer (Layer 1 Error)
+
+**Context:**
+In Step 1, we calculated the error at the output ($\delta^{(2)}$). Now, we need to send this error **backwards** to the hidden layer so we can update Layer 1's weights later.
+
+We need to find $\dfrac{\partial L}{\partial \mathbf{a}^{(1)}}$.
+
+**The Chain Rule Path:**
+The Loss $L$ depends on $z^{(2)}$, and $z^{(2)}$ depends on $\mathbf{a}^{(1)}$:
+
+$$ \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} = \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} \cdot \dfrac{\partial \mathbf{z}^{(2)}}{\partial \mathbf{a}^{(1)}} $$
+
+**1. The First Term:**
+We already calculated this in Step 1.
+$$ \dfrac{\partial L}{\partial \mathbf{z}^{(2)}} = \delta^{(2)} $$
+
+**2. The Second Term:**
+Look at the linear equation for Layer 2:
+$$ \mathbf{z}^{(2)} = W^{(2)}\mathbf{a}^{(1)} + \mathbf{b}^{(2)} $$
+
+To find the derivative w.r.t $\mathbf{a}^{(1)}$, we treat $W^{(2)}$ as a constant coefficient:
+$$ \dfrac{\partial \mathbf{z}^{(2)}}{\partial \mathbf{a}^{(1)}} = W^{(2)} $$
+
+**3. Combine and Transpose (Matrix Calculus):**
+Mathematically, we multiply $\delta^{(2)}$ by $W^{(2)}$. However, we must align the dimensions for the matrix multiplication to work.
+
+*   $\delta^{(2)}$ is size $(n_{out}, 1)$.
+*   $W^{(2)}$ is size $(n_{out}, n_{hidden})$.
+*   We need the result $\frac{\partial L}{\partial \mathbf{a}^{(1)}}$ to match the size of $\mathbf{a}^{(1)}$, which is $(n_{hidden}, 1)$.
+
+To achieve this shape, we must use the **Transpose** of the Weight matrix:
+
+$$
+\begin{aligned}
+\dfrac{\partial L}{\partial \mathbf{a}^{(1)}} &= (W^{(2)})^T \cdot \delta^{(2)} \\
+(n_{hidden}, 1) &= (n_{hidden}, n_{out}) \cdot (n_{out}, 1)
+\end{aligned}
+$$
+
+**Intuition:**
+The error $\delta^{(2)}$ flows backward through the weights. The transpose $(W^{(2)})^T$ effectively "distributes" the error from the output neurons back to the hidden neurons that contributed to them.
+
+
+
 ### Step 4: Gradient through Activation (ReLU)
 
 Now we move from $\mathbf{a}^{(1)}$ (post-activation) to $\mathbf{z}^{(1)}$ (pre-activation).
