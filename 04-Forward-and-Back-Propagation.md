@@ -229,25 +229,6 @@ $$
 **Intuition:**
 The error $\delta^{(2)}$ flows backward through the weights. The transpose $(W^{(2)})^T$ effectively "distributes" the error from the output neurons back to the hidden neurons that contributed to them.
 
-
-
-### Step 4: Gradient through Activation (ReLU)
-
-Now we move from $\mathbf{a}^{(1)}$ (post-activation) to $\mathbf{z}^{(1)}$ (pre-activation).
-
-$$
-\begin{aligned}
-\delta^{(1)} = \dfrac{\partial L}{\partial \mathbf{z}^{(1)}} &= \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} \odot \sigma'_{\text{ReLU}}(\mathbf{z}^{(1)}) \\
-&= \left( (W^{(2)})^T \delta^{(2)} \right) \odot \mathbb{1}[\mathbf{z}^{(1)} > 0]
-\end{aligned}
-$$
-
-> **Math Notation:**
-> - $\odot$ represents **Element-wise multiplication** (Hadamard product).
-> - $\mathbb{1}[\mathbf{z}^{(1)} > 0]$ is the derivative of ReLU. It is a mask of 1s where $z$ was positive, and 0s where $z$ was negative.
-> - Intuitively: If the neuron didn't fire (0 output), it doesn't learn (0 gradient).
-
-
 ### Step 4: Gradient through Activation (ReLU)
 
 **Context:**
@@ -271,9 +252,16 @@ $$ \dfrac{\partial L}{\partial \mathbf{a}^{(1)}} = (W^{(2)})^T \cdot \delta^{(2)
 **2. The Second Term (Local Gradient):**
 This is the derivative of the activation function itself. Since $\mathbf{a}^{(1)} = \text{ReLU}(\mathbf{z}^{(1)})$, the derivative is simply:
 
-$$ \dfrac{\partial \mathbf{a}^{(1)}}{\partial \mathbf{z}^{(1)}} = \sigma'_{\text{ReLU}}(\mathbf{z}^{(1)}) = \begin{cases} 1 & \text{if } z > 0 \\ 0 & \text{if } z \le 0 \end{cases} $$
+$$
+\begin{aligned}
+\dfrac{\partial \mathbf{a}^{(1)}}{\partial \mathbf{z}^{(1)}} &= \sigma'_{\text{ReLU}}(\mathbf{z}^{(1)}) &&\\
+&= \begin{cases} 1 & \text{if } z > 0 \\ 
+                 0 & \text{if } z \le 0 
+   \end{cases}
+\end{aligned}
+$$
 
-*(This is often written as the indicator function $\mathbb{1}[\mathbf{z}^{(1)} > 0]$).*
+(This is often written as the indicator function $\mathbb{1}[\mathbf{z}^{(1)} > 0]$ ).
 
 **3. Combine (Element-wise Multiplication):**
 Unlike the weights (which mix all inputs together via matrix multiplication), the activation function operates on every neuron **independently**.
