@@ -56,4 +56,4 @@ $$
 \end{alignat*}
 $$
 
-We can calculate $a$ from $w$ and $x$ than find $L$ (Forward Propagation), then find the gradient $\dfrac{\partial  L} {\partial w}$ from $L$ to input $x$ (Backward Propagation)
+We can calculate $a$ from $w$ and $x$ than find $L$ (Forward Propagation), then find the gradient $\dfrac{\partial  L} {\partial w}$ from $L$ and the true label $y$ (Backward Propagation)
