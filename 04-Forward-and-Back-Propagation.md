@@ -15,14 +15,14 @@ $$
 **Intuitive Explanation**
 - If a car travels twice as fast as a bicycle and the bicycle is four times as fast as a walking man, then the car travels 2 × 4 = 8 times as fast as the man.
 
-## Applying Chain Rule on Loss Function of Neurons
+## Applying Chain Rule to a single Neuron
 
 Loss depends on weight through many intermediate steps, we need to find $w$ that minimize $L$ 
 
 $$
 \begin{alignat*}{3}
-L &= L(\widehat{y}) &&\\
-\widehat{y} &= \sigma(z) && \\
+L &= L(a) &&\\
+a &= \sigma(z) && \\
 z &= wx + b && \\
 \end{alignat*}
 $$
@@ -30,9 +30,17 @@ $$
 Chain Rule helps in tracing how changes in $w$ propagate to $L$:
 
 $$
-\dfrac{\partial  L} {\partial w}= \dfrac{\partial } {\partial} \cdot \dfrac{\partial} {\partial} \cdot \dfrac{\partial} {\partial}
+\dfrac{\partial  L} {\partial w}= \dfrac{\partial L} {\partial a} \cdot \dfrac{\partial a} {\partial z} \cdot \dfrac{\partial z} {\partial w}
 $$
 
+For example, a neuron with sigmoid and binary cross-entropy
 
+$$
+\begin{alignat*}{3}
+z &= wx + b && \Rightarrow \dfrac{\partial z} {\partial w}=x\\
+a &= \sigma(z) = \dfrac{1}{1+e^-z}&& \\
+L &= -[y~\log(a)+(1-y)~\log(1-a)] &&\\
+\end{alignat*}
+$$
 
    
