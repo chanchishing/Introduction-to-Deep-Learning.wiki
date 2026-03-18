@@ -19,3 +19,13 @@ Mini-batch Gradient Descent is a intermediate between Full-batch Gradient Descen
 $$
 w \leftarrow w - \alpha \dfrac{1}{B} \sum_{i \in batch} \nabla L_i
 $$
+
+### Momentum
+
+$$
+v_t=\beta v_{t-1} +\nabla L(w_t)
+$$
+
+$$
+w_{t+1}=w_t - \alpha v_t
+$$
