@@ -22,7 +22,7 @@ $$
 
 ### Momentum
 
-In Gradient Descent with Momentum, instead of stepping proportionally to the current gradient, we accumulate gradients over the last epoch using the momentum coefficient $\beta$ (typically $0.9$) to calculate velocity $v$.  Adding Momentum has the advantage that the descent will less likely to oscillate in shallow gradient as there is a higher tendency to travel in the same direction of the last epochs.
+In Gradient Descent with Momentum, instead of stepping proportionally to the current gradient, we accumulate gradients using the momentum coefficient $\beta$ (typically $0.9$) to calculate velocity $v$.  Adding Momentum has the advantage that the descent will less likely to oscillate in shallow gradient as there is a higher tendency to travel in the same direction of the last step.
 
 $$
 v_t=\beta v_{t-1} +\nabla L(w_t)
