@@ -100,7 +100,9 @@ Note: Some research shown SGD+Momentum sometimes find better minima (especially 
 In empirical practice suggest linear scaling of batch size and learning rate (if batch size not large). If multiply batch size by $k$, multiply learning rate by $k$.
 
 If Loss does not decrease, try larger learning rate
+
 If Loss oscillate, decrease learning rate
-If training slow, increase batch size
+
+If training is slow, increase batch size
 
 
