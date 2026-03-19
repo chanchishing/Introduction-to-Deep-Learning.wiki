@@ -1,20 +1,20 @@
 ### Full-Batch Gradient Descent
 
-Full-Batch Gradient Descent uses the entire data set for each gradient update, it is accurate but slow as gradient of all data points is calculated 
+Full-Batch Gradient Descent uses the entire data set for each gradient update in a single epoch (a single run of all data points), it is accurate but slow as we need to wait gradient of all data points is calculated to update weights. 
 
 $$
 w \leftarrow w-\alpha \dfrac{1}{n} \sum_{i=1}^n \nabla L_i
 $$
 
-### Stochastic Gradient Descent
-Stochastic Gradient Descent uses one random sample from dataset to calculate gradient to update weight, it is fast but each step may go in the wrong direction
+### Stochastic Gradient Descent (one random sample)
+In a single epoch, Stochastic Gradient Descent picks one random sample from dataset to calculate gradient to update weight then pick another sample (without replacement) to calculate gradient and update weight again until all data points are used to update weight.  It is fast as for each update of weights we only need to calculate the gradient of a single data point but each step may go in the wrong direction
 
 $$
 w \leftarrow w - \alpha \nabla L_i~~~~~\text{(one random sample)}
 $$
 
 ### Mini-batch Gradient Descent
-Mini-batch Gradient Descent is a intermediate between Full-batch Gradient Descent and Stochastic Gradient Descent. $B$ samples (typically between 32 to 256) are drawn from dataset is used to calculate gradient.  The noise (not the prefect gradient direction of full dataset) in mini-batch may help to escape local minima.
+Mini-batch Gradient Descent is a intermediate between Full-batch Gradient Descent and Stochastic Gradient Descent (one random sample). In a single epoch, $B$ samples (typically between 32 to 256) are drawn from dataset is used to calculate gradient and update weights and then another $B$ sample (without replacement) are drawn to update weights the process is repeated until all data point is used to update weight once.  Mini-batch will direct the descent in the general direction of minima with some noise(not the prefect gradient direction of full dataset), however, the noise in mini-batch may help to escape local minima.
 
 $$
 w \leftarrow w - \alpha \dfrac{1}{B} \sum_{i \in batch} \nabla L_i
@@ -79,30 +79,30 @@ $$w_{t+1} = w_t - \alpha \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}$$
 Note: Some research shown SGD+Momentum sometimes find better minima (especially in image classification).  In practice, it is suggest to try Adam first and if there is signs of overfitting, then try SGD+Momentum with tuning.  
 
 ---
-##Learning Rate and Batch Size
+## Learning Rate and Batch Size
 
 ### Learning Rate
-- Too Small: Loss decreases slowly, has no trend to stablize (converge)
-- Too Large: Loss oscillates (increase and decrease) widely, may even diverge
+- **Too Small:** Loss decreases very slowly; may get stuck in local minima or saddle points.
+- **Too Large:** Loss oscillates (increases and decreases) widely; may fail to converge or even diverge (go to infinity).
 
-### Batch Size trade-off
-- Small(8-32):
-  - Noisy Gradient estimate as sample size small but the noise may have regularization effect, as a result generalize better
-  - Require less memory
-  - More update per epoch
+### Batch Size Trade-off
+- **Small (8-32):**
+  - **Noisy Gradient:** The estimate has high variance. This noise acts as a regularizer, often helping the model **generalize better**.
+  - **Memory:** Requires less GPU memory.
+  - **Updates:** **More** updates per epoch (weights change frequently).
 
-- Large(128-512+):  
-  - More accurate Gradient estimate, training become more stable, may converge faster 
-  - Require more memory
-  - More update per epoch
-  - Can use a larger learning rate (less likely to oscillate as Gradient estimate more accurate)
+- **Large (128-512+):**  
+  - **Accurate Gradient:** The estimate is smoother/more stable.
+  - **Memory:** Requires **more** GPU memory.
+  - **Updates:** **Fewer** updates per epoch (weights change less frequently).
+  - **Learning Rate:** Can use a **larger learning rate** (less likely to oscillate since the gradient estimate is more accurate).
 
-In empirical practice suggest linear scaling of batch size and learning rate (if batch size not large). If multiply batch size by $k$, multiply learning rate by $k$.
+### Heuristics (Rules of Thumb)
 
-If Loss does not decrease, try larger learning rate
+**Linear Scaling Rule:**
+When training with large batches, a common practice (for SGD) is to scale the learning rate linearly. If you multiply the batch size by $k$, multiply the learning rate by $k$.
 
-If Loss oscillate, decrease learning rate
-
-If training is slow, increase batch size
-
-
+**Troubleshooting:**
+1. **If Loss does not decrease:** Try a **larger** learning rate (you might be stuck or moving too slowly).
+2. **If Loss oscillates:** Try a **smaller** learning rate (you are overshooting the minimum).
+3. **If training is computationally slow (time):** Increase the **batch size** to better utilize GPU parallelism.
