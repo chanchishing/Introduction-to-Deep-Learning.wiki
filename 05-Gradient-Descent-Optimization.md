@@ -35,19 +35,7 @@ $$
 
 ### Adam: Adaptive Moment Estimation
 
-**Adam** is computes **adaptive learning rates** for each parameter.  It tracks the moving averages of both the gradient and its square to adjust the step size dynamically.
-
-1st Moment(mean of gradient):
-
-$$
-m_t = \beta_1 m_{t-1} + (1 - \beta_1)g_t
-$$
-
-2nd Moment(variance of gradient):
-
-$$
-v_t = \beta_2 v_{t-1} + (1 - \beta_2)g_t^2
-$$
+**Adam** computes **adaptive learning rates** for **each parameter**.  It tracks the moving averages of both the gradient and its square to adjust the step size dynamically.
 
 ### Step 1: Accumulate Moments
 At each timestep $t$, we calculate the gradient $g_t$ (which is $\nabla L(w_t)$) and update the two moments:
