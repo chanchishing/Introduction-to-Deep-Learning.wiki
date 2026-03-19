@@ -77,12 +77,11 @@ $$w_{t+1} = w_t - \alpha \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}$$
 
 | Parameter | Recommended Value | Description |
 | :--- | :--- | :--- |
-| **$\alpha$** | `0.001` | **Learning Rate**: The global step size. |
-| **$\beta_1$** | `0.9` | **Momentum decay**: How much we trust past directions. |
-| **$\beta_2$** | `0.999` | **Scaling decay**: How much we trust past gradient magnitudes. |
-| **$\epsilon$** | `10^-8` | **Epsilon**: A tiny value to prevent division by zero. |
+| **$\alpha$** | 0.001 | **Learning Rate**: The global step size. |
+| **$\beta_1$** | 0.9 | **Momentum decay**: How much we trust past directions. |
+| **$\beta_2$** | 0.999 | **Scaling decay**: How much we trust past gradient magnitudes. |
+| **$\epsilon$** | 1E-8 | **Epsilon**: A tiny value to prevent division by zero. |
 
----
 
 ## 3. Why use Adam over standard Momentum?
 
@@ -90,6 +89,4 @@ $$w_{t+1} = w_t - \alpha \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}$$
 2.  **Handles Sparse Gradients**: Because it divides by the second moment, weights that rarely get updated receive a "boost" when they finally do.
 3.  **Automatic "Braking"**: If gradients become very volatile (large variance), the denominator $\sqrt{\hat{v}_t}$ increases, which automatically shrinks the step size to keep training stable.
 
----
 
-> **Note:** Adam is generally the default choice for most Deep Learning tasks (NLP, Computer Vision) because it requires very little hyperparameter tuning compared to vanilla SGD.
