@@ -1,6 +1,8 @@
 ## Sigmoid Function
 
-The Sigmoid Function $\sigma(z)=\dfrac{1}{1+e^{-z}}$ was traditionally (in the 60's) use as the activation function of neuron in neural net as it has a nice property that its output is naturally bounded between 0 and 1, making it ideal for representing probabilities or "firing" a neuron.  However, the below shows that the derivate of a sigmoid function is the sigmoid times its complement.  When the input is zero the derivate is 0.25 However when the input is not close to zero, the derivative (gradient) become **vanishing** (very close to zero), it means it will take a long time for gradient descent to converge to minima or even stuck making no progress.  
+The Sigmoid Function $\sigma(z)=\dfrac{1}{1+e^{-z}}$ was traditionally (in the 60's) use as the activation function of neuron in neural net as it has a nice property that its output is naturally bounded between 0 and 1, making it ideal for representing probabilities or "firing" a neuron.  However, the below shows that the derivate of a sigmoid function is the sigmoid times its complement.  When the input is zero the derivate is 0.25 However when the input is not close to zero, the derivative (gradient) become very close to zero, it means it will take a long time for gradient descent to converge to minima or even stuck making no progress and this situation is called **Gradient Saturation**.
+
+The effect of multiple (even slight) **Gradient Saturation** can be magnified in a deep network as weak gradient can be carried through layers and caused **Vanishing Gradient**.  
 
 $$
 \begin{alignat*}{3}
@@ -47,7 +49,7 @@ $$
 \end{alignat*}
 $$
 
-For ReLU, the gradient will be always 1 when z is greater than zero. It mean swe will always make some progress in Gradient Descent when z is is greater than zero.
+For ReLU, the gradient will be always 1 when z is greater than zero. It mean we will always make some progress in Gradient Descent when z is is greater than zero.  However, we may run into the problem of **"Dying ReLU"** when $z$ is negative, as ReLU always output zero meaning the weights never get updated.  There are variants of ReLU allowing a small non-zero gradient for negative inputs such as Leaky ReLU, ELU.
 
 ## Softmax Function
 
