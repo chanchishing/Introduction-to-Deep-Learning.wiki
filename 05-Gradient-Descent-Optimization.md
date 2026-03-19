@@ -78,6 +78,29 @@ $$w_{t+1} = w_t - \alpha \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}$$
 
 Note: Some research shown SGD+Momentum sometimes find better minima (especially in image classification).  In practice, it is suggest to try Adam first and if there is signs of overfitting, then try SGD+Momentum with tuning.  
 
+---
+##Learning Rate and Batch Size
 
+### Learning Rate
+- Too Small: Loss decreases slowly, has no trend to stablize (converge)
+- Too Large: Loss oscillates (increase and decrease) widely, may even diverge
+
+### Batch Size trade-off
+- Small(8-32):
+  - Noisy Gradient estimate as sample size small but the noise may have regularization effect, as a result generalize better
+  - Require less memory
+  - More update per epoch
+
+- Large(128-512+):  
+  - More accurate Gradient estimate, training become more stable, may converge faster 
+  - Require more memory
+  - More update per epoch
+  - Can use a larger learning rate (less likely to oscillate as Gradient estimate more accurate)
+
+In empirical practice suggest linear scaling of batch size and learning rate (if batch size not large). If multiply batch size by $k$, multiply learning rate by $k$.
+
+If Loss does not decrease, try larger learning rate
+If Loss oscillate, decrease learning rate
+If training slow, increase batch size
 
 
