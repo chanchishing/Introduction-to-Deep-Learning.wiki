@@ -1,6 +1,6 @@
 ### Full-Batch Gradient Descent
 
-Full-Batch Gradient Descent uses the entire data set for each gradient update in a single epoch (a single run of all data points), it is accurate but slow as we need to wait gradient of all data points is calculated to update weights. 
+Full-Batch Gradient Descent uses the entire data set for each gradient update in a single epoch (one complete pass of all training data points), it is accurate but slow as we need to wait gradient of all data points is calculated to update weights. 
 
 $$
 w \leftarrow w-\alpha \dfrac{1}{n} \sum_{i=1}^n \nabla L_i
