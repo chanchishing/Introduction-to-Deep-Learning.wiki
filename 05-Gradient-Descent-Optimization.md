@@ -76,7 +76,7 @@ $$w_{t+1} = w_t - \alpha \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}$$
 2.  **Handles Sparse Gradients**: Because it divides by the second moment, weights that rarely get updated receive a "boost" when they finally do.
 3.  **Automatic "Braking"**: If gradients become very volatile (large variance), the denominator $\sqrt{\hat{v}_t}$ increases, which automatically shrinks the step size to keep training stable.
 
-
+Note: Some research shown SGD+Momentum sometimes find better minima (especially in image classification).  In practice, it is suggest to try Adam first and if there is signs of overfitting, then try SGD+Momentum with tuning.  
 
 
 
