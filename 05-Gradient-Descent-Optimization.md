@@ -31,3 +31,65 @@ $$
 $$
 w_{t+1}=w_t - \alpha v_t
 $$
+
+
+### Adam: Adaptive Moment Estimation
+
+**Adam** is computes **adaptive learning rates** for each parameter.  It tracks the moving averages of both the gradient and its square to adjust the step size dynamically.
+
+1st Moment(mean of gradient):
+
+$$
+m_t = \beta_1 m_{t-1} + (1 - \beta_1)g_t
+$$
+
+2nd Moment(variance of gradient):
+
+$$
+v_t = \beta_2 v_{t-1} + (1 - \beta_2)g_t^2
+$$
+
+### Step 1: Accumulate Moments
+At each timestep $t$, we calculate the gradient $g_t$ (which is $\nabla L(w_t)$) and update the two moments:
+
+*   **First Moment ($m_t$ - The Momentum):** Tracks the average direction.
+
+    $$m_t = \beta_1 m_{t-1} + (1 - \beta_1)g_t$$
+
+*   **Second Moment ($v_t$ - The Scaling):** Tracks the average magnitude (uncentered variance).
+
+    $$v_t = \beta_2 v_{t-1} + (1 - \beta_2)g_t^2$$
+
+### Step 2: Bias Correction
+Since $m_t$ and $v_t$ are initialized at $0$, they are biased toward zero during the early stages of training. We correct them using:
+
+$$\hat{m}_t = \frac{m_t}{1 - \beta_1^t} \quad \text{and} \quad \hat{v}_t = \frac{v_t}{1 - \beta_2^t}$$
+
+### Step 3: Parameter Update
+The weights are updated by combining the "direction" ( $\hat{m}_t$ ) and the "scale" ( $\sqrt{\hat{v}_t} $):
+
+$$w_{t+1} = w_t - \alpha \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}$$
+
+---
+
+## 2. Key Hyperparameters (Standard Defaults)
+
+
+| Parameter | Recommended Value | Description |
+| :--- | :--- | :--- |
+| **$\alpha$** | `0.001` | **Learning Rate**: The global step size. |
+| **$\beta_1$** | `0.9` | **Momentum decay**: How much we trust past directions. |
+| **$\beta_2$** | `0.999` | **Scaling decay**: How much we trust past gradient magnitudes. |
+| **$\epsilon$** | `10^-8` | **Epsilon**: A tiny value to prevent division by zero. |
+
+---
+
+## 3. Why use Adam over standard Momentum?
+
+1.  **Adaptive per-parameter**: Unlike standard SGD + Momentum where one learning rate applies to all weights, Adam gives every weight its own custom speed.
+2.  **Handles Sparse Gradients**: Because it divides by the second moment, weights that rarely get updated receive a "boost" when they finally do.
+3.  **Automatic "Braking"**: If gradients become very volatile (large variance), the denominator $\sqrt{\hat{v}_t}$ increases, which automatically shrinks the step size to keep training stable.
+
+---
+
+> **Note:** Adam is generally the default choice for most Deep Learning tasks (NLP, Computer Vision) because it requires very little hyperparameter tuning compared to vanilla SGD.
