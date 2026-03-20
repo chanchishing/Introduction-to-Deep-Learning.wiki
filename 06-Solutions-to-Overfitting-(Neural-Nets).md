@@ -105,8 +105,6 @@ There are two primary theories for why this randomized dropping prevents overfit
 - Training across many epochs means the network is essentially training exponentially many different smaller networks simultaneously.
 - When all neurons are turned back on during inference, it acts like an **ensemble average** of all those smaller networks' predictions.
 
----
-
 #### Dropout in Practice
 
 **Where to apply it:**
