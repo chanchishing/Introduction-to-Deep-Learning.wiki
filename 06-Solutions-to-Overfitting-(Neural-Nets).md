@@ -31,13 +31,15 @@ $$
 The weight update using the original gradient is:
 
 $$
-w \leftarrow w - \alpha\dfrac{\partial L_{data}}{\partial w}
+w \leftarrow w - \alpha \left( \dfrac{\partial L_{data}}{\partial w} \right)
 $$
 
 The weight update using the L2 regularized  gradient is:
 
 $$
-w \leftarrow w - \alpha \left( \dfrac{\partial L_{data}}{\partial w} +2 \lamda w \right)
+\begin{alignat*}{3}
+w & \leftarrow w - \alpha \left( \dfrac{\partial L_{data}}{\partial w} +2 \lambda w \right) && \Rightarrow\\
+w & \leftarrow (1 -2 \alpha \lambda) w - \alpha \left( \dfrac{\partial L_{data}}{\partial w} \right) && \\
+\end{alignat*}
 $$
-
 
