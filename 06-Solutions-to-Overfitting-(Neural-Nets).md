@@ -28,5 +28,16 @@ $$
 \dfrac{\partial L_{reg}}{\partial w}=\dfrac{\partial L_{data}}{\partial w} + 2\lambda w
 $$
 
+The weight update using the original gradient is:
+
+$$
+w \leftarrow w - \alpha\dfrac{\partial L_{data}}{\partial w}
+$$
+
+The weight update using the L2 regularized  gradient is:
+
+$$
+w \leftarrow w - \alpha \left( \dfrac{\partial L_{data}}{\partial w} +2 \lamda w \right)
+$$
 
 
