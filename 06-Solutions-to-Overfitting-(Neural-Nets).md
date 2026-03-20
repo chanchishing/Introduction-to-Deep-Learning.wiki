@@ -58,11 +58,10 @@ Dropout is another highly effective regularization technique used to prevent ove
 
 At each training step (for every mini-batch), the network randomly "drops" a subset of neurons. 
 
-1. For each neuron in a layer, flip a coin with a dropout probability $p$.
-2. If it lands on "heads", set that neuron's activation to 0 (effectively removing it from the network for this step).
-3. Continue the forward and backward passes normally using only the remaining active neurons.
+1. For each neuron in a layer, drop the neuron with a probability of $p$.
+2. For a drop neuron, set that neuron's activation to 0 (effectively removing it from the network for this step).
+3. Continue the forward and backward passes normally using only the remaining active (not dropped) neurons.
 
-**Mathematically:**
 The new activation $\tilde{a}_j$ is the original activation $a_j$ multiplied by a mask $m_j$:
 
 $$
@@ -73,7 +72,6 @@ $$
 
 - **Common dropout rate:** $p = 0.2$ to $0.5$
 
----
 
 #### Training vs. Inference (Testing)
 
@@ -92,7 +90,6 @@ Instead of scaling at inference (which slows down prediction times), modern deep
 - During training, the activations of the *kept* neurons are artificially boosted by dividing them by $(1 - p)$. 
 - **Benefit:** Absolutely no scaling or math changes are needed at inference time!
 
----
 
 #### Why Dropout Works
 
@@ -104,4 +101,20 @@ There are two primary theories for why this randomized dropping prevents overfit
 - It forces the network to create redundant representations of the data, making the model highly robust.
 
 **Theory 2: Implicit Ensemble**
-- Every time a unique set of neurons is dropped, the model becomes a slightly 
+- Every time a unique set of neurons is dropped, the model becomes a slightly different "thinned" network.
+- Training across many epochs means the network is essentially training exponentially many different smaller networks simultaneously.
+- When all neurons are turned back on during inference, it acts like an **ensemble average** of all those smaller networks' predictions.
+
+---
+
+#### Dropout in Practice
+
+**Where to apply it:**
+- **Typically:** After Fully Connected (Dense) layers.
+- **Sometimes:** After Convolutional layers (though less common, and usually requires specialized spatial dropout).
+- **Never:** On the Output layer (you don't want to randomly drop your final predictions!).
+
+**Typical Dropout Rates ($p$):**
+- Fully Connected (Dense) layers: **$0.5$** (Drops 50% of neurons)
+- Convolutional layers: **$0.2$ to $0.3$** (Drops 20-30% of neurons)
+
