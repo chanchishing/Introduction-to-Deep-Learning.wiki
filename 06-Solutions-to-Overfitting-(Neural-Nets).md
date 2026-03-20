@@ -43,3 +43,4 @@ w & \leftarrow (1 -2 \alpha \lambda) w - \alpha \left( \dfrac{\partial L_{data}}
 \end{alignat*}
 $$
 
+Since learning rate $\alpha$ and regularization parameter $\lambda$ are between 0 and 1, $(1-2\alpha\lambda)$ is beween zero and 1. The weight will decay in each mini-batch of SGD or each epoch for Full-batch Gradient Descent
