@@ -48,3 +48,60 @@ $$
 Because the learning rate ($\alpha$) and regularization parameter ($\lambda$) are chosen to be small positive fractions (ensuring $2\alpha\lambda < 1$), the multiplier $(1 - 2\alpha\lambda)$ is strictly between 0 and 1. This means the weight experiences **exponential decay**, proportionally shrinking by a tiny fraction at each update step (e.g., at every mini-batch for SGD, or every epoch for Full-batch Gradient Descent).
 
 **Note on Adam vs AdamW:** While L2 Regularization and Weight Decay result in the exact same mathematical update rule in standard Stochastic Gradient Descent (SGD), they behave differently in adaptive optimizers like Adam. Modern frameworks use a specific optimizer called AdamW to ensure true weight decay is applied independently of the loss gradient.  AdamW explicitly separates the two concepts: it calculates the normal data gradients using Adam, and then applies the proportional Weight Decay directly to the weights at the very end of the step. 
+
+
+### Dropout Regularization
+
+Dropout is another highly effective regularization technique used to prevent overfitting in neural networks. Instead of modifying the loss function (like L2 Regularization), Dropout modifies the network architecture dynamically during training.
+
+#### How Dropout Works During Training
+
+At each training step (for every mini-batch), the network randomly "drops" a subset of neurons. 
+
+1. For each neuron in a layer, flip a coin with a dropout probability $p$.
+2. If it lands on "heads", set that neuron's activation to 0 (effectively removing it from the network for this step).
+3. Continue the forward and backward passes normally using only the remaining active neurons.
+
+**Mathematically:**
+The new activation $\tilde{a}_j$ is the original activation $a_j$ multiplied by a mask $m_j$:
+
+$$
+\tilde{a}_j = a_j \cdot m_j \quad \text{where } m_j \sim \text{Bernoulli}(1 - p)
+$$
+
+*(Note: $1-p$ is the probability of keeping the neuron, often called the "keep probability").*
+
+- **Common dropout rate:** $p = 0.2$ to $0.5$
+
+---
+
+#### Training vs. Inference (Testing)
+
+Because neurons are dropped during training, the network's behavior must be adjusted during inference so that predictions remain scaled correctly.
+
+**During Training:**
+- Neurons are dropped randomly with probability $p$.
+- The network sees a different "thinned" version of itself at each batch.
+
+**During Inference (Testing):**
+- **Use ALL neurons** (turn dropout off).
+- **Standard Scaling:** Because the network now has more active neurons than it did during training, the overall output will be artificially high. To compensate, all activations must be scaled by $(1 - p)$.
+
+**The Modern Approach: "Inverted Dropout"**
+Instead of scaling at inference (which slows down prediction times), modern deep learning frameworks (like PyTorch and Keras) use **Inverted Dropout**:
+- During training, the activations of the *kept* neurons are artificially boosted by dividing them by $(1 - p)$. 
+- **Benefit:** Absolutely no scaling or math changes are needed at inference time!
+
+---
+
+#### Why Dropout Works
+
+There are two primary theories for why this randomized dropping prevents overfitting so effectively:
+
+**Theory 1: Prevents Co-adaptation**
+- Because neurons are randomly turned off, they cannot rely on the outputs of specific neighboring neurons to fix their mistakes.
+- Each neuron is forced to learn independently useful features.
+- It forces the network to create redundant representations of the data, making the model highly robust.
+
+**Theory 2: Implicit Ensemble**
+- Every time a unique set of neurons is dropped, the model becomes a slightly 
