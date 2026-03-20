@@ -4,7 +4,7 @@ Given the huge amount of parameters (high model complexity) in a Neural Net, Neu
 
 ### L2 Regularization
 
-L2 Regularization in Neural Net shares the same idea of [Ridge Regression (L2 Regularization of Linear Regression)](https://github.com/chanchishing/Machine-Learning-Basic/wiki/05-Regularization#types-of-regularization): Overfit models often have large weights, we penalize Loss that has large weights.
+L2 Regularization in Neural Net shares the same idea of [Ridge Regression (L2 Regularization of Linear Regression)](https://github.com/chanchishing/Machine-Learning-Basic/wiki/05-Regularization#types-of-regularization): Overfit models often have large weights, we penalize Loss that has large weights using Norm 2 of all weights.
 
 $$
 L_{reg}=L_{data}+\lambda \left\Vert W \right\Vert_{2}^2
@@ -14,7 +14,7 @@ where:
 - $L_{reg}$ is the reguarlized Loss
 - $L_{data}=\dfrac{1}{n}L(y_i,\widehat{y}_i)$ is the original Loss (MSE, Cross Entropy,etc)
 - $\lambda$ is the strength of regularization
-- $\left\Vert W \right\Vert_{2}^2=\sum_l \sum_{i,j}W_{ij}^{(l)}$ sum of squared weights
+- $\left\Vert W \right\Vert_{2}^2=\sum_l \sum_{i,j}\left(W_{ij}^{(l)}\right)^2$ sums of all weights squared (Norm 2 squared)
 
 
 
