@@ -59,7 +59,7 @@ Dropout is another highly effective regularization technique used to prevent ove
 At each training step (for every mini-batch), the network randomly "drops" a subset of neurons. 
 
 1. For each neuron in a layer, drop the neuron with a probability of $p$.
-2. For a drop neuron, set that neuron's activation to 0 (effectively removing it from the network for this step).
+2. For a dropped neuron, set that neuron's activation to 0 (effectively removing it from the network for this step).
 3. Continue the forward and backward passes normally using only the remaining active (not dropped) neurons.
 
 The new activation $\tilde{a}_j$ is the original activation $a_j$ multiplied by a mask $m_j$:
@@ -68,7 +68,7 @@ $$
 \tilde{a}_j = a_j \cdot m_j \quad \text{where } m_j \sim \text{Bernoulli}(1 - p)
 $$
 
-*(Note: $1-p$ is the probability of keeping the neuron, often called the "keep probability").*
+**(Note: $1-p$ is the probability of keeping the neuron, often called the "keep probability").**
 
 - **Common dropout rate:** $p = 0.2$ to $0.5$
 
