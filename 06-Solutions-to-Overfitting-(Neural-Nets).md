@@ -16,6 +16,17 @@ where:
 - $\lambda$ is the strength of regularization
 - $\left\Vert W \right\Vert_{2}^2=\sum_l \sum_{i,j}\left(W_{ij}^{(l)}\right)^2$ sums of all weights squared (Norm 2 squared)
 
+The original gradient (w/o regularization) is: 
+
+$$
+\dfrac{\partial L}{\partial w}=\dfrac{\partial L_{data}}{\partial w}
+$$
+
+The regularized gradient is: 
+
+$$
+\dfrac{\partial L_{reg}}{\partial w}=\dfrac{\partial L_{data}}{\partial w} + 2\lambda w
+$$
 
 
 
