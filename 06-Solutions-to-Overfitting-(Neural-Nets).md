@@ -144,24 +144,32 @@ $$
 
 Because neurons are dropped during training, the network's behavior must be adjusted during inference so that predictions remain scaled correctly.
 
+#### Training vs. Inference (Testing)
+
+Because neurons are dropped during training, the network's behavior must be adjusted during inference so that predictions remain scaled correctly.
+
 **During Training:**
 - Neurons are dropped randomly with probability $p$.
 - The network sees a different "thinned" version of itself at each batch.
+- Because fewer neurons are passing signals forward, the network learns larger weights for the remaining active neurons to compensate. The active neurons effectively "work harder" than they would if all neurons were present.
 
 **During Inference (Testing):**
 - **Use ALL neurons** (turn dropout off).
-- **Standard Scaling:** Because the network now has more active neurons than it did during training, the overall output will be artificially high. To compensate, all activations must be scaled by $(1 - p)$.
-
+- **Standard Scaling:** Because all neurons are now working (and they were trained to output stronger signals), the overall output will be artificially high. To compensate, all activations must be scaled down by $(1 - p)$.
 > **The Statistical Reason (Expected Value)**
 > Why scale by exactly $(1-p)$? Neural networks rely on the **Expected Value** ($\mathbb{E}$) of their activations remaining consistent between training and testing so that internal summations do not explode. 
 > 
 > Let an original neuron's activation be $a$.
 > During training, we apply a mask $m$ that is $1$ (with keep probability $1-p$) or $0$ (with drop probability $p$). 
 > The expected value of the activation during training is:
+>
 > $$ \mathbb{E}[a_{\text{train}}] = (a \times P(\text{keeping})) + (0 \times P(\text{dropping})) $$
+>
 > $$ \mathbb{E}[a_{\text{train}}] = a(1-p) + 0(p) = \mathbf{a(1-p)} $$
+>
 > 
 > During inference, there is no randomness, so the output is simply $a$. To make the inference activation match the expected scale it learned during training, we must artificially apply that scaling factor:
+>
 > $$ a_{\text{inference}} = \mathbf{a(1-p)} $$
 
 **The Modern Approach: "Inverted Dropout"**
