@@ -2,7 +2,7 @@
 
 Given the huge amount of parameters (high model complexity) in a Neural Net, Neural Nets are more likely to run into the problem of overfitting. There are several techniques to mitigate the overfitting problems of Neural Nets.
 
-### L2 Regularization and Weight Decay
+### -L2 Regularization and Weight Decay
 
 L2 Regularization in Neural Nets shares the same idea as [Ridge Regression (L2 Regularization of Linear Regression)](https://github.com/chanchishing/Machine-Learning-Basic/wiki/05-Regularization#types-of-regularization): Overfit models often rely on excessively large weights. We penalize models that have large weights by adding the squared L2 Norm of all weights to the Loss function.
 
@@ -49,7 +49,7 @@ Because the learning rate ($\alpha$) and regularization parameter ($\lambda$) ar
 
 **Note on Adam vs AdamW:** While L2 Regularization and Weight Decay result in the exact same mathematical update rule in standard Stochastic Gradient Descent (SGD), they behave differently in adaptive optimizers like Adam. Modern frameworks use a specific optimizer called AdamW to ensure true weight decay is applied independently of the loss gradient.  AdamW explicitly separates the two concepts: it calculates the normal data gradients using Adam, and then applies the proportional Weight Decay directly to the weights at the very end of the step. 
 
-### Dropout Regularization
+### -Dropout Regularization
 
 Dropout is another highly effective regularization technique used to prevent overfitting in neural networks. Instead of modifying the loss function (like L2 Regularization), Dropout modifies the network architecture dynamically during training.
 
@@ -135,7 +135,7 @@ There are two primary theories for why this randomized dropping prevents overfit
 - Fully Connected (Dense) layers: **$0.5$** (Drops 50% of neurons)
 - Convolutional layers: **$0.2$ to $0.3$** (Drops 20-30% of neurons)
 
-### Early Stopping
+### -Early Stopping
 
 Early Stopping is a highly intuitive and widely used regularization technique. Unlike Dropout or L2 Regularization that modify the network's internal math or architecture, Early Stopping simply dictates **when to stop the training process** to prevent the model from overfitting.
 
@@ -169,7 +169,7 @@ To solve this, we introduce a hyper-parameter called **Patience**.
 * **Restore best weights:** A crucial setting (`True`). If you don't restore the best weights, your final model will be the slightly overfitted version from the exact moment training stopped, rather than the optimal version from several epochs prior!
 
 
-### Batch Normalization
+### -Batch Normalization
 
 As a neural network trains, the weights of the earlier layers constantly change. This causes the distribution of the inputs to the later layers to shift constantly—a problem known as **Internal Covariate Shift**. Because the later layers have to continuously adapt to new input distributions, training becomes slow, unstable, and highly sensitive to weight initialization.
 
@@ -180,22 +180,27 @@ As a neural network trains, the weights of the earlier layers constantly change.
 For a given layer, let $\mathcal{B} = \{x_1, x_2, \dots, x_m\}$ be the values of a specific activation across a mini-batch of size $m$. Batch Normalization performs the following four steps:
 
 **1. Compute Mini-Batch Mean:**
+
 $$
 \mu_{\mathcal{B}} = \dfrac{1}{m} \sum_{i=1}^{m} x_i
 $$
 
 **2. Compute Mini-Batch Variance:**
+
 $$
 \sigma_{\mathcal{B}}^2 = \dfrac{1}{m} \sum_{i=1}^{m} (x_i - \mu_{\mathcal{B}})^2
 $$
 
 **3. Normalize:**
+
 $$
 \hat{x}_i = \dfrac{x_i - \mu_{\mathcal{B}}}{\sqrt{\sigma_{\mathcal{B}}^2 + \epsilon}}
 $$
-*(Note: $\epsilon$ is a tiny constant, e.g., $10^{-5}$, added to the variance to prevent division by zero).*
+
+**(Note: $\epsilon$ is a tiny constant, e.g., $10^{-5}$, added to the variance to prevent division by zero).**
 
 **4. Scale and Shift (Learnable Parameters):**
+
 $$
 y_i = \gamma \hat{x}_i + \beta
 $$
