@@ -177,7 +177,11 @@ As a neural network trains, the weights of the earlier layers constantly change.
 
 #### The Mathematical Process
 
-For a given layer, let $\mathcal{B} = \{x_1, x_2, \dots, x_m\}$ be the values of a specific activation across a mini-batch of size $m$. Batch Normalization performs the following four steps:
+For a given layer, let $\mathcal{B} = \{x_1, x_2, \dots, x_m\}$ be the input values to the Batch Normalization layer across a mini-batch of size $m$. 
+
+> **💡 Note on Notation:** In standard BN formulas, $x$ and $y$ are used as generic inputs and outputs. Because BN is typically applied *before* the activation function, the BN input $x$ actually represents the **pre-activation $z$** (where $z = W \cdot a_{prev}$ ). The BN output $y$ is then passed into the activation function to become $a$ (i.e., $a = \text{ReLU}(y)$ ).
+
+Batch Normalization performs the following four steps:
 
 **1. Compute Mini-Batch Mean:**
 
@@ -197,7 +201,7 @@ $$
 \hat{x}_i = \dfrac{x_i - \mu_{\mathcal{B}}}{\sqrt{\sigma_{\mathcal{B}}^2 + \epsilon}}
 $$
 
-**(Note: $\epsilon$ is a tiny constant, e.g., $10^{-5}$, added to the variance to prevent division by zero).**
+*(Note: $\epsilon$ is a tiny constant, e.g., $10^{-5}$, added to the variance to prevent division by zero).*
 
 **4. Scale and Shift (Learnable Parameters):**
 
