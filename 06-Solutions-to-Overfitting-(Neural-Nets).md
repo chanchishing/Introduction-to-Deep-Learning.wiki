@@ -167,3 +167,73 @@ To solve this, we introduce a hyper-parameter called **Patience**.
 * **Monitor:** What metric to track (usually `val_loss` / validation loss).
 * **Patience:** How many epochs to wait for an improvement (typically set between `5` to `10` epochs, depending on dataset size and learning rate).
 * **Restore best weights:** A crucial setting (`True`). If you don't restore the best weights, your final model will be the slightly overfitted version from the exact moment training stopped, rather than the optimal version from several epochs prior!
+
+
+### Batch Normalization
+
+As a neural network trains, the weights of the earlier layers constantly change. This causes the distribution of the inputs to the later layers to shift constantly—a problem known as **Internal Covariate Shift**. Because the later layers have to continuously adapt to new input distributions, training becomes slow, unstable, and highly sensitive to weight initialization.
+
+**Batch Normalization (BN)** solves this by normalizing the inputs of each layer so they have a stable mean and variance across every mini-batch. It is typically applied right after the linear transformation (matrix multiplication) but *before* the nonlinear activation function.
+
+#### The Mathematical Process
+
+For a given layer, let $\mathcal{B} = \{x_1, x_2, \dots, x_m\}$ be the values of a specific activation across a mini-batch of size $m$. Batch Normalization performs the following four steps:
+
+**1. Compute Mini-Batch Mean:**
+$$
+\mu_{\mathcal{B}} = \dfrac{1}{m} \sum_{i=1}^{m} x_i
+$$
+
+**2. Compute Mini-Batch Variance:**
+$$
+\sigma_{\mathcal{B}}^2 = \dfrac{1}{m} \sum_{i=1}^{m} (x_i - \mu_{\mathcal{B}})^2
+$$
+
+**3. Normalize:**
+$$
+\hat{x}_i = \dfrac{x_i - \mu_{\mathcal{B}}}{\sqrt{\sigma_{\mathcal{B}}^2 + \epsilon}}
+$$
+*(Note: $\epsilon$ is a tiny constant, e.g., $10^{-5}$, added to the variance to prevent division by zero).*
+
+**4. Scale and Shift (Learnable Parameters):**
+$$
+y_i = \gamma \hat{x}_i + \beta
+$$
+
+#### Why do we need $\gamma$ and $\beta$?
+If we only performed Step 3, the output of the layer would *always* be strictly forced to have a mean of 0 and a variance of 1. This could severely restrict the representational power of the network (for example, it might force the inputs to a Sigmoid function exclusively into its linear region, destroying the nonlinearity). 
+
+By introducing the learnable parameters **Scale ($\gamma$)** and **Shift ($\beta$)**, we give the network the ability to stretch and shift the normalized values to whatever distribution is actually optimal for the network. If the network decides the original, un-normalized distribution was better, it can simply learn $\gamma = \sigma_{\mathcal{B}}$ and $\beta = \mu_{\mathcal{B}}$ to perfectly undo the normalization!
+
+---
+
+#### Training vs. Inference (Testing)
+
+Batch Normalization behaves very differently during training compared to inference.
+
+**During Training:**
+- The mean $\mu_{\mathcal{B}}$ and variance $\sigma_{\mathcal{B}}^2$ are calculated using the **current mini-batch**.
+- Behind the scenes, the layer keeps a running tally (an exponentially moving average) of all the batch means and variances it has seen so far.
+
+**During Inference (Testing):**
+- You might only be predicting on a single sample, so calculating a "batch mean" doesn't make sense.
+- Instead, the network completely stops calculating batch statistics. It uses the **running averages** of the mean and variance that it saved during training to normalize the new data.
+
+---
+
+#### Batch Normalization in Practice: Leaving out Biases
+
+A standard neural network layer computes $z = Wx + b$. 
+However, if a layer is immediately followed by Batch Normalization, **the bias term ($b$) should be removed entirely** (e.g., `nn.Linear(..., bias=False)` in PyTorch). 
+
+**Why?**
+Because Batch Normalization subtracts the mean in Step 3, any constant bias $b$ added in the previous step gets completely canceled out. The BN layer's own shift parameter ($\beta$) takes over the exact same role as the bias, making the original bias term a mathematically useless, redundant parameter that wastes memory.
+
+---
+
+#### Key Benefits of Batch Normalization
+
+1. **Allows Higher Learning Rates:** Because activations are prevented from blowing up or vanishing, the network is much more stable and can handle larger learning rates, drastically speeding up convergence.
+2. **Mitigates Gradient Saturation:** It keeps pre-activation values in the "sweet spot" (active regions) of activation functions like Sigmoid or Tanh, preventing gradients from becoming near-zero.
+3. **Less Sensitive to Initialization:** The network becomes much more robust to bad initial weight choices.
+4. **Acts as a Mild Regularizer:** Because each mini-batch has slightly different statistics, a small amount of "noise" is added to the activations during training. This creates a mild regularizing effect, sometimes reducing the need for heavy Dropout.
