@@ -134,3 +134,36 @@ There are two primary theories for why this randomized dropping prevents overfit
 **Typical Dropout Rates ($p$):**
 - Fully Connected (Dense) layers: **$0.5$** (Drops 50% of neurons)
 - Convolutional layers: **$0.2$ to $0.3$** (Drops 20-30% of neurons)
+
+### Early Stopping
+
+Early Stopping is a highly intuitive and widely used regularization technique. Unlike Dropout or L2 Regularization that modify the network's internal math or architecture, Early Stopping simply dictates **when to stop the training process** to prevent the model from overfitting.
+
+When training a neural network, we continuously monitor two metrics over time (epochs): **Training Loss** and **Validation Loss**.
+
+1. **Underfitting Phase (Early Training):** At the beginning, the model is learning general, useful patterns. Both the Training Loss and the Validation Loss decrease together.
+2. **The "Sweet Spot":** At a certain epoch, the Validation Loss will reach its absolute minimum. This is the point where the model generalizes to unseen data the best.
+3. **Overfitting Phase (Late Training):** If training continues past the sweet spot, the model exhausts the general patterns and begins to *memorize* the specific noise and outliers of the training data. 
+   - The **Training Loss** continues to decrease (getting closer and closer to zero).
+   - The **Validation Loss** stops decreasing and actually **begins to increase**. 
+
+**The Goal:** The fundamental idea of Early Stopping is to monitor the validation loss and halt the training process right at that "sweet spot" before the validation error starts rising. 
+
+#### Implementing Early Stopping
+
+In reality, validation loss doesn't form a perfectly smooth "U" curve; it fluctuates up and down slightly from epoch to epoch due to mini-batch noise. If we stopped the very first time the validation loss went up by a tiny fraction, we might stop too early and miss out on further learning. 
+
+To solve this, we introduce a hyper-parameter called **Patience**. 
+
+**Patience:** How many epochs to wait (after the validation loss stops improving) before officially killing the training process.
+
+**The Early Stopping Algorithm:**
+1. **Track** the lowest (best) validation loss seen so far.
+2. **If validation loss improves** (drops below the current best), save the model's current weights and **reset** the patience counter to 0.
+3. **If there is no improvement**, increment the patience counter. If the counter reaches the `patience` limit (e.g., no improvement for 5 consecutive epochs), **stop training**.
+4. **Restore best weights:** Discard the current weights and reload the saved weights from the epoch that had the best validation loss.
+
+**Key Parameters to Configure:**
+* **Monitor:** What metric to track (usually `val_loss` / validation loss).
+* **Patience:** How many epochs to wait for an improvement (typically set between `5` to `10` epochs, depending on dataset size and learning rate).
+* **Restore best weights:** A crucial setting (`True`). If you don't restore the best weights, your final model will be the slightly overfitted version from the exact moment training stopped, rather than the optimal version from several epochs prior!
