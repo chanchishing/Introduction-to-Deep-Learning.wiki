@@ -214,8 +214,6 @@ If we only performed Step 3, the output of the layer would *always* be strictly 
 
 By introducing the learnable parameters **Scale ($\gamma$)** and **Shift ($\beta$)**, we give the network the ability to stretch and shift the normalized values to whatever distribution is actually optimal for the network. If the network decides the original, un-normalized distribution was better, it can simply learn $\gamma = \sigma_{\mathcal{B}}$ and $\beta = \mu_{\mathcal{B}}$ to perfectly undo the normalization!
 
----
-
 #### Training vs. Inference (Testing)
 
 Batch Normalization behaves very differently during training compared to inference.
@@ -228,8 +226,6 @@ Batch Normalization behaves very differently during training compared to inferen
 - You might only be predicting on a single sample, so calculating a "batch mean" doesn't make sense.
 - Instead, the network completely stops calculating batch statistics. It uses the **running averages** of the mean and variance that it saved during training to normalize the new data.
 
----
-
 #### Batch Normalization in Practice: Leaving out Biases
 
 A standard neural network layer computes $z = Wx + b$. 
@@ -238,7 +234,6 @@ However, if a layer is immediately followed by Batch Normalization, **the bias t
 **Why?**
 Because Batch Normalization subtracts the mean in Step 3, any constant bias $b$ added in the previous step gets completely canceled out. The BN layer's own shift parameter ($\beta$) takes over the exact same role as the bias, making the original bias term a mathematically useless, redundant parameter that wastes memory.
 
----
 
 #### Key Benefits of Batch Normalization
 
