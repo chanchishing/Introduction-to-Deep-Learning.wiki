@@ -60,7 +60,7 @@ This means:
 For example, a **3 × 3 filter** only has 9 weights (per input channel), and those same weights are reused as the filter slides across the image.
 
 
-###Why These Ideas Help
+### Why These Ideas Help
 
 Because of **local connectivity** and **weight sharing**, CNNs have several major advantages:
 
