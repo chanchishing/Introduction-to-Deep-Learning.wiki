@@ -8,7 +8,7 @@ At each position:
 2. Sum all the results
 3. Store the sum as one value in the output
 
-So convolution is:
+Convolution is:
 
 > **element-wise multiply, then sum**
 
@@ -60,20 +60,15 @@ Imagine we are looking at a **3×3 patch** of an image, and we apply a **3×3 fi
 
 **Calculation (Element-wise multiply, then sum):**
 
-- Top row: `(1×1) + (2×0) + (0×-1) = 1 + 0 + 0`
-- Middle row: `(0×1) + (1×0) + (3×-1) = 0 + 0 - 3`
-- Bottom row: `(2×1) + (3×0) + (1×-1) = 2 + 0 - 1`
+- Top row: $(1×1) + (2×0) + (0×-1) = 1 + 0 + 0$
+- Middle row: $(0×1) + (1×0) + (3×-1) = 0 + 0 - 3$
+- Bottom row: $(2×1) + (3×0) + (1×-1) = 2 + 0 - 1$
 
-**Total Sum:**
+So the convolution output for this patch is Total Sum of:
 
 $$
 (1 + 0 + 0) + (0 + 0 - 3) + (2 + 0 - 1) = -1
 $$
-
-So the convolution output for this patch is:
-
-**`-1`**
-
 
 
 ## 2. Sliding the Filter
@@ -86,10 +81,7 @@ At every location, the same computation is repeated:
 - apply the filter
 - compute one number
 
-All of these output values together form a **feature map**.
-
-So:
-
+All of these output values together form a **feature map**:
 - one patch → one output value
 - sliding across the image → full output feature map
 
@@ -128,9 +120,7 @@ Each filter specializes in detecting a certain kind of pattern.
 - less computation
 - smaller output
 
-So:
-
-> **Higher stride produces a smaller output**  (this is a form of downsampling)
+A **Higher stride produces a smaller output**, a higher stride is a form of downsampling.
 
 ## 5. Padding
 
