@@ -14,6 +14,66 @@ So convolution is:
 
 A single filter applied to one local patch produces **one output value**.
 
+### Example
+
+Imagine we are looking at a **3×3 patch** of an image, and we apply a **3×3 filter**.
+
+**Image Patch:**
+
+<table>
+  <tr>
+    <td align="center">1</td>
+    <td align="center">2</td>
+    <td align="center">0</td>
+  </tr>
+  <tr>
+    <td align="center">0</td>
+    <td align="center">1</td>
+    <td align="center">3</td>
+  </tr>
+  <tr>
+    <td align="center">2</td>
+    <td align="center">3</td>
+    <td align="center">1</td>
+  </tr>
+</table>
+
+**Filter:**
+
+<table>
+  <tr>
+    <td align="center">1</td>
+    <td align="center">0</td>
+    <td align="center">-1</td>
+  </tr>
+  <tr>
+    <td align="center">1</td>
+    <td align="center">0</td>
+    <td align="center">-1</td>
+  </tr>
+  <tr>
+    <td align="center">1</td>
+    <td align="center">0</td>
+    <td align="center">-1</td>
+  </tr>
+</table>
+
+**Calculation (Element-wise multiply, then sum):**
+
+- Top row: `(1×1) + (2×0) + (0×-1) = 1 + 0 + 0`
+- Middle row: `(0×1) + (1×0) + (3×-1) = 0 + 0 - 3`
+- Bottom row: `(2×1) + (3×0) + (1×-1) = 2 + 0 - 1`
+
+**Total Sum:**
+
+$$
+(1 + 0 + 0) + (0 + 0 - 3) + (2 + 0 - 1) = -1
+$$
+
+So the convolution output for this patch is:
+
+**`-1`**
+
 
 
 ## 2. Sliding the Filter
