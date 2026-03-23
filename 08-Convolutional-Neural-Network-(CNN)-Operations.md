@@ -97,9 +97,7 @@ So:
 
 ## 3. Filters Detect Features
 
-Different filters detect different visual patterns.
-
-Examples shown in the slides:
+Different filters detect different visual patterns. Such as
 
 - **Vertical edge detector**
 - **Horizontal edge detector**
@@ -132,9 +130,7 @@ Each filter specializes in detecting a certain kind of pattern.
 
 So:
 
-> **Higher stride produces a smaller output**
-> (this is a form of downsampling)
-
+> **Higher stride produces a smaller output**  (this is a form of downsampling)
 
 ## 5. Padding
 
