@@ -4,7 +4,7 @@ When working with image data, **Fully Connected (FC) Networks** are usually not 
 
 #### Problems with Fully Connected Networks on Images
 
-##### 1. Too Many Parameters
+1. Too Many Parameters
 An image may contain thousands of pixels.  
 For example, a **64 × 64 RGB image** has:
 
@@ -25,7 +25,7 @@ This creates a huge number of parameters, which leads to:
 - slow training
 - higher risk of overfitting
 
-##### 2. Ignores Spatial Structure
+2. Ignores Spatial Structure
 Images have an important **2D spatial structure**:
 - nearby pixels are often strongly related
 - edges, corners, and textures are local patterns
@@ -37,7 +37,7 @@ A Fully Connected Network treats every pixel as just another independent input f
 
 CNNs solve these problems using two important ideas:
 
-#### 1. Local Connectivity
+1. Local Connectivity
 Instead of connecting each neuron to the entire image, a CNN neuron only looks at a **small local region** of the input, called a **receptive field**.
 
 For example:
@@ -49,7 +49,7 @@ For example:
 
 This makes sense because useful visual features are often local.
 
-#### 2. Weight Sharing
+2. Weight Sharing
 A CNN uses the **same filter (kernel)** across different parts of the image.
 
 This means:
@@ -60,20 +60,20 @@ This means:
 For example, a **3 × 3 filter** only has 9 weights (per input channel), and those same weights are reused as the filter slides across the image.
 
 
-#### Why These Ideas Help
+###Why These Ideas Help
 
 Because of **local connectivity** and **weight sharing**, CNNs have several major advantages:
 
-##### 1. Far Fewer Parameters
+1. Far Fewer Parameters
 CNNs require much fewer weights than Fully Connected Networks, making them:
 - more memory efficient
 - faster to train
 - less prone to overfitting
 
-##### 2. Preserve Spatial Information
+2. Preserve Spatial Information
 CNNs work directly on the 2D image grid, so they naturally capture spatial patterns in the image.
 
-##### 3. Better Feature Detection Across Locations
+3. Better Feature Detection Across Locations
 Since the same filter is used everywhere, CNNs can detect a feature even if it appears in different parts of the image.
 
 This property helps CNNs become more robust to small translations of objects in images.
