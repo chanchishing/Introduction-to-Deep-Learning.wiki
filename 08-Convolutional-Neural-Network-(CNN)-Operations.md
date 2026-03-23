@@ -89,20 +89,27 @@ All of these output values together form a **feature map**:
 
 ## 3. Filters Detect Features
 
-Different filters detect different visual patterns. Such as
+Different filters detect different visual patterns, such as:
 
-- **Vertical edge detector**
-- **Horizontal edge detector**
-- **Averaging filter (blur)**
+- **Vertical edge detectors**
+- **Horizontal edge detectors**
+- **Averaging filters (blurring)**
 
-This means CNN filters can learn to detect useful features such as:
+This implies that CNN filters can learn to identify informative visual features, including:
 - edges
 - corners
 - textures
 - shapes
 
-Each filter specializes in detecting a certain kind of pattern.
+Each filter tends to specialize in responding to a particular type of pattern present in the input.
 
+> In traditional image processing, filters such as horizontal edge detectors or vertical edge detectors are usually **manually designed** and remain **fixed** during computation.  
+> In contrast, in a CNN, the filter weights are typically **initialized randomly** and are then **learned automatically from data** during training through **backpropagation** and **gradient-based optimization**.  
+> As training progresses, the network adjusts these filter weights so that they become effective feature detectors for the target task.
+
+In general:
+- **earlier convolutional layers** tend to learn low-level features such as edges, lines, and color contrasts
+- **deeper convolutional layers** tend to learn higher-level and more abstract features such as textures, object parts, and complex shapes
 
 ## 4. Stride
 
