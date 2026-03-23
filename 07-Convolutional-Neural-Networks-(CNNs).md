@@ -59,22 +59,21 @@ This means:
 
 For example, a **3 × 3 filter** only has 9 weights (per input channel), and those same weights are reused as the filter slides across the image.
 
----
 
-### Why These Ideas Help
+#### Why These Ideas Help
 
 Because of **local connectivity** and **weight sharing**, CNNs have several major advantages:
 
-#### 1. Far Fewer Parameters
+##### 1. Far Fewer Parameters
 CNNs require much fewer weights than Fully Connected Networks, making them:
 - more memory efficient
 - faster to train
 - less prone to overfitting
 
-#### 2. Preserve Spatial Information
+##### 2. Preserve Spatial Information
 CNNs work directly on the 2D image grid, so they naturally capture spatial patterns in the image.
 
-#### 3. Better Feature Detection Across Locations
+##### 3. Better Feature Detection Across Locations
 Since the same filter is used everywhere, CNNs can detect a feature even if it appears in different parts of the image.
 
 This property helps CNNs become more robust to small translations of objects in images.
