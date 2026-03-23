@@ -103,9 +103,11 @@ This implies that CNN filters can learn to identify informative visual features,
 
 Each filter tends to specialize in responding to a particular type of pattern present in the input.
 
-> In traditional image processing, filters such as horizontal edge detectors or vertical edge detectors are usually **manually designed** and remain **fixed** during computation.  
-> In contrast, in a CNN, the filter weights are typically **initialized randomly** and are then **learned automatically from data** during training through **backpropagation** and **gradient-based optimization**.  
-> As training progresses, the network adjusts these filter weights so that they become effective feature detectors for the target task.
+In traditional image processing, filters such as horizontal edge detectors or vertical edge detectors are usually **manually designed** and remain **fixed** during computation.  
+
+In contrast, in a CNN, the filter weights are typically **initialized randomly** and are then **learned automatically from data** during training through **backpropagation** and **gradient-based optimization**.  
+
+As training progresses, the network adjusts these filter weights so that they become effective feature detectors for the target task.
 
 In general:
 - **earlier convolutional layers** tend to learn low-level features such as edges, lines, and color contrasts
