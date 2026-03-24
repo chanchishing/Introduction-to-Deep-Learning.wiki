@@ -85,7 +85,7 @@ All of these output values together form a **feature map**:
 - one patch → one output value
 - sliding across the image → full output feature map
 
-
+After the convolution operation produces a raw feature map, an activation function such as ReLU is usually applied element-wise to introduce nonlinearity. This activated feature map is then passed to the next layer.
 
 ## 3. Filters Detect Features
 
