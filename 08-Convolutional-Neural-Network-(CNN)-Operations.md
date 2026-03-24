@@ -398,7 +398,7 @@ For example:
 This gives the network a degree of **translation invariance** (more precisely, robustness to small translations).
 
 
-### 8.4 Common Pooling Settings
+#### Common Pooling Settings
 
 Typical pooling settings in CNNs are:
 
