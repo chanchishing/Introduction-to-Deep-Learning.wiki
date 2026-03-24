@@ -426,4 +426,41 @@ Global Average Pooling is often used near the end of a CNN, before the final cla
 - avoids flattening a large feature map into a huge vector
 - commonly used before the final dense / softmax classification layer
 
+## 9. Typical CNN Architecture Pattern
 
+A CNN is typically divided into two distinct stages:
+
+1.  **Feature Extraction**
+2.  **Classification**
+
+The data flows sequentially:
+`Input Image` → `Feature Extraction` → `Flatten` → `Classification`
+
+### Feature Extraction
+
+This stage consists of repeated blocks of operations. A standard block usually follows the pattern: **Conv + ReLU + Pool**.
+
+**Operations within a block:**
+
+| Layer | Operation | Effect |
+| :--- | :--- | :--- |
+| **Conv** | Apply filters | Detect features |
+| **ReLU** | Non-linearity | Enable complex patterns |
+| **Pool** | Downsample | Reduce size, add invariance |
+
+**Changes to the data shape:**
+As the signal passes through multiple Conv + Pool blocks, a specific structural pattern emerges:
+- **Spatial dimensions decrease:** Height and width are **halved** (roughly) at each block.
+- **Number of filters increases:** The depth is **doubled** (roughly) at each block.
+- **Feature Abstraction:** The network builds **more abstract features** as it goes deeper.
+
+### Transition: Flattening
+
+After the feature extraction stage, a **Flatten** layer is used. This converts the multi-dimensional feature maps (3D) into a single long vector (1D) to serve as input for the next stage.
+
+### Classification
+
+The final stage is responsible for assigning the input to a class. It uses **Dense** (Fully Connected) layers.
+
+- **Dense + ReLU:** Further processing of the flattened features.
+- **Dense (Softmax):** The final layer that outputs the classification probabilities.
