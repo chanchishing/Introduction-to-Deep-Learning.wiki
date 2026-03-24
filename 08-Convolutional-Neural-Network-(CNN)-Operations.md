@@ -292,6 +292,8 @@ $$
 224 \times 224 \rightarrow 112 \times 112 \rightarrow 56 \times 56 \rightarrow 28 \times 28 \rightarrow 14 \times 14 \rightarrow 7 \times 7
 $$
 
+In standard pooling operations, pooling is applied independently to each feature map. Therefore, pooling reduces the spatial dimensions (height and width) but preserves the depth (number of channels).
+
 ### Benefits of Pooling
 
 Pooling provides several advantages:
