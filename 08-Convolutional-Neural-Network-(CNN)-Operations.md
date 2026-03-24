@@ -196,22 +196,92 @@ Finally, add **1** to the count.
 
 ## 7. Multiple Filters Produce Multiple Feature Maps
 
-A CNN usually uses **many filters**, not just one.
+A convolutional layer usually uses **multiple filters**, not just one.
 
+Each filter is applied across the input, and **each filter produces one feature map**.  
+Therefore, if a layer uses **K filters**, the output will contain **K feature maps** stacked along the channel dimension.
+
+> **Number of filters = output depth (number of output channels)**
+
+### Filter Shape and Input Channels
+
+In a filter of shape **height × width × depth**, the third dimension is the **depth** (or **channel dimension**) of the filter, and it must match the number of channels in the input.
+
+For example, if the input is an RGB image of shape:
+
+$$
+8 \times 8 \times 3
+$$
+
+then a single **3 × 3** filter is actually:
+
+$$
+3 \times 3 \times 3
+$$
+
+This is considered **one single filter**, not three separate filters.  
+The three channel slices correspond to the three input channels (e.g., Red, Green, Blue), and their contributions are summed together to produce **one output value** at each spatial location.
+
+### Example: Multiple Filters
+
+Suppose the input has shape:
+
+$$
+8 \times 8 \times 3
+$$
+
+and the convolutional layer uses **4 filters**, each of size:
+
+$$
+3 \times 3 \times 3
+$$
+
+Then:
+- each filter spans the full input depth of **3**
 - each filter produces **one feature map**
-- if we use **K filters**, we get **K output feature maps**
-- these are stacked together along the depth dimension
+- using **4 filters** produces **4 output feature maps**
 
-So:
+So the output depth becomes:
 
-> **Number of filters = output depth**
+$$
+4
+$$
+
+and the output shape is approximately:
+
+$$
+H_{out} \times W_{out} \times 4
+$$
+
+where \(H_{out}\) and \(W_{out}\) depend on the filter size, stride, and padding.
+
+### Relationship Between Consecutive Layers
+
+In a CNN, the **output depth** of one layer becomes the **input depth** of the next layer.  
+Therefore, the depth of each filter in the next layer must match the number of output channels produced by the previous layer.
 
 For example:
-- input: **8 × 8 × 3**
-- use **4 filters**
-- output depth becomes **4**
+- if one layer outputs **32** feature maps
+- then the next layer receives input depth **32**
+- so each filter in the next layer must have depth **32**
 
-For multi-channel inputs (e.g., RGB images), each filter spans the full input depth.  
-For example, if the input is **8 × 8 × 3**, then a **3 × 3** filter is actually **3 × 3 × 3**.
+### Important Terminology Note
 
-Each filter learns a different type of feature.
+The term **depth** can be confusing in CNNs because it may refer to two different things:
+
+1. **Filter depth**: the number of input channels that a filter spans
+2. **Output depth**: the number of output feature maps produced by a layer
+
+To avoid confusion, it is often clearer to use terms such as:
+- **input channels**
+- **filter depth**
+- **output channels**
+- **number of filters**
+
+### Design Choice vs Structural Constraint
+
+The **number of filters** in a convolutional layer is chosen by the CNN designer.  
+It is an architectural hyperparameter and is often selected based on prior knowledge, common design patterns, or empirical experimentation.
+
+In contrast, the **depth of each filter is not chosen independently**.  
+It is constrained by the input to that layer and must match the number of input channels, which is usually the output depth of the previous layer.
