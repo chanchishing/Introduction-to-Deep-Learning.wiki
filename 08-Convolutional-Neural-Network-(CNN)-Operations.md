@@ -253,7 +253,7 @@ $$
 H_{out} \times W_{out} \times 4
 $$
 
-where \(H_{out}\) and \(W_{out}\) depend on the filter size, stride, and padding.
+where $H_{out}$ and $W_{out}$ depend on the filter size, stride, and padding.
 
 ### Relationship Between Consecutive Layers
 
@@ -271,12 +271,6 @@ The term **depth** can be confusing in CNNs because it may refer to two differen
 
 1. **Filter depth**: the number of input channels that a filter spans
 2. **Output depth**: the number of output feature maps produced by a layer
-
-To avoid confusion, it is often clearer to use terms such as:
-- **input channels**
-- **filter depth**
-- **output channels**
-- **number of filters**
 
 ### Design Choice vs Structural Constraint
 
