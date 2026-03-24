@@ -319,10 +319,6 @@ Pooling provides several advantages:
 
 For example, using a **2 × 2** pooling window with **stride = 2**:
 
-<table>
-  <tr>
-    <td valign="top">
-
 **Input**
 
 <table>
@@ -332,9 +328,38 @@ For example, using a **2 × 2** pooling window with **stride = 2**:
   <tr><td align="center">1</td><td align="center">0</td><td align="center">3</td><td align="center">4</td></tr>
 </table>
 
-    </td>
-    <td width="40"></td>
-    <td valign="top">
+The **2 × 2** pooling regions are:
+
+- top-left block:
+<table>
+  <tr><td align="center">1</td><td align="center">3</td></tr>
+  <tr><td align="center">5</td><td align="center">6</td></tr>
+</table>
+
+- top-right block:
+<table>
+  <tr><td align="center">2</td><td align="center">4</td></tr>
+  <tr><td align="center">1</td><td align="center">2</td></tr>
+</table>
+
+- bottom-left block:
+<table>
+  <tr><td align="center">3</td><td align="center">2</td></tr>
+  <tr><td align="center">1</td><td align="center">0</td></tr>
+</table>
+
+- bottom-right block:
+<table>
+  <tr><td align="center">7</td><td align="center">8</td></tr>
+  <tr><td align="center">3</td><td align="center">4</td></tr>
+</table>
+
+Take the maximum from each block:
+
+- top-left block: `max(1, 3, 5, 6) = 6`
+- top-right block: `max(2, 4, 1, 2) = 4`
+- bottom-left block: `max(3, 2, 1, 0) = 3`
+- bottom-right block: `max(7, 8, 3, 4) = 8`
 
 **Output after Max Pooling**
 
@@ -342,17 +367,6 @@ For example, using a **2 × 2** pooling window with **stride = 2**:
   <tr><td align="center">6</td><td align="center">4</td></tr>
   <tr><td align="center">3</td><td align="center">8</td></tr>
 </table>
-
-    </td>
-  </tr>
-</table>
-
-Here, each **2 × 2** region is replaced by its maximum value:
-
-- top-left block: `max(1, 3, 5, 6) = 6`
-- top-right block: `max(2, 4, 1, 2) = 4`
-- bottom-left block: `max(3, 2, 1, 0) = 3`
-- bottom-right block: `max(7, 8, 3, 4) = 8`
 
 Max pooling keeps the strongest activation in each region.
 
@@ -364,10 +378,6 @@ Max pooling keeps the strongest activation in each region.
 
 Using the same **2 × 2** pooling window with **stride = 2**:
 
-<table>
-  <tr>
-    <td valign="top">
-
 **Input**
 
 <table>
@@ -377,9 +387,12 @@ Using the same **2 × 2** pooling window with **stride = 2**:
   <tr><td align="center">1</td><td align="center">0</td><td align="center">3</td><td align="center">4</td></tr>
 </table>
 
-    </td>
-    <td width="40"></td>
-    <td valign="top">
+Take the average from each **2 × 2** block:
+
+- top-left block: `(1 + 3 + 5 + 6) / 4 = 3.75`
+- top-right block: `(2 + 4 + 1 + 2) / 4 = 2.25`
+- bottom-left block: `(3 + 2 + 1 + 0) / 4 = 1.5`
+- bottom-right block: `(7 + 8 + 3 + 4) / 4 = 5.5`
 
 **Output after Average Pooling**
 
@@ -387,17 +400,6 @@ Using the same **2 × 2** pooling window with **stride = 2**:
   <tr><td align="center">3.75</td><td align="center">2.25</td></tr>
   <tr><td align="center">1.5</td><td align="center">5.5</td></tr>
 </table>
-
-    </td>
-  </tr>
-</table>
-
-Here, each **2 × 2** region is replaced by its average value:
-
-- top-left block: `(1 + 3 + 5 + 6) / 4 = 3.75`
-- top-right block: `(2 + 4 + 1 + 2) / 4 = 2.25`
-- bottom-left block: `(3 + 2 + 1 + 0) / 4 = 1.5`
-- bottom-right block: `(7 + 8 + 3 + 4) / 4 = 5.5`
 
 Average pooling keeps the average response in each region instead of the strongest one.
 
