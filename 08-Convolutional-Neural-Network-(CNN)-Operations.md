@@ -279,3 +279,154 @@ It is an architectural hyperparameter and is often selected based on prior knowl
 
 In contrast, the **depth of each filter is not chosen independently**.  
 It is constrained by the input to that layer and must match the number of input channels, which is usually the output depth of the previous layer.
+
+## 8. Pooling
+
+Pooling is a downsampling operation commonly used in CNNs to reduce the **spatial dimensions** (height and width) of feature maps.
+
+### Why Use Pooling?
+
+With **same padding**, convolution can preserve the spatial size of the input.  
+For example:
+
+$$
+224 \times 224 \rightarrow 224 \times 224
+$$
+
+If this continues for many layers, the feature maps remain large, making deep networks computationally expensive.
+
+Pooling helps by progressively reducing the spatial dimensions, for example:
+
+$$
+224 \times 224 \rightarrow 112 \times 112 \rightarrow 56 \times 56 \rightarrow 28 \times 28 \rightarrow 14 \times 14 \rightarrow 7 \times 7
+$$
+
+### Benefits of Pooling
+
+Pooling provides several advantages:
+
+- reduces the spatial size of feature maps
+- reduces computation in later layers
+- reduces the number of parameters in later layers
+- increases the effective receptive field of later neurons
+- provides some robustness to small translations in the input
+
+---
+
+## 8.1 Max Pooling
+
+**Max pooling** divides the feature map into small regions and outputs the **maximum value** from each region.
+
+For example, using a **2 × 2** pooling window with **stride = 2**:
+
+<table>
+  <tr>
+    <td valign="top">
+
+**Input**
+
+<table>
+  <tr><td align="center">1</td><td align="center">3</td><td align="center">2</td><td align="center">4</td></tr>
+  <tr><td align="center">5</td><td align="center">6</td><td align="center">1</td><td align="center">2</td></tr>
+  <tr><td align="center">3</td><td align="center">2</td><td align="center">7</td><td align="center">8</td></tr>
+  <tr><td align="center">1</td><td align="center">0</td><td align="center">3</td><td align="center">4</td></tr>
+</table>
+
+    </td>
+    <td width="40"></td>
+    <td valign="top">
+
+**Output after Max Pooling**
+
+<table>
+  <tr><td align="center">6</td><td align="center">4</td></tr>
+  <tr><td align="center">3</td><td align="center">8</td></tr>
+</table>
+
+    </td>
+  </tr>
+</table>
+
+Here, each **2 × 2** region is replaced by its maximum value:
+
+- top-left block: `max(1, 3, 5, 6) = 6`
+- top-right block: `max(2, 4, 1, 2) = 4`
+- bottom-left block: `max(3, 2, 1, 0) = 3`
+- bottom-right block: `max(7, 8, 3, 4) = 8`
+
+Max pooling keeps the strongest activation in each region.
+
+---
+
+## 8.2 Average Pooling
+
+**Average pooling** divides the feature map into small regions and outputs the **average value** from each region.
+
+Using the same **2 × 2** pooling window with **stride = 2**:
+
+<table>
+  <tr>
+    <td valign="top">
+
+**Input**
+
+<table>
+  <tr><td align="center">1</td><td align="center">3</td><td align="center">2</td><td align="center">4</td></tr>
+  <tr><td align="center">5</td><td align="center">6</td><td align="center">1</td><td align="center">2</td></tr>
+  <tr><td align="center">3</td><td align="center">2</td><td align="center">7</td><td align="center">8</td></tr>
+  <tr><td align="center">1</td><td align="center">0</td><td align="center">3</td><td align="center">4</td></tr>
+</table>
+
+    </td>
+    <td width="40"></td>
+    <td valign="top">
+
+**Output after Average Pooling**
+
+<table>
+  <tr><td align="center">3.75</td><td align="center">2.25</td></tr>
+  <tr><td align="center">1.5</td><td align="center">5.5</td></tr>
+</table>
+
+    </td>
+  </tr>
+</table>
+
+Here, each **2 × 2** region is replaced by its average value:
+
+- top-left block: `(1 + 3 + 5 + 6) / 4 = 3.75`
+- top-right block: `(2 + 4 + 1 + 2) / 4 = 2.25`
+- bottom-left block: `(3 + 2 + 1 + 0) / 4 = 1.5`
+- bottom-right block: `(7 + 8 + 3 + 4) / 4 = 5.5`
+
+Average pooling keeps the average response in each region instead of the strongest one.
+
+---
+
+## 8.3 Translation Invariance
+
+One important benefit of pooling, especially **max pooling**, is that it provides some robustness to **small shifts** in the input.
+
+If a strong feature moves slightly within the same pooling window, the pooled output may remain unchanged.
+
+For example:
+- if a high activation value appears at one position inside a pooling region
+- and then shifts by 1 pixel but still stays inside that same region
+- max pooling may still output the same maximum value
+
+This gives the network a degree of **translation invariance** (more precisely, robustness to small translations).
+
+---
+
+## 8.4 Common Pooling Settings
+
+Typical pooling settings in CNNs are:
+
+- **Pool size:** `2 × 2`
+- **Stride:** `2`
+- **Type:** `Max pooling`
+
+A common choice is:
+
+```python
+MaxPooling2D(pool_size=(2, 2), strides=2)
