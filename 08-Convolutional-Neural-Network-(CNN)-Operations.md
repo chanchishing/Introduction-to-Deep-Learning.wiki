@@ -286,9 +286,7 @@ Pooling is a downsampling operation commonly used in CNNs to reduce the **spatia
 
 ### Why Use Pooling?
 
-Without Pooling, convolution preserve the spatial size of the input.  If this continues for many layers, the feature maps remain large, making deep networks computationally expensive.
-
-Pooling helps by progressively reducing the spatial dimensions, for example:
+Without pooling, convolution layers may preserve the spatial size of the input (for example, when using same padding and stride 1).  Pooling is a common way to reduce spatial dimensions. Although convolution can also reduce spatial size when using larger strides or no padding, pooling is often used as an explicit downsampling operation.  For example,
 
 $$
 224 \times 224 \rightarrow 112 \times 112 \rightarrow 56 \times 56 \rightarrow 28 \times 28 \rightarrow 14 \times 14 \rightarrow 7 \times 7
@@ -397,12 +395,33 @@ For example:
 
 This gives the network a degree of **translation invariance** (more precisely, robustness to small translations).
 
-
-#### Common Pooling Settings
+- Common Pooling Settings
 
 Typical pooling settings in CNNs are:
 
 - **Pool size:** `2 × 2`
 - **Stride:** `2`
 - **Type:** `Max pooling`
+
+### 8.4 Global Average Pooling
+
+**Global Average Pooling (GAP)** is a special form of average pooling where the pooling window covers the **entire spatial dimension** of each feature map.
+
+For example:
+
+$$
+7 \times 7 \times 512 \rightarrow 1 \times 1 \times 512
+$$
+
+This means:
+- each of the **512 feature maps** is reduced to a single average value
+- the final output contains **512 numbers**
+
+Global Average Pooling is often used near the end of a CNN, before the final classification layer.
+
+### Why use Global Average Pooling?
+- greatly reduces the number of parameters
+- avoids flattening a large feature map into a huge vector
+- commonly used before the final dense / softmax classification layer
+
 
