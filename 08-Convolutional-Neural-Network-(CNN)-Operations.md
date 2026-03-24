@@ -216,17 +216,3 @@ For example:
 - output depth becomes **4**
 
 Each filter learns a different type of feature.
-
-
-## Key Takeaways
-
-CNN operations are based on these main ideas:
-
-- **Convolution:** multiply local patch and filter, then sum
-- **Sliding filter:** repeat the same filter across the whole image
-- **Feature detection:** different filters detect different patterns
-- **Stride:** controls how far the filter moves
-- **Padding:** controls border handling and output size
-- **Multiple filters:** produce multiple feature maps
-
-These operations allow CNNs to efficiently learn spatial patterns in images.
