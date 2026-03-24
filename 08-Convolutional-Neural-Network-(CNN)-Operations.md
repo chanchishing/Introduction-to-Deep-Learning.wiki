@@ -368,18 +368,9 @@ Max pooling keeps the strongest activation in each region.
 
 **Average pooling** divides the feature map into small regions and outputs the **average value** from each region.
 
-Using the same **2 × 2** pooling window with **stride = 2**:
+Using the same **2 × 2** pooling window with **stride = 2** on the same input example of Max Pooling:
 
-**Input**
-
-<table>
-  <tr><td align="center">1</td><td align="center">3</td><td align="center">2</td><td align="center">4</td></tr>
-  <tr><td align="center">5</td><td align="center">6</td><td align="center">1</td><td align="center">2</td></tr>
-  <tr><td align="center">3</td><td align="center">2</td><td align="center">7</td><td align="center">8</td></tr>
-  <tr><td align="center">1</td><td align="center">0</td><td align="center">3</td><td align="center">4</td></tr>
-</table>
-
-Take the average from each **2 × 2** block:
+We take the average from each **2 × 2** block:
 
 - top-left block: `(1 + 3 + 5 + 6) / 4 = 3.75`
 - top-right block: `(2 + 4 + 1 + 2) / 4 = 2.25`
