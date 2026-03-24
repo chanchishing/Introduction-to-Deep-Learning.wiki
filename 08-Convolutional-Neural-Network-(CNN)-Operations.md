@@ -362,8 +362,6 @@ Take the maximum from each block:
 
 Max pooling keeps the strongest activation in each region.
 
----
-
 ### 8.2 Average Pooling
 
 **Average pooling** divides the feature map into small regions and outputs the **average value** from each region.
@@ -386,9 +384,7 @@ We take the average from each **2 × 2** block:
 
 Average pooling keeps the average response in each region instead of the strongest one.
 
----
-
-## 8.3 Translation Invariance
+### 8.3 Translation Invariance
 
 One important benefit of pooling, especially **max pooling**, is that it provides some robustness to **small shifts** in the input.
 
@@ -401,9 +397,8 @@ For example:
 
 This gives the network a degree of **translation invariance** (more precisely, robustness to small translations).
 
----
 
-## 8.4 Common Pooling Settings
+### 8.4 Common Pooling Settings
 
 Typical pooling settings in CNNs are:
 
@@ -411,7 +406,3 @@ Typical pooling settings in CNNs are:
 - **Stride:** `2`
 - **Type:** `Max pooling`
 
-A common choice is:
-
-```python
-MaxPooling2D(pool_size=(2, 2), strides=2)
