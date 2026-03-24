@@ -159,33 +159,43 @@ So padding helps preserve border information and control output size.
 
 ## 6. Output Size Formula
 
-The spatial output size of a convolution layer is:
-
 $$
-\text{Output} = \left\lfloor \frac{\text{Input} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} \right\rfloor + 1
+\text{Output Size} = \left\lfloor \frac{\text{Input} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} \right\rfloor + 1
 $$
 
-This formula tells us how large the output feature map will be.
+### 1. Apply Separately to Height and Width
+A CNN processes images in a **2D grid**. The filter slides both horizontally (Left → Right) and vertically (Top → Bottom).
 
-### Example 1: No Padding
-- input = 32
-- filter = 3
-- stride = 1
-- padding = 0
+The formula above is used **independently** for both dimensions:
 
-$$
-\text{Output} = \frac{32 + 0 - 3}{1} + 1 = 30
-$$
+- To find **Output Height**: Plug in `Input Height`.
+- To find **Output Width**: Plug in `Input Width`.
 
-### Example 2: Same Padding
-- input = 32
-- filter = 3
-- stride = 1
-- padding = 1
+**Example:**  
+If your input is **5×5** pixels, and the math tells you the output length is **3**, then your full output feature map is **3×3** (3 rows × 3 columns).
 
-$$
-\text{Output} = \frac{32 + 2 - 3}{1} + 1 = 32
-$$
+### 2. Derivation (for a single dimension)
+
+Think of the sliding filter as walking along a path. Here is how the parts correspond to the movement:
+
+#### A. Available Distance (`Input + 2×Padding - Filter`)
+Before the filter can slide, we must determine how much room it has.
+- **Start with** the Input size.
+- **Add Padding** (extends the space on both sides: left+right or top+bottom).
+- **Subtract Filter Size** because the filter occupies space; you cannot place it such that it hangs off the edge.
+
+This gives you the **total distance available for movement**.
+
+#### B. Number of Steps (`÷ Stride`)
+Now, divide that available distance by the **Stride** (how many pixels you jump at a time).
+- If **Stride = 1**, you take many small steps (fine-grained).
+- If **Stride = 2**, you skip pixels (coarse-grained/downsampling).
+- We use **Floor brackets** ($\lfloor \dots \rfloor$) because partial steps at the end don't count as valid output positions.
+
+#### C. The Starting Position (`+ 1`)
+Finally, add **1** to the count.
+- Because having **0 steps** still means you occupy **1 position** (the starting spot).
+- In math terms: **Total Positions = Total Steps + 1**.
 
 
 ## 7. Multiple Filters Produce Multiple Feature Maps
