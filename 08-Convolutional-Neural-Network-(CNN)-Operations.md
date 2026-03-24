@@ -304,9 +304,8 @@ Pooling provides several advantages:
 - increases the effective receptive field of later neurons
 - provides some robustness to small translations in the input
 
----
 
-## 8.1 Max Pooling
+### 8.1 Max Pooling
 
 **Max pooling** divides the feature map into small regions and outputs the **maximum value** from each region.
 
@@ -365,7 +364,7 @@ Max pooling keeps the strongest activation in each region.
 
 ---
 
-## 8.2 Average Pooling
+### 8.2 Average Pooling
 
 **Average pooling** divides the feature map into small regions and outputs the **average value** from each region.
 
