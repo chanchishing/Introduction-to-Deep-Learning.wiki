@@ -286,14 +286,7 @@ Pooling is a downsampling operation commonly used in CNNs to reduce the **spatia
 
 ### Why Use Pooling?
 
-With **same padding**, convolution can preserve the spatial size of the input.  
-For example:
-
-$$
-224 \times 224 \rightarrow 224 \times 224
-$$
-
-If this continues for many layers, the feature maps remain large, making deep networks computationally expensive.
+Without Pooling, convolution preserve the spatial size of the input.  If this continues for many layers, the feature maps remain large, making deep networks computationally expensive.
 
 Pooling helps by progressively reducing the spatial dimensions, for example:
 
