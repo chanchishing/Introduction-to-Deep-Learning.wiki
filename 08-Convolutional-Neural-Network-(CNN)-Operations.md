@@ -583,3 +583,57 @@ $$ a^{[l+2]} = g(z^{[l+2]} + W_s a^{[l]}) $$
 ### Summary of Results
 - **Plain Networks:** Deeper $\neq$ Better. Error increases as depth increases.
 - **ResNets:** Deeper $=$ Better. Because the "degradation" problem is solved via identity mapping, we can train networks with 100+ or even 1000+ layers, and the error continues to decrease.
+
+
+## 11. Data Augmentation
+
+Deep neural networks suffer from a **Data Hunger Problem**.
+- Small datasets lead to **overfitting**.
+- More data leads to **better generalization**.
+- However, collecting and labeling new data is often expensive and time-consuming.
+
+**Data Augmentation** solves this by creating more training examples artificially from the existing data. It relies on the concept that semantic meaning is invariant to transformation:
+- A flipped cat is still a cat.
+
+### How Augmentation Helps
+
+Augmentation effectively increases the dataset size dramatically without collecting new images.
+
+| Scenario | What happens? | Consequence |
+| :--- | :--- | :--- |
+| **Without Augmentation** | The model sees the **same exact images** every epoch. | It learns to memorize specific pixel patterns. **High risk of overfitting.** |
+| **With Augmentation** | The model sees **different versions** of the image each epoch. | It is forced to learn **robust features** rather than specific pixels. Acts as a form of **regularization**. |
+
+### Common Augmentation Parameters
+
+Different transformations simulate different real-world variations.
+
+| Augmentation | Typical Range | Notes |
+| :--- | :--- | :--- |
+| **Rotation** | $\pm 10^{\circ}$ to $\pm 30^{\circ}$ | Depends on object orientation (e.g., a tree vs. a ball). |
+| **Width/Height Shift** | $10 - 20\%$ | Simulates the object moving position within the frame. |
+| **Horizontal Flip** | On/Off | Great for animals/objects. **Not** for text or asymmetric objects. |
+| **Zoom** | $0.9$ to $1.1$ | Simulates camera distance. |
+| **Brightness** | $0.8$ to $1.2$ | Simulates different lighting conditions. |
+
+### The Key Principle (Train vs. Test)
+
+A critical rule in deep learning pipelines:
+
+- **Apply augmentation ONLY during training.**
+  - **Training:** We want diversity and difficulty to learn robust features.
+- **NEVER augment validation or test data.**
+  - **Validation/Testing:** We want to evaluate performance on the "real" unmodified data to get accurate metrics.
+
+### Best Practices
+
+**Do:**
+- Start with **mild** augmentation; increase the intensity if the model is still overfitting.
+- **Combine** multiple augmentations (e.g., rotate AND change brightness).
+- Choose transforms that are **appropriate** for the specific task.
+
+**Don't:**
+- **Do not** use transforms that change the label.
+    - *Example:* Do not vertically flip the digit "6" (it becomes "9").
+    - *Example:* Do not horizontally flip text recognition data.
+- **Do not** over-augment (distort images so much that features are destroyed).
