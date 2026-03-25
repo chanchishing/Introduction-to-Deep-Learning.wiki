@@ -580,6 +580,6 @@ $$ a^{[l+2]} = g(z^{[l+2]} + W_s a^{[l]}) $$
 
 2.  **Zero Padding:** Simply pad the input $a^{[l]}$ with zeros to match the dimensions (no extra parameters to learn).
 
-### 11.5 Summary of Results
+### Summary of Results
 - **Plain Networks:** Deeper $\neq$ Better. Error increases as depth increases.
 - **ResNets:** Deeper $=$ Better. Because the "degradation" problem is solved via identity mapping, we can train networks with 100+ or even 1000+ layers, and the error continues to decrease.
