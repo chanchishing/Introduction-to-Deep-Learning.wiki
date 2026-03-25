@@ -563,7 +563,7 @@ $$
 - This guarantees that a deeper network will perform **at least as well** as a shallower network.
 - The network can then learn to extract *new* features only if they actually improve performance (learning the "residual").
 
-### 11.4 Handling Dimension Mismatches
+### Handling Dimension Mismatches
 
 To perform the element-wise addition $(z^{[l+2]} + a^{[l]})$, the dimensions of $z^{[l+2]}$ and $a^{[l]}$ must match perfectly.
 
@@ -575,7 +575,9 @@ If the height/width decreases or the number of channels changes inside the block
 
 There are two common strategies applied to the shortcut:
 1.  **Learned Matrix ($W_s$):** Use a $1 \times 1$ convolution (represented as matrix $W_s$) to linearly project $a^{[l]}$ to the correct shape.
-    $$ a^{[l+2]} = g(z^{[l+2]} + W_s a^{[l]}) $$
+
+$$ a^{[l+2]} = g(z^{[l+2]} + W_s a^{[l]}) $$
+
 2.  **Zero Padding:** Simply pad the input $a^{[l]}$ with zeros to match the dimensions (no extra parameters to learn).
 
 ### 11.5 Summary of Results
