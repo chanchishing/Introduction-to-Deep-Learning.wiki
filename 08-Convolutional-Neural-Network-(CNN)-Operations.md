@@ -458,6 +458,25 @@ As the signal passes through multiple Conv + Pool blocks, a specific structural 
 
 After the feature extraction stage, a **Flatten** layer is used. This converts the multi-dimensional feature maps (3D) into a single long vector (1D) to serve as input for the next stage.
 
+**How Flattening works:**
+The layer "unrolls" the 3D volume. The feature maps (channels) are **stacked** end-to-end to form a single continuous list of numbers.
+
+> **Note:** The exact order—whether it goes row-by-row then channel-by-channel, or pixel-by-pixel across channels—depends on the specific code framework, but conceptually, **all values are retained**.
+
+**Formula (Vector Length):**
+Although the values are strictly rearranged (stacked), the total length of the resulting 1D vector is the product of the dimensions:
+
+$$
+\text{Vector Length} = \text{Height} \times \text{Width} \times \text{Depth}
+$$
+
+**Example:**
+If the final feature maps have shape **4 × 4** and there are **512 filters** (depth):
+- The 3D Input is: $4 \times 4 \times 512$
+- The 1D Output vector length is: $8,192$ (derived from $4 \times 4 \times 512$)
+
+This long vector of 8,192 values is then passed to the classification stage.
+
 ### Classification
 
 The final stage is responsible for assigning the input to a class. It uses **Dense** (Fully Connected) layers.
