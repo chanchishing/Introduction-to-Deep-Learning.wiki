@@ -541,16 +541,19 @@ For the layers to learn the identity function ($a^{[l+2]} = a^{[l]}$), the netwo
 
 **In a ResNet:**
 Look at the formula again:
+
 $$
 a^{[l+2]} = g(W^{[l+2]}a^{[l+1]} + b^{[l+2]} + a^{[l]})
 $$
 
 If the regularizer (like L2 regularization) shrinks the weights $W$ and biases $b$ toward zero, the term inside the parenthesis becomes:
+
 $$
 0 + a^{[l]}
 $$
 
 Assuming ReLU activation (where $g(x) = x$ for positive inputs), the output becomes:
+
 $$
 a^{[l+2]} = a^{[l]}
 $$
