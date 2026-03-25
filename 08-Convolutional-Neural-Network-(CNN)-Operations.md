@@ -655,7 +655,7 @@ The process follows two primary steps:
 - Trains much faster (in minutes rather than days).
 - Often achieves higher accuracy than training from scratch due to better feature initialization.
 
-### 13.2 Why Features Transfer
+### Why Features Transfer
 
 CNN layers learn features hierarchically. The deeper you go, the more abstract and specific the features become.
 
@@ -668,7 +668,7 @@ CNN layers learn features hierarchically. The deeper you go, the more abstract a
 
 Because early and middle layers detect fundamental visual structures, they work well for almost any image task.
 
-### 13.3 Implementation Steps
+### Implementation Steps
 
 To apply transfer learning, follow this standard workflow:
 
@@ -679,8 +679,6 @@ To apply transfer learning, follow this standard workflow:
     - One or two Dense layers.
     - A final Softmax layer matching your number of classes.
 4.  **Train:** Depending on the strategy (see below), freeze some layers and train the rest.
-
-### 13.4 Two Approaches
 
 There are two main strategies for adapting a pre-trained model:
 
@@ -698,7 +696,7 @@ In this approach, we adjust the pre-trained weights to adapt them specifically t
 - **Use Case:** Better if you have **more data**, especially if your data is **different** from ImageNet.
 - **Why Small LR?** Prevents destroying the generic features learned during pre-training.
 
-### 13.5 When to Use What?
+#### When to Use What?
 
 The choice between Feature Extraction and Fine-Tuning depends on your data volume and similarity to the source domain.
 
