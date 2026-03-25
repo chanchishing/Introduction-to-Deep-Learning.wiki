@@ -483,3 +483,98 @@ The final stage is responsible for assigning the input to a class. It uses **Den
 
 - **Dense + ReLU:** Further processing of the flattened features.
 - **Dense (Softmax):** The final layer that outputs the classification probabilities.
+
+
+## 10. ResNet (Skip Connection)
+
+Training very deep neural networks is notoriously difficult. While theoretical logic suggests that adding more layers should allow a network to learn more complex features, in practice, standard "plain" networks suffer from the **Degradation Problem**.
+
+### The Degradation Problem
+
+In traditional ("plain") networks without skip connections:
+1.  **Vanishing/Exploding Gradients:** As gradients are backpropagated through many layers, they can shrink to zero or explode to infinity, making convergence difficult.
+2.  **Performance Degradation:** As you increase the number of layers (e.g., from 20 to 56), the **training error** often increases. This is not overfitting (where training error is low and test error is high); rather, the optimization algorithm simply struggles to train the deeper network effectively.
+
+**ResNet (Residual Network)** solves this by introducing **Skip Connections** (also called Shortcuts).
+
+### The Residual Block
+
+A ResNet is built by stacking many **Residual Blocks**. A residual block consists of a "Main Path" and a "Shortcut".
+
+#### The Main Path
+The information flows through a standard stack of layers (typically Convolution $\to$ Batch Norm $\to$ ReLU $\to$ Convolution $\to$ Batch Norm).
+
+Let the input to a block be $a^{[l]}$.
+The main path computes a function $F(a^{[l]})$, which results in $z^{[l+2]}$.
+
+#### The Shortcut (Skip Connection)
+The input $a^{[l]}$ is "fast-forwarded" past the layers and added directly to the output of the main path **before** the final non-linearity (ReLU) is applied.
+
+#### Mathematical Formulation
+
+In a standard (plain) network, the flow is:
+
+$$
+a^{[l+2]} = g(z^{[l+2]})
+$$
+
+In a **Residual Block**, the flow is:
+
+$$
+a^{[l+2]} = g(z^{[l+2]} + a^{[l]})
+$$
+
+Where:
+- $a^{[l]}$ is the activation from the previous block.
+- $z^{[l+2]}$ is the output of the current block's linear operations (weights and bias).
+- $g$ is the activation function (usually ReLU).
+- The addition $(z^{[l+2]} + a^{[l]})$ happens **element-wise**.
+
+### 11.3 Why Skip Connections Work (The Identity Intuition)
+
+The core reason ResNets work is that they make it very easy for a block to learn the **Identity Function**.
+
+Imagine we have a deep network, and we add extra layers to it. In a worst-case scenario, these new layers should simply do nothing (copy the input to the output) so that they don't hurt the performance.
+
+**In a Plain Network:**
+For the layers to learn the identity function ($a^{[l+2]} = a^{[l]}$), the network must adjust the weights and biases precisely so that the non-linear transformations result in the input. This is mathematically difficult to learn.
+
+**In a ResNet:**
+Look at the formula again:
+$$
+a^{[l+2]} = g(W^{[l+2]}a^{[l+1]} + b^{[l+2]} + a^{[l]})
+$$
+
+If the regularizer (like L2 regularization) shrinks the weights $W$ and biases $b$ toward zero, the term inside the parenthesis becomes:
+$$
+0 + a^{[l]}
+$$
+
+Assuming ReLU activation (where $g(x) = x$ for positive inputs), the output becomes:
+$$
+a^{[l+2]} = a^{[l]}
+$$
+
+**Conclusion:**
+- It is easy for the network to set weights to zero and turn the block into an identity mapping ($F(x) = 0$).
+- This guarantees that a deeper network will perform **at least as well** as a shallower network.
+- The network can then learn to extract *new* features only if they actually improve performance (learning the "residual").
+
+### 11.4 Handling Dimension Mismatches
+
+To perform the element-wise addition $(z^{[l+2]} + a^{[l]})$, the dimensions of $z^{[l+2]}$ and $a^{[l]}$ must match perfectly.
+
+**Case 1: Same Convolutions (Dimensions Preserved)**
+If the block uses "Same" padding and stride 1, the dimensions match automatically. The addition is straightforward.
+
+**Case 2: Pooling or Stride > 1 (Dimensions Change)**
+If the height/width decreases or the number of channels changes inside the block, we cannot add $a^{[l]}$ directly. We must resize $a^{[l]}$.
+
+There are two common strategies applied to the shortcut:
+1.  **Learned Matrix ($W_s$):** Use a $1 \times 1$ convolution (represented as matrix $W_s$) to linearly project $a^{[l]}$ to the correct shape.
+    $$ a^{[l+2]} = g(z^{[l+2]} + W_s a^{[l]}) $$
+2.  **Zero Padding:** Simply pad the input $a^{[l]}$ with zeros to match the dimensions (no extra parameters to learn).
+
+### 11.5 Summary of Results
+- **Plain Networks:** Deeper $\neq$ Better. Error increases as depth increases.
+- **ResNets:** Deeper $=$ Better. Because the "degradation" problem is solved via identity mapping, we can train networks with 100+ or even 1000+ layers, and the error continues to decrease.
