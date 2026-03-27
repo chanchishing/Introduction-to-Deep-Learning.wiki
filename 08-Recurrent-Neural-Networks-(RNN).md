@@ -95,4 +95,29 @@ While the hidden state $h_t$ almost always uses ```tanh``` for stability, the ou
    * *Equation:* $P(i) = \frac{e^{y_i}}{\sum e^{y_j}}$
 2. **Sigmoid:** Used for **Binary Classification**. It squashes the output to a value between 0 and 1.
 3. **Linear (None):** Used for **Regression**. When predicting a continuous value (like a stock price), we leave $y_t$ as a raw number.
+## 5. Practical Implementation: $t$ and $T$
 
+In real-world applications (e.g., training on Newspaper Articles), sequences are rarely the same length. We must standardize them for the model while maintaining the sequential logic.
+
+### Defining Time and Horizon
+* **$t$ (The Time Step):** Represents the specific index of a token (word) in the sequence. If you are at $t=5$, the RNN is processing the 5th word.
+* **$T$ (The Horizon):** The total length of the specific sequence (e.g., the total word count of an article).
+
+### Handling Variable Lengths
+Because modern hardware (GPUs) requires data to be in uniform "batches," we use the following techniques:
+
+1. **Maximum Sequence Length ($T_{max}$):** We set a limit (e.g., 200 words).
+2. **Padding:** If an article is shorter than $T_{max}$, we add `<PAD>` tokens (zeros) to the end. The RNN is usually configured to ignore these during loss calculation.
+3. **Truncation:** If an article is longer than $T_{max}$, we cut it off to fit the limit.
+
+### The Importance of the Hidden State Reset
+In practice, when you finish processing one article and move to the next, you must **reset the hidden state ($h_0$) to zeros**. 
+
+> **Why?** If you don't reset $h_t$, the "memory" from the end of a Sports article will bleed into the beginning of a Politics article, causing the model to see a false relationship between them.
+
+| Scenario | $T$ (Actual) | $t$ (Processed) | Result |
+| :--- | :--- | :--- | :--- |
+| **Short Headline** | 12 | $1 \dots 200$ | Padded with 188 zeros |
+| **Long Editorial** | 450 | $1 \dots 200$ | Truncated at word 200 |
+
+---
