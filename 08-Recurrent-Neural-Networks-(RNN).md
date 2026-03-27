@@ -146,11 +146,11 @@ The exact opposite happens if weights or gradient factors are large.
 ### Consequence: Short-Term Memory
 Due to the vanishing gradient, basic RNNs suffer from a **Short-Term Memory** limitation.
 
-* **Long-Range Dependencies:** Basic RNNs can typically only learn patterns over 10–20 time steps.
-* **Context Loss:** Information from the beginning of a long sequence is "overwritten" or lost by the time the model reaches the end.
-* **Examples of Failure:**
-    * **Grammar:** *"The **cat**, which sat on the mat... **was** happy."* (The RNN forgets "cat" is singular by the time it reaches the verb).
-    * **Logic:** *"I grew up in **France**... I speak **French**."* (The RNN forgets the country context across a long paragraph).
+- **Long-Range Dependencies:** Basic RNNs can typically only learn patterns over 10–20 time steps.
+- **Context Loss:** Information from the beginning of a long sequence is "overwritten" or lost by the time the model reaches the end.
+- **Examples of Failure:**
+  - **Grammar:** *"The **cat**, which sat on the mat... **was** happy."* (The RNN forgets "cat" is singular by the time it reaches the verb).
+  - **Logic:** *"I grew up in **France**... I speak **French**."* (The RNN forgets the country context across a long paragraph).
 
 > **Note:** The Hidden State $h_t$ is a "Fixed-size vector" (e.g., 128 dimensions). Trying to cram the entire history of a long article into one small vector is like trying to summarize a whole book into a single sentence—eventually, the early details are forced out.
 
