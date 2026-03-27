@@ -39,13 +39,6 @@ $$y_t = W_{hy} h_t + b_y$$
 * $W_{hh}, W_{xh}, W_{hy}$: Weight matrices (Shared across all $t$).
 * $\tanh$: Activation function used to regulate the flow of information (squashing values between -1 and 1).
 
-## 5. Types of RNN Architectures
-RNNs are flexible and can be configured based on the task:
-
-1.  **Many-to-One:** Multiple inputs, one final output (e.g., **Sentiment Analysis**—reading a whole review to give one star rating).
-2.  **Many-to-Many:** Multiple inputs, multiple outputs (e.g., **POS Tagging**—labeling every word in a sentence as a noun, verb, etc.).
-3.  **Encoder-Decoder:** Sequence in, sequence out (e.g., **Machine Translation**—reading a full English sentence then generating a full French sentence).
-
 ```mermaid
 graph LR
     %% This defines the first cell
@@ -69,3 +62,11 @@ graph LR
     style RNN1 fill:#ffcc99,stroke:#333,stroke-width:2px
     style RNN2 fill:#ffcc99,stroke:#333,stroke-width:2px
 ```
+
+## 5. Types of RNN Architectures
+RNNs are flexible and can be configured based on the task:
+
+1.  **Many-to-One:** Multiple inputs, one final output (e.g., **Sentiment Analysis**—reading a whole review to give one star rating).
+2.  **Many-to-Many:** Multiple inputs, multiple outputs (e.g., **POS Tagging**—labeling every word in a sentence as a noun, verb, etc.).
+3.  **Encoder-Decoder:** Sequence in, sequence out (e.g., **Machine Translation**—reading a full English sentence then generating a full French sentence).
+
