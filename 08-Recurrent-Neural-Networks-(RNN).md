@@ -7,7 +7,6 @@ Unlike standard tabular data, **sequential data** relies on the order of element
 * **Time Series:** Stock prices, weather, and sensor readings. The current value is a function of historical data.
 * **Speech:** Audio waveforms where meaning emerges from the sequence of sounds over time.
 
----
 
 ## 2. Limitations of Feedforward Networks
 Traditional Fully Connected (FC) or Feedforward networks struggle with sequences for two primary reasons:
@@ -17,7 +16,6 @@ Traditional Fully Connected (FC) or Feedforward networks struggle with sequences
 | **Fixed Input Size** | FC networks require a specific number of inputs. They can't natively handle a 5-word sentence and a 50-word sentence using the same architecture. |
 | **Lack of Memory** | Inputs are processed independently. The network "forgets" the first word by the time it reaches the third, losing all contextual flow. |
 
----
 
 ## 3. The RNN Solution: Persistent State & Computation
 The core innovation of an RNN is the **Hidden State ($h_t$)**. This acts as the network's memory, carrying information from one time step to the next.
@@ -89,17 +87,12 @@ In many cases, the network generates an output $y_t$ at every single time step, 
 | **Many-to-Many** | **Every** $y_t$ is used. | For every input (e.g., a word), we need a corresponding label. | Part of Speech (POS) Tagging (Noun, Verb, etc.) |
 | **Encoder-Decoder** | $y_t$ is ignored in the first phase. | The "Encoder" builds a summary ($h_T$), then the "Decoder" starts generating outputs. | Machine Translation |
 
----
 
 ### The Role of Activation Functions on $y_t$
-While the hidden state $h_t$ almost always uses ```$\tanh$``` for stability, the output $y_t$ uses an activation function to format the data for human (or machine) use:
+While the hidden state $h_t$ almost always uses ```tanh``` for stability, the output $y_t$ uses an activation function to format the data for human (or machine) use:
 
 1. **Softmax:** Used for **Classification**. It turns the raw $y_t$ vector into probabilities that sum to 100%.
    * *Equation:* $P(i) = \frac{e^{y_i}}{\sum e^{y_j}}$
 2. **Sigmoid:** Used for **Binary Classification**. It squashes the output to a value between 0 and 1.
 3. **Linear (None):** Used for **Regression**. When predicting a continuous value (like a stock price), we leave $y_t$ as a raw number.
 
-> 
-> **Tutor's Deep Dive:** Think of the RNN like a person reading a book. $h_t$ is what they are **thinking** (internal memory), and $y_t$ is what they are **saying out loud** (output). You don't always need them to speak after every word—sometimes you only want them to speak once they've finished the chapter (Many-to-One).
-
----
