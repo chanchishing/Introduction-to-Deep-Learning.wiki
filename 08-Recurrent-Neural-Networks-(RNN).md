@@ -25,7 +25,16 @@ The core innovation of an RNN is the **Hidden State ($h_t$)**. This acts as the 
 ### Unrolling Through Time
 While we often see RNNs drawn as a single cell with a loop, it is easier to visualize them **unrolled**. In this view, we see the same RNN cell applied at each time step, passing the hidden state forward like a baton in a relay race.
 
-* **Shared Weights:** Crucially, the weights ($W$) are shared across every time step. We apply the same logic repeatedly.
+**Shared Weights:** Crucially, the weights ($W$'s) are **SHARED** across every time step.
+- **$W_{xh}$ (Input-to-Hidden):** The same matrix is used to process $x_1, x_2, \dots, x_T$.
+- **$W_{hh}$ (Hidden-to-Hidden):** The same matrix is used to transition from $h_{t-1}$ to $h_t$ at every step.
+- **$W_{hy}$ (Hidden-to-Output):** The same matrix is used to calculate every $y_t$.
+
+**Why do we do this?**
+1. **Efficiency:** It drastically reduces the number of parameters the model needs to learn.
+2. **Generalization:** It allows the model to look for the same "patterns" regardless of where they appear in the sequence (e.g., a "verb" is a "verb" whether it's the 2nd word or the 20th word).
+
+
 
 ### Mathematical Definition
 For every timestep $t$, the cell performs two main calculations:
