@@ -46,3 +46,22 @@ RNNs are flexible and can be configured based on the task:
 2.  **Many-to-Many:** Multiple inputs, multiple outputs (e.g., **POS Tagging**—labeling every word in a sentence as a noun, verb, etc.).
 3.  **Encoder-Decoder:** Sequence in, sequence out (e.g., **Machine Translation**—reading a full English sentence then generating a full French sentence).
 
+`graph LR
+    subgraph Cell_t_minus_1 [Time Step t-1]
+    xt1((x_t-1)) --> RNN1[RNN Cell]
+    ht2[h_t-2] --> RNN1
+    RNN1 --> yt1((y_t-1))
+    end
+
+    RNN1 -- "h_t-1" --> RNN2
+
+    subgraph Cell_t [Time Step t]
+    xt((x_t)) --> RNN2[RNN Cell]
+    RNN2 --> yt((y_t))
+    RNN2 --> ht[h_t]
+    end
+
+    style RNN1 fill:#f96,stroke:#333
+    style RNN2 fill:#f96,stroke:#333`
+
+
