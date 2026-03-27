@@ -92,7 +92,7 @@ In many cases, the network generates an output $y_t$ at every single time step, 
 ---
 
 ### The Role of Activation Functions on $y_t$
-While the hidden state $h_t$ almost always uses **$\tanh$** for stability, the output $y_t$ uses an activation function to format the data for human (or machine) use:
+While the hidden state $h_t$ almost always uses ```$\tanh$``` for stability, the output $y_t$ uses an activation function to format the data for human (or machine) use:
 
 1. **Softmax:** Used for **Classification**. It turns the raw $y_t$ vector into probabilities that sum to 100%.
    * *Equation:* $P(i) = \frac{e^{y_i}}{\sum e^{y_j}}$
