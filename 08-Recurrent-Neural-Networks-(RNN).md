@@ -120,4 +120,38 @@ In practice, when you finish processing one article and move to the next, you mu
 | **Short Headline** | 12 | $1 \dots 200$ | Padded with 188 zeros |
 | **Long Editorial** | 450 | $1 \dots 200$ | Truncated at word 200 |
 
+## 6. Training Challenges: Gradients and Memory
+
+While the RNN architecture is theoretically sound for sequences, training them in practice is difficult due to how information is updated over many time steps.
+
+### Backpropagation Through Time (BPTT)
+To train an RNN, we use a specialized version of backpropagation called **BPTT**. 
+* **The Forward Pass:** Information flows from $t=1$ to $T$ to compute the loss.
+* **The Backward Pass:** Gradients flow backward from the final loss through every previous time step to update the **shared weights** ($W_{hh}, W_{xh}, W_{hy}$).
+* **The Core Issue:** Because the same $W_{hh}$ is multiplied repeatedly at every step, the gradients can become extremely unstable as the sequence length ($T$) increases.
+
+### The Vanishing Gradient Problem
+This is the most common reason basic RNNs fail on long sequences.
+* **The Mathematics:** The gradient at early time steps depends on a chain of multiplications of $W_{hh}$ and the derivative of the $\tanh$ activation.
+* **The Result:** If these values are small (less than 1), the gradient shrinks exponentially: $\text{Gradient} \propto (\text{small value})^T \to 0$.
+* **Consequence:** The model "stops learning" from early inputs because the update signal never reaches them.
+
+### The Exploding Gradient Problem
+The exact opposite happens if weights or gradient factors are large.
+* **The Result:** If factors are greater than 1, the gradient grows exponentially.
+* **Consequence:** Weights become so large that they overflow, often resulting in `NaN` (Not a Number) values, which crashes the training process.
+* **The Solution: Gradient Clipping.** If the gradient norm exceeds a specific threshold, we manually scale it down:
+  $$g \leftarrow \min\left(1, \frac{\text{threshold}}{\|g\|}\right) \cdot g$$
+
 ---
+
+## 7. Consequence: Short-Term Memory
+Due to the vanishing gradient, basic RNNs suffer from a **Short-Term Memory** limitation.
+
+* **Long-Range Dependencies:** Basic RNNs can typically only learn patterns over 10–20 time steps.
+* **Context Loss:** Information from the beginning of a long sequence is "overwritten" or lost by the time the model reaches the end.
+* **Examples of Failure:**
+    * **Grammar:** *"The **cat**, which sat on the mat... **was** happy."* (The RNN forgets "cat" is singular by the time it reaches the verb).
+    * **Logic:** *"I grew up in **France**... I speak **French**."* (The RNN forgets the country context across a long paragraph).
+
+> **💡 Tutor's Note:** The Hidden State $h_t$ is a "Fixed-size vector" (e.g., 128 dimensions). Trying to cram the entire history of a long article into one small vector is like trying to summarize a whole book into a single sentence—eventually, the early details are forced out.
