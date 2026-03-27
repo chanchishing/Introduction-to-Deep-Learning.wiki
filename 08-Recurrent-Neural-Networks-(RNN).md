@@ -65,3 +65,32 @@ graph LR
     %% Adding some color to make it look like your slides
     style RNN1 fill:#ffcc99,stroke:#333,stroke-width:2px
     style RNN2 fill:#ffcc99,stroke:#333,stroke-width:2px
+```
+
+## 4. RNN Architectures & Output Utilization
+
+RNNs are highly flexible. While the "Internal Memory" ($h_t$) remains consistent, we utilize the "External Output" ($y_t$) and apply different activation functions depending on the specific goal of the model.
+
+### Mapping Task Types to Outputs
+In many cases, the network generates an output $y_t$ at every single time step, but we only "listen" to the ones relevant to our task.
+
+| Architecture | How $y_t$ is utilized | Logic | Example |
+| :--- | :--- | :--- | :--- |
+| **Many-to-One** | Only the **final** $y_T$ is used. | We ignore all intermediate outputs until the network has seen the entire sequence. | Sentiment Analysis (Positive/Negative) |
+| **Many-to-Many** | **Every** $y_t$ is used. | For every input (e.g., a word), we need a corresponding label. | POS Tagging (Noun, Verb, etc.) |
+| **Encoder-Decoder** | $y_t$ is ignored in the first phase. | The "Encoder" builds a summary ($h_T$), then the "Decoder" starts generating outputs. | Machine Translation |
+
+---
+
+### The Role of Activation Functions on $y_t$
+While the hidden state $h_t$ almost always uses **$\tanh$** for stability, the output $y_t$ uses an activation function to format the data for human (or machine) use:
+
+1. **Softmax:** Used for **Classification**. It turns the raw $y_t$ vector into probabilities that sum to 100%.
+   * *Equation:* $P(i) = \frac{e^{y_i}}{\sum e^{y_j}}$
+2. **Sigmoid:** Used for **Binary Classification**. It squashes the output to a value between 0 and 1.
+3. **Linear (None):** Used for **Regression**. When predicting a continuous value (like a stock price), we leave $y_t$ as a raw number.
+
+> 
+> **Tutor's Deep Dive:** Think of the RNN like a person reading a book. $h_t$ is what they are **thinking** (internal memory), and $y_t$ is what they are **saying out loud** (output). You don't always need them to speak after every word—sometimes you only want them to speak once they've finished the chapter (Many-to-One).
+
+---
