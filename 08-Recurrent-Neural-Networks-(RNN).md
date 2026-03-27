@@ -86,7 +86,7 @@ In many cases, the network generates an output $y_t$ at every single time step, 
 | Architecture | How $y_t$ is utilized | Logic | Example |
 | :--- | :--- | :--- | :--- |
 | **Many-to-One** | Only the **final** $y_T$ is used. | We ignore all intermediate outputs until the network has seen the entire sequence. | Sentiment Analysis (Positive/Negative) |
-| **Many-to-Many** | **Every** $y_t$ is used. | For every input (e.g., a word), we need a corresponding label. | POS Tagging (Noun, Verb, etc.) |
+| **Many-to-Many** | **Every** $y_t$ is used. | For every input (e.g., a word), we need a corresponding label. | Part of Speech (POS) Tagging (Noun, Verb, etc.) |
 | **Encoder-Decoder** | $y_t$ is ignored in the first phase. | The "Encoder" builds a summary ($h_T$), then the "Decoder" starts generating outputs. | Machine Translation |
 
 ---
