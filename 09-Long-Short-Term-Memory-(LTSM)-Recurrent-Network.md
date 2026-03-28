@@ -1,0 +1,95 @@
+# Module: Long Short-Term Memory (LSTM)
+
+## 1. Overview: The Motivation for LSTMs
+Standard RNNs suffer from **Vanishing Gradients**. When backpropagating through many timesteps, the repeated multiplication of small weights causes the gradient to shrink to zero, meaning the model "forgets" information from the beginning of the sequence.
+
+LSTMs solve this by using a **Cell State** ($C_t$) and a series of **Gates** to carefully regulate the flow of information.
+
+---
+
+## 2. The LSTM Architecture: Gates & Flow
+
+The diagram below represents a single LSTM cell. Unlike a standard RNN, which has a single tanh layer, this cell contains four interacting layers.
+
+### LSTM Cell Diagram (Lecture Style)
+
+```mermaid
+graph TD
+    %% Inputs
+    H_prev[h_t-1] --> CONCAT["[ , ] Concatenate"]
+    X_in[x_t] --> CONCAT
+    C_prev[C_t-1] -- "Cell State (Long-term)" --> MULT1((x))
+
+    %% Gate Calculations
+    CONCAT -.-> F_GATE[Forget Gate σ]
+    CONCAT -.-> I_GATE[Input Gate σ]
+    CONCAT -.-> C_CAND[Candidate tanh]
+    CONCAT -.-> O_GATE[Output Gate σ]
+
+    %% Main Flow Logic
+    F_GATE --> MULT1
+    I_GATE --> MULT2((x))
+    C_CAND --> MULT2
+    MULT1 --> ADD1((+))
+    MULT2 --> ADD1
+    
+    %% Cell State to Output
+    ADD1 --> C_curr[C_t]
+    ADD1 --> TANH_OUT[tanh]
+    TANH_OUT --> MULT3((x))
+    O_GATE --> MULT3
+    MULT3 --> H_curr[h_t]
+
+    %% Styling
+    style CONCAT fill:#f9f,stroke:#333,stroke-width:2px
+    style MULT1 fill:#333,color:#fff
+    style MULT2 fill:#333,color:#fff
+    style MULT3 fill:#333,color:#fff
+    style ADD1 fill:#333,color:#fff
+```
+---
+
+## 3. The Four Pillars of an LSTM Cell
+
+The LSTM's power lies in its ability to selectively add or remove information from the **Cell State** ($C_t$), which acts as a long-term memory conveyor belt.
+
+### A. Forget Gate ($f_t$)
+**Function:** Decides what information is no longer useful and should be discarded.
+* **Formula:** $f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)$
+* **Logic:** Outputs a value between $0$ (forget completely) and $1$ (keep entirely).
+* **Example:** When a new subject appears in a sentence, the gate may "forget" the gender of the previous subject.
+
+### B. Input Gate ($i_t$) & Candidate Values ($\tilde{C}_t$)
+**Function:** Decides what new information is worth storing in the long-term memory.
+1. **Input Gate ($i_t$):** $i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i)$ — Determines *which* dimensions of the cell state to update.
+2. **Candidate ($\tilde{C}_t$):** $\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$ — Creates a vector of *new* values that could be added.
+* **Update Calculation:** The actual new info added is $i_t \odot \tilde{C}_t$.
+
+### C. Updating Cell State ($C_t$)
+**Function:** Merges the old memory with the new filtered input.
+* **Formula:** $C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t$
+* **Key Insight:** Because this update uses **addition** rather than multiplication, the gradient can flow through many timesteps without vanishing. This is the "secret sauce" of LSTMs.
+
+### D. Output Gate ($o_t$)
+**Function:** Decides what parts of the Cell State ($C_t$) to export to the Hidden State ($h_t$).
+* **Gate Formula:** $o_t = \sigma(W_o \cdot [h_{t-1}, x_t] + b_o)$
+* **Hidden State Formula:** $h_t = o_t \odot \tanh(C_t)$
+* **Usage:** $h_t$ is the "visible" state used for predictions and passed to the next cell.
+
+---
+
+## 4. Summary Table: LSTM Equations
+
+| Component | Equation | Activation | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Forget Gate** | $f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)$ | Sigmoid | Erase irrelevant history |
+| **Input Gate** | $i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i)$ | Sigmoid | Select which new info to keep |
+| **Candidate** | $\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$ | Tanh | Generate potential new memories |
+| **Cell State** | $C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t$ | Linear | The "Conveyor Belt" (Long-term) |
+| **Output Gate** | $o_t = \sigma(W_o \cdot [h_{t-1}, x_t] + b_o)$ | Sigmoid | Filter for the hidden state |
+| **Hidden State**| $h_t = o_t \odot \tanh(C_t)$ | Tanh | Current context / Prediction |
+
+> [!NOTE]
+> **Tutor Deep Dive: Sigmoid vs. Tanh**
+> * **Sigmoid** is used for **gates** because it outputs $[0, 1]$, acting like a binary switch.
+> * **Tanh** is used for **values/candidates** because it outputs $[-1, 1]$, which is better for centered data distribution and allows the cell state to increase or decrease.
