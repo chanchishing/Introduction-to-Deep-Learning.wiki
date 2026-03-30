@@ -60,7 +60,7 @@ graph TD
 - **`+` (Pointwise Addition):** This is the **linear update** of the Cell State. 
     * **Key Insight:** In standard RNNs, we multiply by weights at every step, which causes gradients to vanish. In LSTMs, we **add** the new info, creating a "highway" for the gradient to travel back in time unchanged.
 
-* **Dashed/Connecting Lines:** These show the distribution of the $[h_{t-1}, x_t]$ signals to the four internal LTSM cell components (Forget, Input, Candidate, and Output).
+* **Dashed/Connecting Lines:** These show the distribution of the $[h_{t-1}, x_t]$ signals to the four internal LSTM cell components (Forget, Input, Candidate, and Output).
 
 
 ### 2.2 LSTM Gates in a Cell
