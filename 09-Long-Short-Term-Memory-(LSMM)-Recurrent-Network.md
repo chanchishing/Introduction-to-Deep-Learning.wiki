@@ -204,8 +204,8 @@ When stacking LSTMs, it is vital to distinguish between how the two states ($h$ 
 graph TD
     %% Timestep t-1
     subgraph T_prev [Timestep t-1]
-        L2_Ct_prev[C_t-1 ^2]
-        L1_Ct_prev[C_t-1 ^1]
+        L2_Ct_prev[Layer 2 of C_t-1]
+        L1_Ct_prev[Layer 1 of C_t-1]
     end
 
     %% Timestep t
