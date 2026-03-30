@@ -268,3 +268,7 @@ graph TD
     style L2_Cell fill:#fff59d
 ```
 
+| Direction | Movement | Data Shared | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Horizontal** | $t \to t+1$ | $h_t$ and $C_t$ | Sequence memory (Context) |
+| **Vertical** | $Layer_l \to Layer_{l+1}$ | $h_t$ only | Feature extraction (Hierarchy) |
