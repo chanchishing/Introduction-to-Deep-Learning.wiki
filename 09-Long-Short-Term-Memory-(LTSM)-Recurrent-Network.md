@@ -106,7 +106,7 @@ The variables above represent different mathematical objects:
 | :--- | :--- | :--- | :--- |
 | **Forget Gate** | $f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)$ | Sigmoid | Erase irrelevant history |
 | **Input Gate** | $i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i)$ | Sigmoid | Select which new info to keep |
-| **Candidate** | $\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$ | Tanh | Generate potential new memories |
+| **Candidate** | $\tilde{C}\_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$ | Tanh | Generate potential new memories |
 | **Cell State** | $C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t$ | Linear | The "Conveyor Belt" (Long-term) |
 | **Output Gate** | $o_t = \sigma(W_o \cdot [h_{t-1}, x_t] + b_o)$ | Sigmoid | Filter for the hidden state |
 | **Hidden State**| $h_t = o_t \odot \tanh(C_t)$ | Tanh | Current context / Prediction |
