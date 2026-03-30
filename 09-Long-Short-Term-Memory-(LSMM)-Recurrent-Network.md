@@ -100,7 +100,7 @@ The variables above represent different mathematical objects:
 
 **The Flow:** $\text{Matrix } (h \times [h+d]) \cdot \text{Vector } ([h+d] \times 1) = \text{Gate Vector } (h \times 1)$
 
-#### 4. Summary Table: LSTM Equations
+#### Summary Table: LSTM Equations
 
 | Component | Equation | Activation | Purpose |
 | :--- | :--- | :--- | :--- |
@@ -116,7 +116,7 @@ The variables above represent different mathematical objects:
 > * **Sigmoid** is used for **gates** because it outputs $[0, 1]$, acting like a binary switch.
 > * **Tanh** is used for **values/candidates** because it outputs $[-1, 1]$, which is better for centered data distribution and allows the cell state to increase or decrease.
 
-## 5. Deep (Stacked) LSTMs
+## 3. Deep (Stacked) LSTMs
 To increase the representational power of the model, we can stack multiple LSTM cells on top of each other. 
 
 ### Key Mechanics:
@@ -163,7 +163,7 @@ When stacking LSTMs, we use superscript $(l)$ to track the vertical position:
 > **Tutor Insight:** Stacking LSTMs allows the model to build a hierarchy of features. However, adding too many layers can make the model difficult to train and prone to overfitting. Most production models use 2 to 4 layers.
 
 
-### 5.1 Summary of Prediction Logic
+### 3.1 Summary of Prediction Logic
 
 The LSTM cell itself does not output a probability or a class. Instead, it provides a "context-rich" hidden state vector ($h_t$). To get a prediction ($\hat{y}_t$), we pass this vector through a standard linear transformation.
 
@@ -193,7 +193,7 @@ graph LR
 ```
 
 
-### 5.2 The Vertical vs. Horizontal Flow
+### 3.2 The Vertical vs. Horizontal Flow
 When stacking LSTMs, it is vital to distinguish between how the two states ($h$ and $C$) travel.
 
 * **$C_t$ (Horizontal Only):** The Cell State remains inside its original layer. It only moves from $t-1 \to t$.
