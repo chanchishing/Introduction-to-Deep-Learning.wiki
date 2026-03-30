@@ -5,14 +5,14 @@ Standard RNNs suffer from **Vanishing Gradients**. When backpropagating through 
 
 LSTMs solve this by using a **Cell State** ($C_t$) and a series of **Gates** to carefully regulate the flow of information.
 
-## 2. The LSTM Architecture
+## 2. The LSTM Cell Architecture
 
 - The LSTM's power lies in its ability to selectively add or remove information from the **Cell State** ($C_t$), which acts as a long-term memory conveyor belt.  
 
 - Refer to the LSTM Cell diagram below , think of the **Cell State ($C_t$)** as a long-term conveyor belt (Long-Term Memory) and the **Hidden State ($h_t$)** as the specific information being put to work for the current prediction (Short-Term Memory).
 
 
-### The LSTM Cell Diagam
+### 2.1 The LSTM Cell Diagam
 
 The diagram below represents a single LSTM cell. Unlike a standard RNN, which has a single tanh layer, this cell contains four interacting components.
 
@@ -63,7 +63,7 @@ graph TD
 * **Dashed/Connecting Lines:** These show the distribution of the $[h_{t-1}, x_t]$ signals to the four internal LTSM cell components (Forget, Input, Candidate, and Output).
 
 
-### 3. LSTM Gates
+### 2.2 LSTM Gates in a Cell
 
 #### A. Forget Gate ($f_t$)
 **Function:** Decides what information is no longer useful and should be discarded.
@@ -117,12 +117,35 @@ The variables above represent different mathematical objects:
 > * **Tanh** is used for **values/candidates** because it outputs $[-1, 1]$, which is better for centered data distribution and allows the cell state to increase or decrease.
 
 ## 5. Deep (Stacked) LSTMs
-To increase the representational power of the model, we can stack multiple LSTM layers on top of each other. 
+To increase the representational power of the model, we can stack multiple LSTM cells on top of each other. 
 
 ### Key Mechanics:
 * **Vertical Flow:** The hidden state $h_t^{(l-1)}$ from layer $l-1$ serves as the input $x_t^{(l)}$ for layer $l$.
 * **State Isolation:** Each layer maintains its own unique **Cell State ($C_t$)** and **Hidden State ($h_t$)**. They do not share memory.
 * **Final Prediction:** Only the hidden state of the **top-most layer** is typically used to calculate the output $\hat{y}_t$.
+
+```Mermaid
+graph TD
+    subgraph Layer2 [Layer 2: High-Level Features]
+    L2_C1[h_t-1] --> L2_Cell[LSTM Cell t]
+    L2_Cell --> L2_C2[h_t]
+    end
+
+    subgraph Layer1 [Layer 1: Low-Level Features]
+    L1_C1[h_t-1] --> L1_Cell[LSTM Cell t]
+    L1_Cell --> L1_C2[h_t]
+    end
+
+    %% Vertical Connections
+    Input[Input x_t] --> L1_Cell
+    L1_Cell -- "h_t becomes input" --> L2_Cell
+    L2_Cell -- "Final Hidden State" --> Prediction[Softmax / Output y_t]
+
+    %% Styling
+    style L2_Cell fill:#fff59d,stroke:#333
+    style L1_Cell fill:#80deea,stroke:#333
+    style Prediction fill:#f48fb1,stroke:#333
+```
 
 > [!NOTE]
 > **Tutor Insight:** Stacking LSTMs allows the model to build a hierarchy of features. However, adding too many layers can make the model difficult to train and prone to overfitting. Most production models use 2 to 4 layers.
