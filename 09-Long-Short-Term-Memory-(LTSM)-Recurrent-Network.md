@@ -90,6 +90,16 @@ graph TD
 * **Hidden State Formula:** $h_t = o_t \odot \tanh(C_t)$
 * **Usage:** $h_t$ is the "visible" state used for predictions and passed to the next cell.
 
+#### Mathematical Note: Tensors and Shapes
+The variables above represent different mathematical objects:
+
+* **$x_t$**: Input vector of size $(d \times 1)$.
+* **$h_t, C_t$**: Hidden and Cell state vectors of size $(h \times 1)$.
+* **$W_f, W_i, W_C, W_o$**: Learnable weight **Matrices** of size $(h \times [h + d])$.
+* **$b_f, b_i, b_C, b_o$**: Bias vectors of size $(h \times 1)$.
+
+**The Flow:** $\text{Matrix } (h \times [h+d]) \cdot \text{Vector } ([h+d] \times 1) = \text{Gate Vector } (h \times 1)$
+
 #### 4. Summary Table: LSTM Equations
 
 | Component | Equation | Activation | Purpose |
