@@ -100,7 +100,7 @@ The variables above represent different mathematical objects:
 
 **The Flow:** $\text{Matrix } (h \times [h+d]) \cdot \text{Vector } ([h+d] \times 1) = \text{Gate Vector } (h \times 1)$
 
-#### Summary Table: LSTM Equations
+#### E. Summary Table: LSTM Equations
 
 | Component | Equation | Activation | Purpose |
 | :--- | :--- | :--- | :--- |
