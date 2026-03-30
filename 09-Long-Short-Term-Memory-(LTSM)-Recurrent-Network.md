@@ -5,14 +5,16 @@ Standard RNNs suffer from **Vanishing Gradients**. When backpropagating through 
 
 LSTMs solve this by using a **Cell State** ($C_t$) and a series of **Gates** to carefully regulate the flow of information.
 
-## 2. The LSTM Architecture: Gates & Flow
+## 2. The LSTM Architecture
+
+- The LSTM's power lies in its ability to selectively add or remove information from the **Cell State** ($C_t$), which acts as a long-term memory conveyor belt.  
+
+- Refer to the LSTM Cell diagram below , think of the **Cell State ($C_t$)** as a long-term conveyor belt (Long-Term Memory) and the **Hidden State ($h_t$)** as the specific information being put to work for the current prediction (Short-Term Memory).
+
+
+### The LSTM Cell Diagam
 
 The diagram below represents a single LSTM cell. Unlike a standard RNN, which has a single tanh layer, this cell contains four interacting layers.
-
-## 3. The Gates of an LSTM Cell
-
-
-### LSTM Cell Diagram (Lecture Style)
 
 ```mermaid
 graph TD
@@ -49,7 +51,7 @@ graph TD
     style ADD1 fill:#333,color:#fff
 ```
 
-### Operations & Symbols
+#### Operations & Symbols
 
 - **`[ , ]` (Concatenation Layer):** This merges the previous hidden state $h_{t-1}$ and the current input $x_t$ into a single vector. This combined vector is the "raw material" fed into all four gates.
 
@@ -61,40 +63,32 @@ graph TD
 * **Dashed/Connecting Lines:** These show the distribution of the $[h_{t-1}, x_t]$ signals to the four internal neural network layers (Forget, Input, Candidate, and Output).
 
 
-## 3. The Gates of an LSTM Cell
+### 3. LSTM Gates
 
-- The LSTM's power lies in its ability to selectively add or remove information from the **Cell State** ($C_t$), which acts as a long-term memory conveyor belt.  
-
-- Think of the **Cell State ($C_t$)** as a long-term conveyor belt (Long-Term Memory) and the **Hidden State ($h_t$)** as the specific information being put to work for the current prediction (Short-Term Memory).
-
-
-
-### A. Forget Gate ($f_t$)
+#### A. Forget Gate ($f_t$)
 **Function:** Decides what information is no longer useful and should be discarded.
 * **Formula:** $f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)$
 * **Logic:** Outputs a value between $0$ (forget completely) and $1$ (keep entirely).
 * **Example:** When a new subject appears in a sentence, the gate may "forget" the gender of the previous subject.
 
-### B. Input Gate ($i_t$) & Candidate Values ($\tilde{C}_t$)
+#### B. Input Gate ($i_t$) & Candidate Values ($\tilde{C}_t$)
 **Function:** Decides what new information is worth storing in the long-term memory.
 1. **Input Gate ($i_t$):** $i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i)$ — Determines *which* dimensions of the cell state to update.
 2. **Candidate ($\tilde{C}_t$):** $\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$ — Creates a vector of *new* values that could be added.
 * **Update Calculation:** The actual new info added is $i_t \odot \tilde{C}_t$.
 
-### C. Updating Cell State ($C_t$)
+#### C. Updating Cell State ($C_t$)
 **Function:** Merges the old memory with the new filtered input.
 * **Formula:** $C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t$
 * **Key Insight:** Because this update uses **addition** rather than multiplication, the gradient can flow through many timesteps without vanishing. This is the "secret sauce" of LSTMs.
 
-### D. Output Gate ($o_t$)
+#### D. Output Gate ($o_t$)
 **Function:** Decides what parts of the Cell State ($C_t$) to export to the Hidden State ($h_t$).
 * **Gate Formula:** $o_t = \sigma(W_o \cdot [h_{t-1}, x_t] + b_o)$
 * **Hidden State Formula:** $h_t = o_t \odot \tanh(C_t)$
 * **Usage:** $h_t$ is the "visible" state used for predictions and passed to the next cell.
 
----
-
-## 4. Summary Table: LSTM Equations
+#### 4. Summary Table: LSTM Equations
 
 | Component | Equation | Activation | Purpose |
 | :--- | :--- | :--- | :--- |
