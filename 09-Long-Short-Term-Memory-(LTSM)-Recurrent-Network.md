@@ -9,6 +9,9 @@ LSTMs solve this by using a **Cell State** ($C_t$) and a series of **Gates** to 
 
 The diagram below represents a single LSTM cell. Unlike a standard RNN, which has a single tanh layer, this cell contains four interacting layers.
 
+## 3. The Gates of an LSTM Cell
+
+
 ### LSTM Cell Diagram (Lecture Style)
 
 ```mermaid
@@ -48,22 +51,23 @@ graph TD
 
 ### Operations & Symbols
 
+- **`[ , ]` (Concatenation Layer):** This merges the previous hidden state $h_{t-1}$ and the current input $x_t$ into a single vector. This combined vector is the "raw material" fed into all four gates.
 
-* **`[ , ]` (Concatenation Layer):** This merges the previous hidden state $h_{t-1}$ and the current input $x_t$ into a single vector. This combined vector is the "raw material" fed into all four gates.
-
-* **`x` (Pointwise Multiplication / Gating):** * This represents the "Gating" action. 
+- **`x` (Pointwise Multiplication / Gating):** * This represents the "Gating" action. 
     * By multiplying the data by a value from the Sigmoid layer ($0$ to $1$), the cell decides how much information to let through.
-* **`+` (Pointwise Addition):** * This is the **linear update** of the Cell State. 
+- **`+` (Pointwise Addition):** * This is the **linear update** of the Cell State. 
     * **Key Insight:** In standard RNNs, we multiply by weights at every step, which causes gradients to vanish. In LSTMs, we **add** the new info, creating a "highway" for the gradient to travel back in time unchanged.
 
 * **Dashed/Connecting Lines:** These show the distribution of the $[h_{t-1}, x_t]$ signals to the four internal neural network layers (Forget, Input, Candidate, and Output).
 
-> [!TIP]
-> **Tutor Insight:** Think of the **Cell State ($C_t$)** as a long-term conveyor belt (Long-Term Memory) and the **Hidden State ($h_t$)** as the specific information being put to work for the current prediction (Short-Term Memory).
 
-## 3. The Four Pillars of an LSTM Cell
+## 3. The Gates of an LSTM Cell
 
-The LSTM's power lies in its ability to selectively add or remove information from the **Cell State** ($C_t$), which acts as a long-term memory conveyor belt.
+- The LSTM's power lies in its ability to selectively add or remove information from the **Cell State** ($C_t$), which acts as a long-term memory conveyor belt.  
+
+- Think of the **Cell State ($C_t$)** as a long-term conveyor belt (Long-Term Memory) and the **Hidden State ($h_t$)** as the specific information being put to work for the current prediction (Short-Term Memory).
+
+
 
 ### A. Forget Gate ($f_t$)
 **Function:** Decides what information is no longer useful and should be discarded.
