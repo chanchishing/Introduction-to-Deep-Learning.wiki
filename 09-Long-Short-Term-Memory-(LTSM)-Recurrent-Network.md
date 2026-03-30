@@ -161,10 +161,13 @@ For a classification task, the final output is calculated as:
 $$\hat{y}_t = \text{Softmax}(W_y h_t^{(L)} + b_y)$$
 
 **Where:**
-* **$h_t^{(L)}$**: The hidden state from the **top-most layer** ($L$) at the current timestep.
-* **$W_y$**: A learnable Weight matrix of size $(\text{output\_dim} \times \text{hidden\_dim})$.
-* **$b_y$**: A learnable Bias vector of size $(\text{output\_dim} \times 1)$.
-* **Softmax**: An activation function that turns the "logits" into a probability distribution (summing to 1).
+- **$h_t^{(L)}$**: The hidden state from the **top-most layer** \($L$\) at the current timestep.
+
+- **$W_y$**: A learnable Weight matrix of size $(\text{output}\_{dim} \times \text{hidden}\_{dim})$.
+
+- **$b_y$**: A learnable Bias vector of size $(\text{output}_{dim} \times 1)$.
+
+- **Softmax**: An activation function that turns the "logits" into a probability distribution (summing to 1).
 
 ### Workflow Diagram
 ```mermaid
