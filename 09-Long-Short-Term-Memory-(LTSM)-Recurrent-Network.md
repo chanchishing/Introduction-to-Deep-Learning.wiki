@@ -74,15 +74,9 @@ graph TD
 #### B. Input Gate ($i_t$) & Candidate Values ($\tilde{C}_t$)
 **Function:** Decides what new information is worth storing in the long-term memory.
 1. **Input Gate ($i_t$):** $i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i)$ — Determines *which* dimensions of the cell state to update.
-2. **Candidate ($\tilde{C}_t$\):** $\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$ — Creates a vector of *new* values that could be added.
+2. **Candidate ($\tilde{C}_t$\):** $\tilde{C}\_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$ — Creates a vector of *new* values that could be added.
 * **Update Calculation:** The actual new info added is $i_t \odot \tilde{C}_t$.
 
-$\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$
-
-$\widetilde{C}_t =\tanh$ $(W_C \cdot h_{t}$
-
-
-$\tilde{C}\_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$
 
 
 #### C. Updating Cell State ($C_t$)
