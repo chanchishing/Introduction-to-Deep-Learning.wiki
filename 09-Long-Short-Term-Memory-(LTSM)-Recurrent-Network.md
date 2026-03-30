@@ -124,7 +124,7 @@ To increase the representational power of the model, we can stack multiple LSTM 
 * **State Isolation:** Each layer maintains its own unique **Cell State ($C_t$)** and **Hidden State ($h_t$)**. They do not share memory.
 * **Final Prediction:** Only the hidden state of the **top-most layer** is typically used to calculate the output $\hat{y}_t$.
 
-```Mermaid
+```mermaid
 graph TD
     subgraph Layer2 [Layer 2: High-Level Features]
     L2_C1[h_t-1] --> L2_Cell[LSTM Cell t]
