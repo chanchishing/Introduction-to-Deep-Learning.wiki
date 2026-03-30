@@ -151,7 +151,7 @@ graph TD
 > **Tutor Insight:** Stacking LSTMs allows the model to build a hierarchy of features. However, adding too many layers can make the model difficult to train and prone to overfitting. Most production models use 2 to 4 layers.
 
 
-## 6. Summary of Prediction Logic
+### 5.1 Summary of Prediction Logic
 
 The LSTM cell itself does not output a probability or a class. Instead, it provides a "context-rich" hidden state vector ($h_t$). To get a prediction ($\hat{y}_t$), we pass this vector through a standard linear transformation.
 
@@ -175,4 +175,4 @@ graph LR
     
     style H fill:#fff59d,stroke:#333
     style Y fill:#f48fb1,stroke:#333
-```mermaid
+```
