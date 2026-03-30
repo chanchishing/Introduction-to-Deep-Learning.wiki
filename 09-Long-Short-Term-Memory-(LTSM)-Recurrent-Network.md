@@ -230,3 +230,6 @@ graph TD
     style L1_Ct_prev fill:none,stroke-dasharray: 5 5
     style L2_Ct_prev fill:none,stroke-dasharray: 5 5
 ```
+- **$C_t^{(l)}$** stays in Layer $l$.
+- **$h_t^{(l)}$** is passed to Layer $l+1$.
+- If you have a 3-layer LSTM, you actually have 3 separate "conveyor belts" running in parallel, one for each level of abstraction.
