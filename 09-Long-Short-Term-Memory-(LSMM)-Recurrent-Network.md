@@ -233,3 +233,38 @@ graph TD
 - **$C_t^{(l)}$** stays in Layer $l$.
 - **$h_t^{(l)}$** is passed to Layer $l+1$.
 - If you have a 3-layer LSTM, you actually have 3 separate "conveyor belts" running in parallel, one for each level of abstraction.
+
+### 3.3 Visualizing the 2D Grid (Time vs. Depth)
+
+To understand stacking, visualize the model as a grid where information flows in two directions:
+1.  **Horizontally:** Through **Time** (Timestep $t-1 \to t \to t+1$).
+2.  **Vertically:** Through **Layers** (Layer $l-1 \to l \to l+1$).
+
+```mermaid
+graph TD
+    subgraph Timestep_T [Timestep t]
+        direction TB
+        L2_Cell[Layer 2 Cell]
+        L1_Cell[Layer 1 Cell]
+    end
+
+    subgraph Timestep_T_Plus [Timestep t+1]
+        direction TB
+        L2_Next[Layer 2 Cell]
+        L1_Next[Layer 1 Cell]
+    end
+
+    %% Horizontal Flow (Time)
+    L1_Cell -- "h_t, C_t" --> L1_Next
+    L2_Cell -- "h_t, C_t" --> L2_Next
+
+    %% Vertical Flow (Stacking)
+    Input[Input x_t] --> L1_Cell
+    L1_Cell -- "h_t" --> L2_Cell
+    L2_Cell --> Prediction[y_t]
+
+    %% Axis Labels
+    style L1_Cell fill:#80deea
+    style L2_Cell fill:#fff59d
+```
+
