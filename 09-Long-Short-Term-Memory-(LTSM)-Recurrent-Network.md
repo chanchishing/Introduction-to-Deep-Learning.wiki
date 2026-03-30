@@ -191,3 +191,42 @@ graph LR
     style H fill:#fff59d,stroke:#333
     style Y fill:#f48fb1,stroke:#333
 ```
+
+
+### 5.2 The Vertical vs. Horizontal Flow
+When stacking LSTMs, it is vital to distinguish between how the two states ($h$ and $C$) travel.
+
+* **$C_t$ (Horizontal Only):** The Cell State remains inside its original layer. It only moves from $t-1 \to t$.
+* **$h_t$ (Horizontal & Vertical):** The Hidden State moves forward in time ($t \to t+1$) **and** upward through the stack (Layer $l \to l+1$).
+
+#### Deep LSTM State Flow Diagram
+```mermaid
+graph TD
+    %% Timestep t-1
+    subgraph T_prev [Timestep t-1]
+        L2_Ct_prev[C_t-1 ^2]
+        L1_Ct_prev[C_t-1 ^1]
+    end
+
+    %% Timestep t
+    subgraph T_curr [Timestep t]
+        direction TB
+        L2_Cell[LSTM Cell Layer 2]
+        L1_Cell[LSTM Cell Layer 1]
+    end
+
+    %% Horizontal Flow (Internal Memory)
+    L1_Ct_prev -- "Internal" --> L1_Cell
+    L2_Ct_prev -- "Internal" --> L2_Cell
+
+    %% Vertical Flow (Inter-layer Communication)
+    Input[Input x_t] --> L1_Cell
+    L1_Cell -- "h_t ^1" --> L2_Cell
+    L2_Cell -- "h_t ^2" --> Output[Prediction y_t]
+
+    %% Styling
+    style L1_Cell fill:#80deea,stroke:#333
+    style L2_Cell fill:#fff59d,stroke:#333
+    style L1_Ct_prev fill:none,stroke-dasharray: 5 5
+    style L2_Ct_prev fill:none,stroke-dasharray: 5 5
+```
