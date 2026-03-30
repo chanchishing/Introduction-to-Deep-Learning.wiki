@@ -14,7 +14,7 @@ LSTMs solve this by using a **Cell State** ($C_t$) and a series of **Gates** to 
 
 ### The LSTM Cell Diagam
 
-The diagram below represents a single LSTM cell. Unlike a standard RNN, which has a single tanh layer, this cell contains four interacting layers.
+The diagram below represents a single LSTM cell. Unlike a standard RNN, which has a single tanh layer, this cell contains four interacting components.
 
 ```mermaid
 graph TD
