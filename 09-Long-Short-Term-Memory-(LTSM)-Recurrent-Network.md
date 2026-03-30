@@ -79,9 +79,11 @@ graph TD
 
 $\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$
 
-$\tilde{C}_t = \tanh{(W_C \cdot h_t)}$
+$\widetilde{C}_t =\tanh$ $(W_C \cdot h_{t}$
 
-$\tilde{C}_t = \tanh{(W_C \cdot h_{t-1})}$
+
+$\tilde{C}\_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$
+
 
 #### C. Updating Cell State ($C_t$)
 **Function:** Merges the old memory with the new filtered input.
