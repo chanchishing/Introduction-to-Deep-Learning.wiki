@@ -55,9 +55,9 @@ graph TD
 
 - **`[ , ]` (Concatenation Layer):** This merges the previous hidden state $h_{t-1}$ and the current input $x_t$ into a single vector. This combined vector is the "raw material" fed into all four gates.
 
-- **`x` (Pointwise Multiplication / Gating):** * This represents the "Gating" action. 
+- **`x` (Pointwise Multiplication / Gating):** This represents the "Gating" action. 
     * By multiplying the data by a value from the Sigmoid layer ($0$ to $1$), the cell decides how much information to let through.
-- **`+` (Pointwise Addition):** * This is the **linear update** of the Cell State. 
+- **`+` (Pointwise Addition):** This is the **linear update** of the Cell State. 
     * **Key Insight:** In standard RNNs, we multiply by weights at every step, which causes gradients to vanish. In LSTMs, we **add** the new info, creating a "highway" for the gradient to travel back in time unchanged.
 
 * **Dashed/Connecting Lines:** These show the distribution of the $[h_{t-1}, x_t]$ signals to the four internal LTSM cell components (Forget, Input, Candidate, and Output).
@@ -76,6 +76,12 @@ graph TD
 1. **Input Gate ($i_t$):** $i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i)$ — Determines *which* dimensions of the cell state to update.
 2. **Candidate ($\tilde{C}_t$\):** $\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$ — Creates a vector of *new* values that could be added.
 * **Update Calculation:** The actual new info added is $i_t \odot \tilde{C}_t$.
+
+$\tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C)$
+
+$\tilde{C}_t = \tanh{(W_C \cdot h_t)}$
+
+$\tilde{C}_t = \tanh{(W_C \cdot h_{t-1})}$
 
 #### C. Updating Cell State ($C_t$)
 **Function:** Merges the old memory with the new filtered input.
