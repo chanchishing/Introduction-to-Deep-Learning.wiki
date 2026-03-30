@@ -126,12 +126,12 @@ To increase the representational power of the model, we can stack multiple LSTM 
 
 ```mermaid
 graph TD
-    subgraph Layer2 [Layer 2 (l): High-Level Features]
+    subgraph Layer2 [Layer 2: High-Level Features]
     L2_C1[h_t-1] --> L2_Cell[LSTM Cell t]
     L2_Cell --> L2_C2[h_t]
     end
 
-    subgraph Layer1 [Layer 1 (l-1): Low-Level Features]
+    subgraph Layer1 [Layer 1: Low-Level Features]
     L1_C1[h_t-1] --> L1_Cell[LSTM Cell t]
     L1_Cell --> L1_C2[h_t]
     end
@@ -146,6 +146,18 @@ graph TD
     style L1_Cell fill:#80deea,stroke:#333
     style Prediction fill:#f48fb1,stroke:#333
 ```
+
+### Mathematical Mapping of Stacked Layers
+When stacking LSTMs, we use superscript $(l)$ to track the vertical position:
+
+1. **Input to Layer 1:** $x_t^{(1)}$ is the raw data (e.g., word embedding).
+2. **Input to Layer $l$:** $x_t^{(l)} = h_t^{(l-1)}$. The hidden state of the lower layer becomes the input for the layer above.
+3. **Hidden State of Layer $l$:** $h_t^{(l)}$ is calculated using the gates within that specific layer.
+4. **Final Output:** Usually derived from the last layer $L$: $\hat{y}_t = f(h_t^{(L)})$.
+
+> [!CAUTION]
+> **Common Misconception:** Each layer has its own unique weights ($W^{(l)}$) and biases ($b^{(l)}$). Layer 1 and Layer 2 do **not** share the same parameters, even though they share the same LSTM logic.
+
 
 > [!NOTE]
 > **Tutor Insight:** Stacking LSTMs allows the model to build a hierarchy of features. However, adding too many layers can make the model difficult to train and prone to overfitting. Most production models use 2 to 4 layers.
