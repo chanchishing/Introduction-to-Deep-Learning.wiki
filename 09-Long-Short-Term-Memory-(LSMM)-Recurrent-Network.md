@@ -117,7 +117,7 @@ The variables above represent different mathematical objects:
 > * **Tanh** is used for **values/candidates** because it outputs $[-1, 1]$, which is better for centered data distribution and allows the cell state to increase or decrease.
 
 ## 3. Deep (Stacked) LSTMs
-To increase the representational power of the model, we can stack multiple LSTM cells on top of each other. 
+To increase the representational power of the model, we can vertically stack multiple LSTM cells on top of each other. 
 
 ### Key Mechanics:
 * **Vertical Flow:** The hidden state $h_t^{(l-1)}$ from layer $l-1$ serves as the input $x_t^{(l)}$ for layer $l$.
