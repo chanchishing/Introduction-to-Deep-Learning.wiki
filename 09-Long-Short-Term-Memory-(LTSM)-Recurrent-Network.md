@@ -68,7 +68,7 @@ graph TD
 #### A. Forget Gate ($f_t$)
 **Function:** Decides what information is no longer useful and should be discarded.
 * **Formula:** $f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)$
-* **Logic:** Outputs a value between $0$ (forget completely) and $1$ (keep entirely).
+* **Logic:** Outputs a vector of values between $0$ (forget completely) and $1$ (keep entirely).
 * **Example:** When a new subject appears in a sentence, the gate may "forget" the gender of the previous subject.
 
 #### B. Input Gate ($i_t$) & Candidate Values ($\tilde{C}_t$)
