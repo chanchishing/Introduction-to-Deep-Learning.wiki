@@ -126,12 +126,12 @@ To increase the representational power of the model, we can stack multiple LSTM 
 
 ```mermaid
 graph TD
-    subgraph Layer2 [Layer 2: High-Level Features]
+    subgraph Layer2 [Layer 2 (l): High-Level Features]
     L2_C1[h_t-1] --> L2_Cell[LSTM Cell t]
     L2_Cell --> L2_C2[h_t]
     end
 
-    subgraph Layer1 [Layer 1: Low-Level Features]
+    subgraph Layer1 [Layer 1 (l-1): Low-Level Features]
     L1_C1[h_t-1] --> L1_Cell[LSTM Cell t]
     L1_Cell --> L1_C2[h_t]
     end
