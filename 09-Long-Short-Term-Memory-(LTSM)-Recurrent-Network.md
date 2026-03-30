@@ -5,51 +5,6 @@ Standard RNNs suffer from **Vanishing Gradients**. When backpropagating through 
 
 LSTMs solve this by using a **Cell State** ($C_t$) and a series of **Gates** to carefully regulate the flow of information.
 
----
-
-## 2. The LSTM Architecture: Gates & Flow
-
-The diagram below represents a single LSTM cell. Unlike a standard RNN, which has a single tanh layer, this cell contains four interacting layers.
-
-### LSTM Cell Diagram (Lecture Style)
-
-```mermaid
-graph TD
-    %% Inputs
-    H_prev[h_t-1] --> CONCAT["[ , ] Concatenate"]
-    X_in[x_t] --> CONCAT
-    C_prev[C_t-1] -- "Cell State (Long-term)" --> MULT1((x))
-
-    %% Gate Calculations
-    CONCAT -.-> F_GATE[Forget Gate σ]
-    CONCAT -.-> I_GATE[Input Gate σ]
-    CONCAT -.-> C_CAND[Candidate tanh]
-    CONCAT -.-> O_GATE[Output Gate σ]
-
-    %% Main Flow Logic
-    F_GATE --> MULT1
-    I_GATE --> MULT2((x))
-    C_CAND --> MULT2
-    MULT1 --> ADD1((+))
-    MULT2 --> ADD1
-    
-    %% Cell State to Output
-    ADD1 --> C_curr[C_t]
-    ADD1 --> TANH_OUT[tanh]
-    TANH_OUT --> MULT3((x))
-    O_GATE --> MULT3
-    MULT3 --> H_curr[h_t]
-
-    %% Styling
-    style CONCAT fill:#f9f,stroke:#333,stroke-width:2px
-    style MULT1 fill:#333,color:#fff
-    style MULT2 fill:#333,color:#fff
-    style MULT3 fill:#333,color:#fff
-    style ADD1 fill:#333,color:#fff
-```
----
-
-
 ## 2. The LSTM Architecture: Gates & Flow
 
 The diagram below represents a single LSTM cell. Unlike a standard RNN, which has a single tanh layer, this cell contains four interacting layers.
@@ -91,14 +46,16 @@ graph TD
     style ADD1 fill:#333,color:#fff
 ```
 
-### Understanding the Operations & Symbols
-To mirror the lecture notes exactly, here is what the operational symbols represent:
+### Operations & Symbols
+
 
 * **`[ , ]` (Concatenation Layer):** This merges the previous hidden state $h_{t-1}$ and the current input $x_t$ into a single vector. This combined vector is the "raw material" fed into all four gates.
+
 * **`x` (Pointwise Multiplication / Gating):** * This represents the "Gating" action. 
     * By multiplying the data by a value from the Sigmoid layer ($0$ to $1$), the cell decides how much information to let through.
 * **`+` (Pointwise Addition):** * This is the **linear update** of the Cell State. 
     * **Key Insight:** In standard RNNs, we multiply by weights at every step, which causes gradients to vanish. In LSTMs, we **add** the new info, creating a "highway" for the gradient to travel back in time unchanged.
+
 * **Dashed/Connecting Lines:** These show the distribution of the $[h_{t-1}, x_t]$ signals to the four internal neural network layers (Forget, Input, Candidate, and Output).
 
 > [!TIP]
