@@ -115,3 +115,14 @@ The variables above represent different mathematical objects:
 > **Tutor Deep Dive: Sigmoid vs. Tanh**
 > * **Sigmoid** is used for **gates** because it outputs $[0, 1]$, acting like a binary switch.
 > * **Tanh** is used for **values/candidates** because it outputs $[-1, 1]$, which is better for centered data distribution and allows the cell state to increase or decrease.
+
+## 5. Deep (Stacked) LSTMs
+To increase the representational power of the model, we can stack multiple LSTM layers on top of each other. 
+
+### Key Mechanics:
+* **Vertical Flow:** The hidden state $h_t^{(l-1)}$ from layer $l-1$ serves as the input $x_t^{(l)}$ for layer $l$.
+* **State Isolation:** Each layer maintains its own unique **Cell State ($C_t$)** and **Hidden State ($h_t$)**. They do not share memory.
+* **Final Prediction:** Only the hidden state of the **top-most layer** is typically used to calculate the output $\hat{y}_t$.
+
+> [!NOTE]
+> **Tutor Insight:** Stacking LSTMs allows the model to build a hierarchy of features. However, adding too many layers can make the model difficult to train and prone to overfitting. Most production models use 2 to 4 layers.
