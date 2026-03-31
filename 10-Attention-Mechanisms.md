@@ -55,7 +55,6 @@ As established in Section 1, embeddings provide semantic meaning but lack struct
 * **The Problem:** Without PE, "Dog bites man" and "Man bites dog" result in identical hidden representations.
 * **The Solution:** We add a unique positional signal to each token embedding.
 
----
 
 ### 2.2 Sinusoidal Positional Encoding
 The original Transformer uses fixed sinusoidal functions of varying frequencies to map each position $pos$ and dimension index $i$ to a unique value.
