@@ -45,4 +45,63 @@ $$\cos(\theta) = \frac{A \cdot B}{\|A\| \|B\|}$$
 > **Note:** This leads to the famous linguistic analogies: 
 > $$Vector(\text{"King"}) - Vector(\text{"Man"}) + Vector(\text{"Woman"}) \approx Vector(\text{"Queen"})$$
 
+## 2. The Attention Mechanism (Sequence-to-Sequence)
 
+### 2.1 The Encoder-Decoder Bottleneck
+In a standard Sequence-to-Sequence (Seq2Seq) model, the Encoder must compress the entire input sentence into a single **fixed-size context vector** ($c$).
+
+
+#### The Problem:
+1.  **Information Loss:** For long sentences, a single vector cannot capture all the nuances.
+2.  **Vanishing Gradient:** By the time the decoder starts, the "signal" from the beginning of the input sentence has often faded.
+3.  **Efficiency:** The model tries to "force-fit" variable-length input into a fixed-length bottleneck.
+
+### 2.2 The Attention Intuition: "Looking Back"
+Instead of forcing the Decoder to rely on one static vector, **Attention** allows the Decoder to "look back" at all hidden states produced by the Encoder.
+
+* **Human Analogy:** When a human translates "The cat sat on the mat," as they write the French word *"chat"*, they are specifically looking at the English word *"cat"*. 
+* **Mechanism:** The model assigns a "weight" to each input word based on its relevance to the current word being generated.
+
+
+### 2.3 Mathematical Formulation of Attention
+Attention is computed in three distinct steps for every timestep $t$ in the Decoder.
+
+#### Step 1: Scoring ($e_{ti}$)
+Compare the current Decoder hidden state ($s_t$) with every Encoder hidden state ($h_i$) to find a "match" score.
+$$e_{ti} = \text{score}(s_t, h_i)$$
+
+#### Step 2: Normalization ($\alpha_{ti}$)
+Convert these raw scores into a probability distribution using the **Softmax** function.
+$$\alpha_{ti} = \frac{\exp(e_{ti})}{\sum_{j} \exp(e_{tj})}$$
+* **Property:** $\sum_{i} \alpha_{ti} = 1$. This ensures the "attention" is distributed across the input.
+
+#### Step 3: The Context Vector ($c_t$)
+Calculate a **weighted sum** of all Encoder states. Unlike the bottleneck model, this $c_t$ is dynamic and changes at every timestep $t$.
+$$c_t = \sum_{i} \alpha_{ti} h_i$$
+
+
+### 2.4 Architecture Flow
+```mermaid
+graph LR
+    subgraph Encoder
+    h1[h1: The]
+    h2[h2: cat]
+    h3[h3: sat]
+    end
+
+    subgraph Attention_Layer
+    Score[Score & Softmax]
+    end
+
+    subgraph Decoder
+    st[st: Decoder State]
+    ct[ct: Context Vector]
+    end
+
+    h1 --> Score
+    h2 --> Score
+    h3 --> Score
+    st --> Score
+    Score --> ct
+    ct --> Output[Output: chat]
+```
