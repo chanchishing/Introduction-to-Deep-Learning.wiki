@@ -234,21 +234,6 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)
 3.  **Normalization (Softmax):** We apply Softmax to ensure all attention weights for a given word sum to 1.
 4.  **Weighted Sum ($\times V$):** We multiply the weights by the Value matrix to get the final context-aware representation.
 
-```mermaid
-graph TD
-    Input[Input X] --> Q[Query Q]
-    Input --> K[Key K]
-    Input --> V[Value V]
-    Q --> Dot[Dot Product Q·K]
-    K --> Dot
-    Dot --> Scale[Scale by 1/√dk]
-    Scale --> Soft[Softmax]
-    Soft --> Weighted[Weighted Sum x V]
-    V --> Weighted
-    Weighted --> Output[Contextual Representation]
-
-```
-
 ### 4.4 The Scaling Factor ($\sqrt{d_k}$)
 A critical component of the Attention formula is the division by $\sqrt{d_k}$ (the square root of the dimension of the Key vectors). This is not just a heuristic; it is an engineering requirement for stable training.
 
@@ -264,8 +249,6 @@ When the variance is high ($d_k$), the resulting values fed into the **Softmax**
 3.  This leads to the **Vanishing Gradient** problem, where the model stops learning because the weights $W_Q$ and $W_K$ cannot be updated effectively.
 
 **The Solution:** By scaling by $\frac{1}{\sqrt{d_k}}$, we bring the variance of the dot product back to $1$, ensuring the Softmax stays in a region where gradients are steep enough for backpropagation.
-
----
 
 ## 💡 Tutor Deep Dive: The Library Analogy
 To internalize $Q, K, V$ for your exams, think of a modern digital library system:
