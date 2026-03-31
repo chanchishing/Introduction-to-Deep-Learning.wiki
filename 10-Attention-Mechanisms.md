@@ -248,3 +248,31 @@ graph TD
     Weighted --> Output[Contextual Representation]
 
 ```
+
+### 4.4 The Scaling Factor ($\sqrt{d_k}$)
+A critical component of the Attention formula is the division by $\sqrt{d_k}$ (the square root of the dimension of the Key vectors). This is not just a heuristic; it is an engineering requirement for stable training.
+
+#### The Mathematical Problem:
+As the dimension $d_k$ increases, the magnitude of the dot product $Q \cdot K^T$ tends to grow large. If we assume the components of $q$ and $k$ are independent random variables with mean $0$ and variance $1$, their dot product has:
+* **Mean:** $0$
+* **Variance:** $d_k$
+
+#### The Consequence (Softmax Saturation):
+When the variance is high ($d_k$), the resulting values fed into the **Softmax** function can be extremely large. 
+1.  Softmax converts these into values very close to $1$ or $0$.
+2.  In these "flat" regions of the Softmax curve, the **gradient is extremely small**.
+3.  This leads to the **Vanishing Gradient** problem, where the model stops learning because the weights $W_Q$ and $W_K$ cannot be updated effectively.
+
+**The Solution:** By scaling by $\frac{1}{\sqrt{d_k}}$, we bring the variance of the dot product back to $1$, ensuring the Softmax stays in a region where gradients are steep enough for backpropagation.
+
+---
+
+## 💡 Tutor Deep Dive: The Library Analogy
+To internalize $Q, K, V$ for your exams, think of a modern digital library system:
+
+1.  **Query ($Q$):** You type a search term into the system: *"How to train a dog."* This is what the current word is looking for.
+2.  **Key ($K$):** The system looks at the "Metadata" or "Index Labels" on the spine of every book in the library. One book is labeled *"Canine Behavior"*, another is labeled *"Baking Bread"*.
+3.  **Similarity Matrix ($QK^T$):** The system calculates how well your search term matches every label. *"How to train a dog"* is a $0.95$ match for *"Canine Behavior"* but a $0.02$ match for *"Baking Bread"*.
+4.  **Value ($V$):** Once the match is confirmed, the system doesn't just give you the label; it gives you the **actual pages/knowledge** inside the book.
+
+**Key Takeaway:** In Self-Attention, every word is simultaneously the **Searcher** ($Q$), the **Index Label** ($K$), and the **Knowledge** ($V$). After one layer of Attention, each word's original meaning is "updated" by the knowledge it pulled from the other words in the sentence.
