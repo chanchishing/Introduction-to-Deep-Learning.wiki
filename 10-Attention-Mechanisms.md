@@ -59,7 +59,7 @@ In a standard Sequence-to-Sequence (Seq2Seq) model, the Encoder must compress th
 ### 2.2 The Attention Intuition: "Looking Back"
 Instead of forcing the Decoder to rely on one static vector, **Attention** allows the Decoder to "look back" at all hidden states produced by the Encoder.
 
-* **Human Analogy:** When a human translates "The cat sat on the mat," as they write the French word *"chat"*, they are specifically looking at the English word *"cat"*. 
+* **Human Analogy:** When a human translates "The cat sat on the mat." (English) to "Le chat était assis sur le tapis." (French) as they write the French word *"chat"*, they are specifically looking at the English word *"cat"*. 
 * **Mechanism:** The model assigns a "weight" to each input word based on its relevance to the current word being generated.
 
 
