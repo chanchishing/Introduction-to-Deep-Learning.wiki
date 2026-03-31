@@ -1,6 +1,6 @@
-## Word Embeddings - Vector Representation of Meaning
+## 1. Word Embeddings - Vector Representation of Meaning
 
-### 1. The Concept: From One-Hot to Dense Vectors
+### 1.1 The Concept: From One-Hot to Dense Vectors
 Before embeddings, we used **One-Hot Encoding**. If our vocabulary size ($V$) was 50,000, the word "Apple" was a vector of 49,999 zeros and a single one.
 
 #### Problems with One-Hot Encoding:
@@ -9,7 +9,7 @@ Before embeddings, we used **One-Hot Encoding**. If our vocabulary size ($V$) wa
 
 **Word Embeddings** solve this by mapping words into a continuous, low-dimensional space $\mathbb{R}^d$ (where $d$ is typically 50 to 1024).
 
-### 2. How Vectors are Generated: The Word2Vec Framework
+### 1.2 How Vectors are Generated: The Word2Vec Framework
 We don't "assign" numbers to words; we **train** them. The core intuition is the **Distributional Hypothesis**: *"A word is characterized by the company it keeps."*
 
 #### A. The Architecture (Skip-gram)
@@ -26,7 +26,7 @@ We maximize the log-likelihood of observing the context words $c$ given the targ
 $$J(\theta) = \frac{1}{T} \sum_{t=1}^{T} \sum_{-m \le j \le m, j \neq 0} \log P(w_{t+j} | w_t)$$
 
 
-### 3. Mathematical Intuition: The "Lookup Table"
+### 1.3 Mathematical Intuition: The "Lookup Table"
 Technically, an Embedding layer is just a **Linear Layer without a bias or activation function**.
 
 $$e_w = x_w \cdot W_{embed}$$
@@ -38,7 +38,7 @@ Where:
 
 **During Backpropagation:** If the model sees "Coffee" and "Tea" in similar contexts (e.g., "...drank hot ___"), the gradients will push the vectors for "Coffee" and "Tea" closer together in the $d$-dimensional space to minimize the loss.
 
-### 4. Geometric Properties
+### 1.4 Geometric Properties
 Once trained, these vectors exhibit spatial relationships often visualized through **Cosine Similarity**:
 $$\cos(\theta) = \frac{A \cdot B}{\|A\| \|B\|}$$
 
