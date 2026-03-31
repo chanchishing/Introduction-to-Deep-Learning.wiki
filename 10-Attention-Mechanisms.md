@@ -45,9 +45,62 @@ $$\cos(\theta) = \frac{A \cdot B}{\|A\| \|B\|}$$
 > **Note:** This leads to the famous linguistic analogies: 
 > $$Vector(\text{"King"}) - Vector(\text{"Man"}) + Vector(\text{"Woman"}) \approx Vector(\text{"Queen"})$$
 
-## 2. The Attention Mechanism (Sequence-to-Sequence)
+## 2. Positional Encoding
 
-### 2.1 The Encoder-Decoder Bottleneck
+### 2.1 The Problem: Permutation Invariance
+In RNNs and LSTMs, the model processes tokens one by one, inherently capturing the order of the sequence. However, the **Attention Mechanism** processes all tokens in parallel. 
+
+* **The Issue:** If we shuffle the input sentence (e.g., "Dog bites man" vs. "Man bites dog"), the Attention mechanism would produce the exact same relationships/outputs. 
+* **The Goal:** We need to "inject" information about the relative or absolute position of the tokens in the sequence.
+
+---
+
+### 2.2 Sinusoidal Positional Encoding
+The original Transformer uses fixed sinusoidal functions to map each position to a unique vector. For a position $pos$ and a dimension index $i$ within a model of dimension $d$:
+
+$$PE_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d}}\right)$$
+$$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d}}\right)$$
+
+#### How it is Integrated:
+We do not append the position; we **add** it directly to the word embedding.
+$$\text{Input to Model} = \text{Token Embedding} + \text{Positional Encoding}$$
+
+
+---
+
+### 2.3 Why Sinusoids Work
+Sinusoidal encodings were chosen for several mathematical advantages:
+1. **Uniqueness:** Every position $(0, 1, 2, \dots)$ results in a unique vector signature.
+2. **Smooth Variation:** Nearby positions have similar encoding vectors, helping the model generalize distance.
+3. **Relative Positions:** Because of trigonometric identities, $PE_{pos+k}$ can be represented as a **linear function** of $PE_{pos}$. This allows the model to easily learn to attend by relative distances.
+4. **Extrapolation:** Theoretically, this method allows the model to handle sequence lengths longer than those seen during training (unlike learned embeddings).
+
+---
+
+### 2.4 Fixed vs. Learned Encodings
+While the original Transformer uses fixed sinusoids, modern models (like BERT and GPT) often use **Learned Positional Embeddings**.
+
+| Feature | Fixed (Sinusoidal) | Learned (Embedding) |
+| :--- | :--- | :--- |
+| **Parameters** | 0 (Computed via formula) | $Max\_Length \times d$ (Trainable) |
+| **Extrapolation** | Can generalize to longer sequences | Limited to $Max\_Length$ |
+| **Complexity** | Mathematically rigid | Can capture more complex patterns |
+| **Usage** | Original Transformer | BERT, GPT, RoBERTa |
+
+---
+
+## 💡 Tutor Deep Dive: Addition vs. Concatenation
+A common question is: *"Why do we ADD the position vector to the embedding instead of CONCATENATING it?"*
+
+If we concatenated, the model would have a clear separation between "meaning" and "position," but it would increase the input dimensionality ($d$). By **adding**, we are essentially "coloring" the word embedding with a positional signal. Because word embeddings typically occupy a high-dimensional space ($d=512$ or $768$), there is enough "room" for the model to learn to separate the semantic signal from the positional signal during training without increasing memory overhead.
+
+---
+
+
+
+## 3. The Attention Mechanism (Sequence-to-Sequence)
+
+### 3.1 The Encoder-Decoder Bottleneck
 In a standard Sequence-to-Sequence (Seq2Seq) model, the Encoder must compress the entire input sentence into a single **fixed-size context vector** ($c$).
 
 
@@ -56,14 +109,14 @@ In a standard Sequence-to-Sequence (Seq2Seq) model, the Encoder must compress th
 2.  **Vanishing Gradient:** By the time the decoder starts, the "signal" from the beginning of the input sentence has often faded.
 3.  **Efficiency:** The model tries to "force-fit" variable-length input into a fixed-length bottleneck.
 
-### 2.2 The Attention Intuition: "Looking Back"
+### 3.2 The Attention Intuition: "Looking Back"
 Instead of forcing the Decoder to rely on one static vector, **Attention** allows the Decoder to "look back" at all hidden states produced by the Encoder.
 
 * **Human Analogy:** When a human translates "The cat sat on the mat." (English) to "Le chat était assis sur le tapis." (French) as they write the French word *"chat"*, they are specifically looking at the English word *"cat"*. 
 * **Mechanism:** The model assigns a "weight" to each input word based on its relevance to the current word being generated.
 
 
-### 2.3 Mathematical Formulation of Attention
+### 3.3 Mathematical Formulation of Attention
 Attention is computed in three distinct steps for every timestep $t$ in the Decoder.
 
 #### Step 1: Scoring ($e_{ti}$)
@@ -80,7 +133,7 @@ Calculate a **weighted sum** of all Encoder states. Unlike the bottleneck model,
 $$c_t = \sum_{i} \alpha_{ti} h_i$$
 
 
-### 2.4 Architecture Flow
+### 3.4 Architecture Flow
 ```mermaid
 graph LR
     subgraph Encoder
