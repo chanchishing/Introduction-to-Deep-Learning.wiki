@@ -301,7 +301,6 @@ A single attention head produces only one attention pattern for a given input. H
 
 A single head must "choose" which of these relationships to prioritize. By using multiple heads, the model can capture all these nuances in parallel.
 
----
 
 ### 5.2 The Multi-Head Mechanism
 Multi-Head Attention splits the model's representation into several smaller subspaces to perform independent attention operations.
@@ -311,7 +310,6 @@ Multi-Head Attention splits the model's representation into several smaller subs
 3.  **Concatenation:** The results from all $h$ heads are joined (concatenated) together.
 4.  **Final Linear Layer:** A final weight matrix ($W_O$) projects the concatenated output back into the original model dimension.
 
----
 
 ### 5.3 The Multi-Head Formula
 Mathematically, Multi-Head Attention is defined as:
@@ -327,7 +325,6 @@ $$d_k = \frac{d_{model}}{h}$$
 
 For example, if the model has a dimension of $768$ and $12$ heads, each head only works with a dimension of $64$. This ensures the total parameter count remains manageable.
 
----
 
 ### 5.4 Typical Configurations
 The following table shows how popular models configure their attention heads:
