@@ -22,6 +22,7 @@ In the **Skip-gram** model, we use a center word ($w_t$) to predict its surround
 
 #### B. The Objective Function
 We maximize the log-likelihood of observing the context words $c$ given the target word $w$:
+
 $$J(\theta) = \frac{1}{T} \sum_{t=1}^{T} \sum_{-m \le j \le m, j \neq 0} \log P(w_{t+j} | w_t)$$
 
 
@@ -45,7 +46,3 @@ $$\cos(\theta) = \frac{A \cdot B}{\|A\| \|B\|}$$
 > $$Vector(\text{"King"}) - Vector(\text{"Man"}) + Vector(\text{"Woman"}) \approx Vector(\text{"Queen"})$$
 
 
-#### 💡 Tutor Deep Dive: Why this matters for Transformers
-In your upcoming Attention lectures, remember that the **Input $X$** is actually a sequence of these pre-trained (or randomly initialized but trainable) rows from $W_{embed}$. 
-
-If the embedding for "Apple" is at index $i$ in your vocabulary, the Transformer first grabs row $i$ from the embedding matrix. This vector is what then gets multiplied by $W^Q, W^K,$ and $W^V$. Without a good embedding, the Attention mechanism has no "meaning" to compare.
