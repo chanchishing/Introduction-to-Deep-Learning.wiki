@@ -284,7 +284,64 @@ While Self-Attention is faster to parallelize, it has a "hidden cost" regarding 
 
 > **The Trade-off:** Self-Attention is efficient when the dimension $d$ is larger than the sequence length $n$. However, because of the $O(n^2)$ complexity, Self-Attention becomes very "expensive" as sentences get extremely long (e.g., long documents or books).
 
----
-
 ### 💡 Tutor Deep Dive: The "N-Squared" Curse
 When your professor asks about the "weakness" of Self-Attention, this is it: **Quadratic Complexity.** Because every word must look at every other word, if you double the length of your sentence, the computation doesn't double—it **quadruples**. This is why models like GPT or BERT have a "Context Window" limit (like 512 or 2048 tokens). Beyond that, the memory requirements for the $N \times N$ attention matrix ($QK^T$) exceed the capacity of even the most powerful GPUs.
+
+
+## 5. Multi-Head Attention (MHA)
+
+### 5.1 The Limitation of a Single Head
+A single attention head produces only one attention pattern for a given input. However, natural language is complex, and words often share multiple types of relationships at the same time:
+* **Syntactic:** Focusing on grammar, such as subject-verb agreement (e.g., "The cat sat").
+* **Coreference:** Connecting pronouns back to their nouns (e.g., "cat ... it").
+* **Semantic:** Identifying situational context, such as locations (e.g., "sat ... mat").
+
+A single head must "choose" which of these relationships to prioritize. By using multiple heads, the model can capture all these nuances in parallel.
+
+---
+
+### 5.2 The Multi-Head Mechanism
+Multi-Head Attention splits the model's representation into several smaller subspaces to perform independent attention operations.
+
+1.  **Projection:** The input $X$ is projected into $h$ different sets of Queries, Keys, and Values using learned weights.
+2.  **Parallel Attention:** Each "head" calculates its own self-attention independently.
+3.  **Concatenation:** The results from all $h$ heads are joined (concatenated) together.
+4.  **Final Linear Layer:** A final weight matrix ($W_O$) projects the concatenated output back into the original model dimension.
+
+---
+
+### 5.3 The Multi-Head Formula
+Mathematically, Multi-Head Attention is defined as:
+
+$$\text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)W_O$$
+
+Where each individual head is computed as:
+$$\text{head}_i = \text{Attention}(QW_Q^i, KW_K^i, VW_V^i)$$
+
+#### Dimensional Efficiency
+To keep the computational cost similar to single-head attention, we divide the total model dimension ($d_{model}$) by the number of heads ($h$):
+$$d_k = \frac{d_{model}}{h}$$
+
+For example, if the model has a dimension of $768$ and $12$ heads, each head only works with a dimension of $64$. This ensures the total parameter count remains manageable.
+
+---
+
+### 5.4 Typical Configurations
+The following table shows how popular models configure their attention heads:
+
+| Model | $d_{model}$ | Heads ($h$) | $d_k$ per head |
+| :--- | :--- | :--- | :--- |
+| **BERT-base** | 768 | 12 | 64 |
+| **BERT-large** | 1024 | 16 | 64 |
+| **GPT-2** | 768 | 12 | 64 |
+| **GPT-3** | 12288 | 96 | 128 |
+
+---
+
+### 💡 Tutor Deep Dive: The "Committee of Experts"
+Think of Multi-Head Attention like a team of specialized researchers analyzing a document:
+* **Researcher 1 (Head 1):** Only looks for **Grammar** errors.
+* **Researcher 2 (Head 2):** Only looks for **Factual** inconsistencies.
+* **Researcher 3 (Head 3):** Only looks for **Emotional** tone.
+
+Each researcher is "smaller" and more focused than a single person trying to find everything. By the end of the day, you **concatenate** their individual reports into one comprehensive summary ($W_O$). This committee approach is why Transformers are so much better at understanding the "flavor" and "structure" of language than previous models.
