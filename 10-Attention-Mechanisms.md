@@ -104,6 +104,9 @@ $$
 3. **Intuition:** The model can learn to attend to "the word 3 positions to the left" using the same weights regardless of where in the sentence it is.
 
 ### 2.5 Comparison: Fixed vs. Learned Encodings
+
+Unlike the fixed formula, **Learned Positional Encodings** treat positions as trainable parameters. We initialize a random embedding matrix of size $(Max\_{Length} \times d)$. During training, the model learns a unique vector for "Index 0," "Index 1," etc., just as it learns vectors for "Apple" or "Orange." While this allows the model to adapt specifically to the training data's structure, it cannot generalize to sequences longer than the predefined $Max\_{Length}$.
+
 | Feature | Fixed (Sinusoidal) | Learned (Embedding) |
 | :--- | :--- | :--- |
 | **Parameters** | 0 (Calculated via formula) | $Max\_Len \times d$ (Trainable) |
