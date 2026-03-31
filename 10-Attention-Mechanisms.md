@@ -105,3 +105,33 @@ graph LR
     Score --> ct
     ct --> Output[Output: chat]
 ```
+---
+
+## 💡 Tutor Deep Dive: Word Embeddings vs. Attention Context Vectors
+
+One common point of confusion in exams is the difference between the **Word Embedding** ($e_w$) we discussed in Section 1 and the **Context Vector** ($c_t$) discussed here. Here is the breakdown:
+
+### 1. The Inputs (Static)
+* **What:** Word Embeddings (from Word2Vec/GloVe).
+* **Source:** A pre-trained lookup table.
+* **Property:** The vector for "bank" is always the same, regardless of whether it's a "river bank" or a "savings bank."
+* **Role:** These are the **inputs** fed into the Encoder RNN.
+
+### 2. The Hidden States (Encoded)
+* **What:** Encoder Hidden States ($h_i$).
+* **Source:** The output of an LSTM/RNN at each timestep.
+* **Property:** These are **context-aware**. The $h_i$ for "bank" will look different if the previous words were "river" vs. "money."
+
+### 3. The Context Vector (Dynamic)
+* **What:** The Attention Context Vector ($c_t$).
+* **Source:** A weighted sum of all $h_i$ ($c_t = \sum \alpha_{ti} h_i$).
+* **Property:** This is **task-specific**. At decoder step $t=1$, $c_t$ might focus on the Subject. At $t=2$, it might focus on the Verb.
+* **Role:** It effectively "solves" the bottleneck by allowing the Decoder to selectively ignore or emphasize specific parts of the input sentence at every step of the translation.
+
+| Feature | Word Embedding | Hidden State ($h_i$) | Context Vector ($c_t$) |
+| :--- | :--- | :--- | :--- |
+| **Level** | Word-level | Sequence-level | Decoder-level |
+| **Context?** | No (Static) | Yes (Local/Past) | Yes (Global/Relevant) |
+| **Changes?** | Fixed after training | Changes per word | Changes per output word |
+
+---
