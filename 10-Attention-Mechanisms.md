@@ -109,7 +109,7 @@ Unlike the fixed formula, **Learned Positional Encodings** treat positions as tr
 
 | Feature | Fixed (Sinusoidal) | Learned (Embedding) |
 | :--- | :--- | :--- |
-| **Parameters** | 0 (Calculated via formula) | $Max\_Len \times d$ (Trainable) |
+| **Parameters** | 0 (Calculated via formula) | $Max\_{Len} \times d$ (Trainable) |
 | **Extrapolation** | Can generalize to longer sequences | Limited to max length seen in training |
 | **Usage** | Original Transformer | BERT, GPT |
 
