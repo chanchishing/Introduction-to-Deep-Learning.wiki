@@ -71,7 +71,14 @@ $$\text{Input to Model} = \text{Token Embedding} + \text{Positional Encoding}$$
 
 > **Note:** $i$ refers to the dimension index within the embedding vector. This ensures that every "slot" in the $d_{model}$ vector is modified by a unique wave frequency.
 
-### 2.3 Mathematical Proof: Relative Position Property
+### 2.3 Why Sinusoids Work
+Sinusoidal encodings were chosen for several mathematical advantages:
+1. **Uniqueness:** Every position $(0, 1, 2, \dots)$ results in a unique vector signature.
+2. **Smooth Variation:** Nearby positions have similar encoding vectors, helping the model generalize distance.
+3. **Relative Positions:** Because of trigonometric identities, $PE_{pos+k}$ can be represented as a **linear function** of $PE_{pos}$. This allows the model to easily learn to attend by relative distances (See 2.4).
+4. **Extrapolation:** Theoretically, this method allows the model to handle sequence lengths longer than those seen during training (unlike learned embeddings).
+
+### 2.4 Mathematical Proof: Relative Position Property
 A key property of sinusoids is that $PE_{pos+k}$ can be expressed as a linear function of $PE_{pos}$. This allows the model to easily learn and attend to **relative distances**.
 
 #### The Rotation Matrix
@@ -96,14 +103,6 @@ $$
 1. **Linearity:** The transformation $M_k$ consists only of constants ($\sin(\omega k)$ and $\cos(\omega k)$).
 2. **Position Independence:** The matrix $M_k$ depends only on the distance $k$, not the absolute position $pos$. 
 3. **Intuition:** The model can learn to attend to "the word 3 positions to the left" using the same weights regardless of where in the sentence it is.
-
-### 2.4 Why Sinusoids Work
-Sinusoidal encodings were chosen for several mathematical advantages:
-1. **Uniqueness:** Every position $(0, 1, 2, \dots)$ results in a unique vector signature.
-2. **Smooth Variation:** Nearby positions have similar encoding vectors, helping the model generalize distance.
-3. **Relative Positions:** Because of trigonometric identities, $PE_{pos+k}$ can be represented as a **linear function** of $PE_{pos}$. This allows the model to easily learn to attend by relative distances.
-4. **Extrapolation:** Theoretically, this method allows the model to handle sequence lengths longer than those seen during training (unlike learned embeddings).
-
 
 ### 2.5 Comparison: Fixed vs. Learned Encodings
 | Feature | Fixed (Sinusoidal) | Learned (Embedding) |
