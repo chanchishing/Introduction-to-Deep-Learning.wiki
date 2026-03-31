@@ -317,6 +317,7 @@ Mathematically, Multi-Head Attention is defined as:
 $$\text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)W_O$$
 
 Where each individual head is computed as:
+
 $$\text{head}_i = \text{Attention}(QW_Q^i, KW_K^i, VW_V^i)$$
 
 #### Dimensional Efficiency
