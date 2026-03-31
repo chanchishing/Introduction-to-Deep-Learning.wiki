@@ -53,8 +53,6 @@ In RNNs and LSTMs, the model processes tokens one by one, inherently capturing t
 * **The Issue:** If we shuffle the input sentence (e.g., "Dog bites man" vs. "Man bites dog"), the Attention mechanism would produce the exact same relationships/outputs. 
 * **The Goal:** We need to "inject" information about the relative or absolute position of the tokens in the sequence.
 
----
-
 ### 2.2 Sinusoidal Positional Encoding
 The original Transformer uses fixed sinusoidal functions to map each position to a unique vector. For a position $pos$ and a dimension index $i$ within a model of dimension $d$:
 
@@ -63,10 +61,8 @@ $$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d}}\right)$$
 
 #### How it is Integrated:
 We do not append the position; we **add** it directly to the word embedding.
+
 $$\text{Input to Model} = \text{Token Embedding} + \text{Positional Encoding}$$
-
-
----
 
 ### 2.3 Why Sinusoids Work
 Sinusoidal encodings were chosen for several mathematical advantages:
@@ -75,7 +71,6 @@ Sinusoidal encodings were chosen for several mathematical advantages:
 3. **Relative Positions:** Because of trigonometric identities, $PE_{pos+k}$ can be represented as a **linear function** of $PE_{pos}$. This allows the model to easily learn to attend by relative distances.
 4. **Extrapolation:** Theoretically, this method allows the model to handle sequence lengths longer than those seen during training (unlike learned embeddings).
 
----
 
 ### 2.4 Fixed vs. Learned Encodings
 While the original Transformer uses fixed sinusoids, modern models (like BERT and GPT) often use **Learned Positional Embeddings**.
@@ -89,12 +84,10 @@ While the original Transformer uses fixed sinusoids, modern models (like BERT an
 
 ---
 
-## 💡 Tutor Deep Dive: Addition vs. Concatenation
+### 💡 Tutor Deep Dive: Addition vs. Concatenation
 A common question is: *"Why do we ADD the position vector to the embedding instead of CONCATENATING it?"*
 
 If we concatenated, the model would have a clear separation between "meaning" and "position," but it would increase the input dimensionality ($d$). By **adding**, we are essentially "coloring" the word embedding with a positional signal. Because word embeddings typically occupy a high-dimensional space ($d=512$ or $768$), there is enough "room" for the model to learn to separate the semantic signal from the positional signal during training without increasing memory overhead.
-
----
 
 
 
@@ -159,7 +152,7 @@ graph LR
     ct --> Output[Output: chat]
 ```
 
-## 💡 Tutor Deep Dive: Word Embeddings vs. Attention Context Vectors
+### 💡 Tutor Deep Dive: Word Embeddings vs. Attention Context Vectors
 
 One common point of confusion in exams is the difference between the **Word Embedding** ($e_w$) we discussed in Section 1 and the **Context Vector** ($c_t$) discussed here. Here is the breakdown:
 
@@ -186,4 +179,3 @@ One common point of confusion in exams is the difference between the **Word Embe
 | **Context?** | No (Static) | Yes (Local/Past) | Yes (Global/Relevant) |
 | **Changes?** | Fixed after training | Changes per word | Changes per output word |
 
----
