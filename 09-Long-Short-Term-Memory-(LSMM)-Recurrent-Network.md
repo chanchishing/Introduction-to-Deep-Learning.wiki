@@ -3,7 +3,7 @@
 ## 1. Overview: The Motivation for LSTMs
 Standard RNNs suffer from **Vanishing Gradients**. When backpropagating through many timesteps, the repeated multiplication of small weights causes the gradient to shrink to zero, meaning the model "forgets" information from the beginning of the sequence.
 
-LSTMs solve this by using a **Cell State** ($C_t$) and a series of **Gates** to carefully regulate the flow of information.
+LSTMs mitigate this by using a **Cell State** ($C_t$) and a series of **Gates** to carefully regulate the flow of information.
 
 ## 2. The LSTM Cell Architecture
 
@@ -58,7 +58,7 @@ graph TD
 - **`x` (Pointwise Multiplication / Gating):** This represents the "Gating" action. 
     * By multiplying the data by a value from the Sigmoid layer ($0$ to $1$), the cell decides how much information to let through.
 - **`+` (Pointwise Addition):** This is the **linear update** of the Cell State. 
-    * **Key Insight:** In standard RNNs, we multiply by weights at every step, which causes gradients to vanish. In LSTMs, we **add** the new info, creating a "highway" for the gradient to travel back in time unchanged.
+    * **Key Insight:** In standard RNNs, we multiply by weights at every step, which causes gradients to vanish. In LSTMs, we **add** the new info, creating a "highway" to preserve the gradient travelling back in time.
 
 * **Dashed/Connecting Lines:** These show the distribution of the $[h_{t-1}, x_t]$ signals to the four internal LSTM cell components (Forget, Input, Candidate, and Output).
 
@@ -82,7 +82,7 @@ graph TD
 #### C. Updating Cell State ($C_t$)
 **Function:** Merges the old memory with the new filtered input.
 * **Formula:** $C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t$
-* **Key Insight:** Because this update uses **addition** rather than multiplication, the gradient can flow through many timesteps without vanishing. This is the "secret sauce" of LSTMs.
+* **Key Insight:** Because this update uses **addition** rather than multiplication only, the gradient is modulated by the forget gate values at each timestep, the additive structure provides a path for the gradients. This is the "secret sauce" of LSTMs.
 
 #### D. Output Gate ($o_t$)
 **Function:** Decides what parts of the Cell State ($C_t$) to export to the Hidden State ($h_t$).
