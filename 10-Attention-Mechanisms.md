@@ -112,6 +112,67 @@ If we concatenated, the model would have a clear separation between "meaning" an
 
 
 
+## 2. Positional Encoding (PE)
+
+### 2.1 The Need for Position
+As established in Section 1, embeddings provide semantic meaning but lack structural order. Because the Transformer's attention mechanism is **permutation invariant** (treating a sequence like a "bag of words"), we must inject positional information.
+
+* **The Problem:** Without PE, "Dog bites man" and "Man bites dog" result in identical hidden representations.
+* **The Solution:** We add a unique positional signal to each token embedding.
+
+---
+
+### 2.2 Sinusoidal Positional Encoding
+The original Transformer uses fixed sinusoidal functions of varying frequencies to map each position $pos$ and dimension index $i$ to a unique value.
+
+$$PE_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d}}\right)$$
+$$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d}}\right)$$
+
+#### Integration Method:
+Unlike some architectures that concatenate, Transformers **add** the encoding directly to the embedding.
+$$\text{Input} = \text{Token\_Embedding} + \text{Positional\_Encoding}$$
+
+> **Note:** $i$ refers to the dimension index within the embedding vector. This ensures that every "slot" in the $d_{model}$ vector is modified by a unique wave frequency.
+
+---
+
+### 2.3 Mathematical Proof: Relative Position Property
+A key property of sinusoids is that $PE_{pos+k}$ can be expressed as a linear function of $PE_{pos}$. This allows the model to easily learn and attend to **relative distances**.
+
+#### The Rotation Matrix
+For each pair of dimensions $(2i, 2i+1)$, the transformation between a position and its offset $k$ is a **Rotation Matrix**:
+
+$$
+\begin{bmatrix} 
+PE_{pos+k, 2i} \\ 
+PE_{pos+k, 2i+1} 
+\end{bmatrix} = 
+\begin{bmatrix} 
+\cos(\omega_i k) & \sin(\omega_i k) \\ 
+-\sin(\omega_i k) & \cos(\omega_i k) 
+\end{bmatrix}
+\begin{bmatrix} 
+PE_{pos, 2i} \\ 
+PE_{pos, 2i+1} 
+\end{bmatrix}
+$$
+
+**Why this matters:**
+1. **Linearity:** The transformation $M_k$ consists only of constants ($\sin(\omega k)$ and $\cos(\omega k)$).
+2. **Position Independence:** The matrix $M_k$ depends only on the distance $k$, not the absolute position $pos$. 
+3. **Intuition:** The model can learn to attend to "the word 3 positions to the left" using the same weights regardless of where in the sentence it is.
+
+---
+
+### 2.4 Comparison: Fixed vs. Learned Encodings
+| Feature | Fixed (Sinusoidal) | Learned (Embedding) |
+| :--- | :--- | :--- |
+| **Parameters** | 0 (Calculated via formula) | $Max\_Len \times d$ (Trainable) |
+| **Extrapolation** | Can generalize to longer sequences | Limited to max length seen in training |
+| **Usage** | Original Transformer | BERT, GPT |
+
+
+
 ## 3. The Attention Mechanism (Sequence-to-Sequence)
 
 ### 3.1 The Encoder-Decoder Bottleneck
