@@ -250,7 +250,7 @@ When the variance is high ($d_k$), the resulting values fed into the **Softmax**
 
 **The Solution:** By scaling by $\frac{1}{\sqrt{d_k}}$, we bring the variance of the dot product back to $1$, ensuring the Softmax stays in a region where gradients are steep enough for backpropagation.
 
-## 💡 Tutor Deep Dive: The Library Analogy
+### 💡 Tutor Deep Dive: The Library Analogy
 To internalize $Q, K, V$ for your exams, think of a modern digital library system:
 
 1.  **Query ($Q$):** You type a search term into the system: *"How to train a dog."* This is what the current word is looking for.
@@ -259,3 +259,32 @@ To internalize $Q, K, V$ for your exams, think of a modern digital library syste
 4.  **Value ($V$):** Once the match is confirmed, the system doesn't just give you the label; it gives you the **actual pages/knowledge** inside the book.
 
 **Key Takeaway:** In Self-Attention, every word is simultaneously the **Searcher** ($Q$), the **Index Label** ($K$), and the **Knowledge** ($V$). After one layer of Attention, each word's original meaning is "updated" by the knowledge it pulled from the other words in the sentence.
+
+### 4.5 Why Self-Attention is Powerful
+Self-attention is the primary reason Transformers replaced RNNs (LSTMs/GRUs). Its superiority is defined by three key metrics:
+
+#### 1. Path Length (Long-Range Dependencies)
+In an RNN, to connect the first word to the last word in a sequence of length $n$, the signal must pass through $n$ hidden state updates. This often leads to "forgetting" (vanishing gradients). In Self-Attention, the "path" between any two words is always **$O(1)$**—every word is just one dot-product away from every other word.
+
+#### 2. Parallelizability
+RNNs are sequential; you cannot compute the 10th word until the 9th is finished. Self-Attention relies on matrix multiplications ($Q, K, V$), which modern GPUs can compute for the entire sentence simultaneously. This leads to a **Maximum Parallelizable Operations** of $O(1)$ vs. $O(n)$ for RNNs.
+
+#### 3. Computational Complexity
+While Self-Attention is faster to parallelize, it has a "hidden cost" regarding sequence length ($n$):
+
+| Layer Type | Complexity per Layer | Max Path Length | Parallelism |
+| :--- | :--- | :--- | :--- |
+| **Self-Attention** | $O(n^2 \cdot d)$ | $O(1)$ | $O(1)$ |
+| **Recurrent (RNN)** | $O(n \cdot d^2)$ | $O(n)$ | $O(n)$ |
+| **Convolutional** | $O(k \cdot n \cdot d^2)$ | $O(\log_k(n))$ | $O(1)$ |
+
+* $n$: Sequence length.
+* $d$: Representation dimension ($d_{model}$).
+* $k$: Kernel size (for CNNs).
+
+> **The Trade-off:** Self-Attention is efficient when the dimension $d$ is larger than the sequence length $n$. However, because of the $O(n^2)$ complexity, Self-Attention becomes very "expensive" as sentences get extremely long (e.g., long documents or books).
+
+---
+
+### 💡 Tutor Deep Dive: The "N-Squared" Curse
+When your professor asks about the "weakness" of Self-Attention, this is it: **Quadratic Complexity.** Because every word must look at every other word, if you double the length of your sentence, the computation doesn't double—it **quadruples**. This is why models like GPT or BERT have a "Context Window" limit (like 512 or 2048 tokens). Beyond that, the memory requirements for the $N \times N$ attention matrix ($QK^T$) exceed the capacity of even the most powerful GPUs.
