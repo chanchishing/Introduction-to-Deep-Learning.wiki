@@ -69,6 +69,27 @@ Sinusoidal encodings were chosen for several mathematical advantages:
 1. **Uniqueness:** Every position $(0, 1, 2, \dots)$ results in a unique vector signature.
 2. **Smooth Variation:** Nearby positions have similar encoding vectors, helping the model generalize distance.
 3. **Relative Positions:** Because of trigonometric identities, $PE_{pos+k}$ can be represented as a **linear function** of $PE_{pos}$. This allows the model to easily learn to attend by relative distances.
+
+For any fixed offset $k$, there exists a linear transformation matrix $M$ such that $PE_{pos+k} = M \cdot PE_{pos}$.
+
+For a given dimension pair $(2i, 2i+1)$ with frequency $\omega_i$, the transformation is:
+
+$$
+\begin{bmatrix} 
+\sin(\omega_i(pos+k)) \\ 
+\cos(\omega_i(pos+k)) 
+\end{bmatrix} = 
+\begin{bmatrix} 
+\cos(\omega_i k) & \sin(\omega_i k) \\ 
+-\sin(\omega_i k) & \cos(\omega_i k) 
+\end{bmatrix}
+\begin{bmatrix} 
+\sin(\omega_i pos) \\ 
+\cos(\omega_i pos) 
+\end{bmatrix}
+$$
+
+
 4. **Extrapolation:** Theoretically, this method allows the model to handle sequence lengths longer than those seen during training (unlike learned embeddings).
 
 
