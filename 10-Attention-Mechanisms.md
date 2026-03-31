@@ -45,7 +45,7 @@ $$\cos(\theta) = \frac{A \cdot B}{\|A\| \|B\|}$$
 > **Note:** This leads to the famous linguistic analogies: 
 > $$Vector(\text{"King"}) - Vector(\text{"Man"}) + Vector(\text{"Woman"}) \approx Vector(\text{"Queen"})$$
 
-
+---
 
 ## 2. Positional Encoding (PE)
 
@@ -113,7 +113,7 @@ Unlike the fixed formula, **Learned Positional Encodings** treat positions as tr
 | **Extrapolation** | Can generalize to longer sequences | Limited to max length seen in training |
 | **Usage** | Original Transformer | BERT, GPT |
 
-
+---
 
 ## 3. The Attention Mechanism (Sequence-to-Sequence)
 
@@ -203,6 +203,8 @@ One common point of confusion in exams is the difference between the **Word Embe
 | **Context?** | No (Static) | Yes (Local/Past) | Yes (Global/Relevant) |
 | **Changes?** | Fixed after training | Changes per word | Changes per output word |
 
+---
+
 ## 4 Self-Attention (QKV)
 
 ### 4.1 Concept: A Sequence "Talking to Itself"
@@ -287,6 +289,7 @@ While Self-Attention is faster to parallelize, it has a "hidden cost" regarding 
 ### 💡 Tutor Deep Dive: The "N-Squared" Curse
 When your professor asks about the "weakness" of Self-Attention, this is it: **Quadratic Complexity.** Because every word must look at every other word, if you double the length of your sentence, the computation doesn't double—it **quadruples**. This is why models like GPT or BERT have a "Context Window" limit (like 512 or 2048 tokens). Beyond that, the memory requirements for the $N \times N$ attention matrix ($QK^T$) exceed the capacity of even the most powerful GPUs.
 
+---
 
 ## 5. Multi-Head Attention (MHA)
 
@@ -336,7 +339,7 @@ The following table shows how popular models configure their attention heads:
 | **GPT-2** | 768 | 12 | 64 |
 | **GPT-3** | 12288 | 96 | 128 |
 
----
+
 
 ### 💡 Tutor Deep Dive: The "Committee of Experts"
 Think of Multi-Head Attention like a team of specialized researchers analyzing a document:
