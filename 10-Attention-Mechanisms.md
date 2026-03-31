@@ -203,3 +203,48 @@ One common point of confusion in exams is the difference between the **Word Embe
 | **Context?** | No (Static) | Yes (Local/Past) | Yes (Global/Relevant) |
 | **Changes?** | Fixed after training | Changes per word | Changes per output word |
 
+## 4 Self-Attention (QKV)
+
+### 4.1 Concept: A Sequence "Talking to Itself"
+Unlike the standard Attention in Section 3 (where a Decoder looks at an Encoder), **Self-Attention** allows a single sequence to interact with itself. This enables the model to create context-aware representations of words.
+
+* **The Problem with RNNs:** In an RNN, the "meaning" of a word is limited by how much information can survive the sequential chain.
+* **The Self-Attention Solution:** Every word in a sentence is compared to every other word simultaneously. 
+* **Example:** In the sentence *"The animal didn't cross the street because **it** was too tired,"* self-attention allows the model to associate "**it**" specifically with "**animal**" rather than "**street**."
+
+
+### 4.2 The Database Analogy: Query, Key, and Value
+To calculate these relationships, each input vector $x_i$ (which is `Word Embedding + Positional Encoding`) is projected into three distinct spaces using learned weight matrices $W_Q, W_K, W_V$.
+
+| Component | Variable | Analogy | Technical Role |
+| :--- | :--- | :--- | :--- |
+| **Query** | $q_i = x_i W_Q$ | "The Search Term" | What the current word is looking for in others. |
+| **Key** | $k_i = x_i W_K$ | "The Label" | How the current word identifies itself to others. |
+| **Value** | $v_i = x_i W_V$ | "The Content" | The actual information the word contributes. |
+
+
+### 4.3 The Scaled Dot-Product Attention Formula
+For a sequence of words represented as a matrix $X$, the attention output is calculated as:
+
+$$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
+
+#### Step-by-Step Breakdown:
+1.  **Similarity ($QK^T$):** We compute the dot product of the Query matrix and the Transposed Key matrix. This produces a "Score Matrix" representing how much every word should attend to every other word.
+2.  **Scaling ($\frac{1}{\sqrt{d_k}}$):** We divide by the square root of the dimension of the keys. 
+3.  **Normalization (Softmax):** We apply Softmax to ensure all attention weights for a given word sum to 1.
+4.  **Weighted Sum ($\times V$):** We multiply the weights by the Value matrix to get the final context-aware representation.
+
+```mermaid
+graph TD
+    Input[Input X] --> Q[Query Q]
+    Input --> K[Key K]
+    Input --> V[Value V]
+    Q --> Dot[Dot Product Q·K]
+    K --> Dot
+    Dot --> Scale[Scale by 1/√dk]
+    Scale --> Soft[Softmax]
+    Soft --> Weighted[Weighted Sum x V]
+    V --> Weighted
+    Weighted --> Output[Contextual Representation]
+
+```
