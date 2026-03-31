@@ -105,7 +105,6 @@ graph LR
     Score --> ct
     ct --> Output[Output: chat]
 ```
----
 
 ## 💡 Tutor Deep Dive: Word Embeddings vs. Attention Context Vectors
 
