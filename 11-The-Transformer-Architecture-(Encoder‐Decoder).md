@@ -46,7 +46,6 @@ $$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
 
 > **Deep Dive:** Why add instead of concatenate? Adding preserves the dimensionality ($d_{model}$), keeping the model computationally efficient. Even though it "corrupts" the embedding slightly, the model learns during training to separate the semantic signal from the positional signal.
 
----
 
 ## 3. The Encoder: Multi-Head Self-Attention (MHSA)
 
