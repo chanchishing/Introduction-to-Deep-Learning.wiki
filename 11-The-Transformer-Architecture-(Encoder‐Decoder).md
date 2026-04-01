@@ -27,3 +27,53 @@ Once the Encoder has distilled the input into these complex feature vectors, the
 Finally, the Decoder’s internal representations are passed through a **Linear layer** and a **Softmax function**. This converts abstract hidden states into a probability distribution across the entire vocabulary, allowing the model to select the most likely next token. This cycle repeats—appending each new token to the decoder input—until an end-of-sequence signal is reached. By decoupling the "understanding" phase from the "generation" phase, the Transformer achieves a level of efficiency and accuracy that forms the basis of all modern Large Language Models (LLMs).
 
 > **Tutor Insight:** Think of the Encoder as the "reader" that understands the full context of the source text, and the Decoder as the "writer" that generates the target text while periodically looking back at the "reader's" notes.
+
+## 2. Input Processing: Positional Encoding
+
+Since the Transformer does not use recurrence or convolution, it has no inherent way of knowing the relative or absolute positions of tokens in a sequence. To address this, we inject **Positional Encodings** into the input embeddings.
+
+### The Problem of Permutation Invariance
+Without positional info, the self-attention mechanism treats the sequence as a "bag of words." The attention score between "Dog" and "Bites" would be identical regardless of whether the sentence is "Dog bites man" or "Man bites dog."
+
+### Implementation: Sinusoidal Encodings
+The original Transformer uses fixed trigonometric functions to generate a unique signature for each position $pos$ and dimension $i$:
+
+$$PE_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
+$$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
+
+* **Why Sine/Cosine?** These functions allow the model to easily learn to attend by relative positions, as for any fixed offset $k$, $PE_{pos+k}$ can be represented as a linear function of $PE_{pos}$.
+* **Integration:** These encoding vectors are added (not concatenated) directly to the input word embeddings.
+
+> **Deep Dive:** Why add instead of concatenate? Adding preserves the dimensionality ($d_{model}$), keeping the model computationally efficient. Even though it "corrupts" the embedding slightly, the model learns during training to separate the semantic signal from the positional signal.
+
+---
+
+## 3. The Encoder: Multi-Head Self-Attention (MHSA)
+
+The Encoder's job is to create a high-level representation of the input. It consists of a stack of $N$ identical layers.
+
+### Step A: Scaled Dot-Product Attention
+The fundamental building block is the Attention mechanism. For every input, we generate three vectors via learned weight matrices $W^Q, W^K, W^V$:
+1.  **Query ($Q$):** Represents the current token looking for context.
+2.  **Key ($K$):** Represents all tokens being looked at (acts as an index).
+3.  **Value ($V$):** The actual content information to be extracted.
+
+The attention output is calculated as:
+$$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
+
+### Step B: The "Multi-Head" Concept
+Rather than performing a single attention function, we split the $Q, K, V$ into $h$ different "heads."
+* **Parallel Learning:** Each head can focus on a different type of relationship (e.g., one head focuses on grammar, another on coreference resolution like "he" referring to "John").
+* **Concatenation:** The outputs of all heads are concatenated and projected back to the original dimension.
+
+### Step C: Position-wise Feed-Forward Network (FFN)
+After attention, each position is passed through a small neural network independently:
+$$\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2$$
+This adds non-linearity and allows the model to process the information extracted by the attention heads.
+
+| Component | Function |
+| :--- | :--- |
+| **Self-Attention** | Identifies dependencies between words (Context). |
+| **FFN** | Processes the identified features at each position (Transformation). |
+
+> **Tutor Insight:** In exams, you might be asked why we scale by $\sqrt{d_k}$. Remember: as dimensions grow, the dot product $QK^\top$ can grow very large in magnitude, pushing the softmax into regions with extremely small gradients. The scaling factor "tames" these values to ensure stable backpropagation.
