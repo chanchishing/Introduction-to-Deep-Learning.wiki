@@ -58,6 +58,7 @@ The fundamental building block is the Attention mechanism. For every input, we g
 3.  **Value ($V$):** The actual content information to be extracted.
 
 The attention output is calculated as:
+
 $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
 
 ### Step B: The "Multi-Head" Concept
@@ -67,7 +68,9 @@ Rather than performing a single attention function, we split the $Q, K, V$ into 
 
 ### Step C: Position-wise Feed-Forward Network (FFN)
 After attention, each position is passed through a small neural network independently:
+
 $$\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2$$
+
 This adds non-linearity and allows the model to process the information extracted by the attention heads.
 
 | Component | Function |
@@ -76,3 +79,22 @@ This adds non-linearity and allows the model to process the information extracte
 | **FFN** | Processes the identified features at each position (Transformation). |
 
 > **Tutor Insight:** In exams, you might be asked why we scale by $\sqrt{d_k}$. Remember: as dimensions grow, the dot product $QK^\top$ can grow very large in magnitude, pushing the softmax into regions with extremely small gradients. The scaling factor "tames" these values to ensure stable backpropagation.
+
+### Step C: Position-wise Feed-Forward Network (FFN)
+
+While the Attention mechanism is responsible for "routing" information between tokens, the **FFN** is responsible for "processing" that information. It is applied to each token position separately and identically.
+
+#### The Formula
+The FFN consists of two linear transformations with a **ReLU** activation in between:
+
+$$\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2$$
+
+#### Key Characteristics
+* **Expansion-Contraction:** It typically follows a "bottleneck" structure. The first layer expands the input dimension ($d_{model} = 512$) to a larger latent space ($d_{ff} = 2048$), and the second layer projects it back to $d_{model}$.
+* **Position-wise:** The same weights ($W_1, W_2$) are applied to every token in the sequence. There is no interaction between different tokens in this step.
+
+#### Why is it needed?
+1.  **Non-Linearity:** Self-attention is essentially a weighted average (a linear operation). The FFN introduces the non-linearity (via ReLU) necessary for the model to learn complex, high-order functions.
+2.  **Knowledge Storage:** If Attention is the "search engine" that finds relevant context, the FFN is the "processor" that transforms those raw signals into meaningful features. It acts as a local memory for the model to store factual and syntactic patterns.
+
+> **Deep Dive:** In practice, the FFN accounts for roughly **two-thirds** of the total parameters in a Transformer. This confirms its role as the primary "computational engine" where the actual transformation of data occurs.
