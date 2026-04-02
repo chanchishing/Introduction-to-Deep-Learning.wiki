@@ -49,7 +49,9 @@ $$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
 
 ## 3. The Encoder: Multi-Head Self-Attention (MHSA)
 
-The Encoder's job is to create a high-level representation of the input. It consists of a stack of $N$ identical layers.
+The Encoder's job is to create a high-level representation of the input. It consists of a **stack of $N$ identical layers** (typically $N=6$). The output of each layer serves as the input to the next, allowing the model to learn increasingly abstract features of the language.
+
+The Encoder layers are:
 
 ### Step A: Scaled Dot-Product Attention
 The fundamental building block is the Attention mechanism. For every input, we generate three vectors via learned weight matrices $W^Q, W^K, W^V$:
@@ -86,6 +88,12 @@ $$\text{FFN}(x) = \left[ \text{ReLU}(xW_1 + b_1) \right] W_2 + b_2$$
 2.  **Knowledge Storage:** If Attention is the "search engine" that finds relevant context, the FFN is the "processor" that transforms those raw signals into meaningful features. It acts as a local memory for the model to store factual and syntactic patterns.
 
 > **Deep Dive:** In practice, the FFN accounts for roughly **two-thirds** of the total parameters in a Transformer. This confirms its role as the primary "computational engine" where the actual transformation of data occurs.
+
+### Step D: Bidirectional Nature & Stacking
+Unlike previous sequence models (like standard LSTMs), the Encoder is natively **Bidirectional**. 
+
+* **Full Context:** In Step A, when calculating the attention for a token, the mask is all ones. This means a word at the start of the sentence can "see" a word at the end of the sentence and vice versa.
+* **The Stack:** By stacking $N$ layers, the model performs "Iterative Refinement." Layer 1 might understand basic syntax, while Layer 6 understands complex semantic relationships across the entire paragraph.
 
 ## 4. The Decoder: Auto-regressive Generation
 
