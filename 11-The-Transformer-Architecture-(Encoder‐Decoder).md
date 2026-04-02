@@ -143,7 +143,7 @@ This layer is the "bridge" that allows the decoder to access the information pro
 
 * **Queries ($Q$):** Come from the previous layer of the **Decoder** (representing the current word being generated).
 * **Keys ($K$) and Values ($V$):** Come from the final output of the **Encoder** stack (representing the context of the entire input sentence).
-
+> **Deep Dive on Stacking:** The Keys ($K$) and Values ($V$) for the Cross-Attention in **every** one of the $N$ decoder layers come from the **final output of the last Encoder layer**. The Decoder layers "reuse" the same high-level context from the Encoder stack throughout the entire generation process.
 By using the Decoder's query to probe the Encoder's keys, the model identifies which parts of the input sentence are most relevant to the word currently being produced.
 
 ### 4.3 Position-wise Feed-Forward Network (FFN)
