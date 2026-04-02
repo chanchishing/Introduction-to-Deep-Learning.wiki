@@ -116,17 +116,6 @@ The output of a sub-layer is added back to its input: $\text{Output} = \text{Lay
 * **Information Preservation:** It allows the model to retain original information from lower layers while only learning "residual" changes in higher layers.
 
 #### 3.5.2 Layer Normalization vs. Batch Normalization
-While Batch Normalization (BN) is common in Computer Vision, Transformers exclusively use **Layer Normalization (LN)** because BN fails for sequential data.
-
-| Feature | Batch Normalization (BN) | Layer Normalization (LN) |
-| :--- | :--- | :--- |
-| **Axis** | Normalizes across the **Batch** (vertical). | Normalizes across **Features** (horizontal). |
-| **Seq. Length** | Fails with variable lengths due to padding issues. | Works with any sequence length. |
-| **Batch Size** | Requires large batches to be reliable. | Works at inference even with Batch Size 1. |
-
-[Image comparing Batch Normalization vs Layer Normalization axes]
-
-### 3.5.2 Layer Normalization vs. Batch Normalization
 While Batch Normalization (BN) is the standard for Computer Vision, Transformers exclusively use **Layer Normalization (LN)** because BN is ill-suited for the dynamic nature of sequential data.
 
 | Feature | Batch Normalization (BN) | Layer Normalization (LN) |
