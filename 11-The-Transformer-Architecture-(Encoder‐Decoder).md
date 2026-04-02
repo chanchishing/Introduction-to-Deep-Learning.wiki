@@ -127,13 +127,16 @@ graph BT
 ```
 
 ### 4.1 Masked Multi-Head Self-Attention
-The first sub-layer in the decoder is a modified version of the self-attention found in the encoder. Its primary purpose is to ensure the model remains **causal**.
+While the Encoder is bidirectional, the Decoder's self-attention is **Unidirectional (Causal)**.
 
-- **The Problem:** During training (Teacher Forcing), we provide the model with the entire target sentence. Without a mask, the model would simply "look ahead" at the next word in the sequence rather than learning to predict it.
-- **The Solution (Look-Ahead Mask):** We apply a mask to the attention scores. Specifically, for any position $i$, the model is prevented from attending to any position $j$ where $j > i$. 
-- **Mathematical Implementation:** In the attention calculation, we set the values of the future positions to $-\infty$ before the softmax, where the mask is $0$ for allowed positions and $-\infty$ for illegal (future) positions:
-    
+* **No Future Sight:** In the Decoder, we cannot allow bidirectional attention. If the model is trying to predict the 3rd word, it must not be able to "see" the 4th or 5th word. 
+* **The Mask:** We use a triangular mask (setting future scores to $-\infty$). This ensures that for any token $i$, the attention weights for all $j > i$ are zero.
+
 $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top + \text{Mask}}{\sqrt{d_k}}\right)V$$
+
+
+* **The Exception:** Note that **Cross-Attention (4.2)** *does* look at the entire Encoder output. This is safe because the Encoder's input is the source language (which is already fully known), not the target words the model is currently trying to generate.
+
   
 ### 4.2 Multi-Head Cross-Attention (Encoder-Decoder Attention)
 This layer is the "bridge" that allows the decoder to access the information processed by the encoder. It works similarly to standard attention, but the source of the vectors changes:
