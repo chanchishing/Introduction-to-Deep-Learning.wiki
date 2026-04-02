@@ -108,10 +108,12 @@ graph BT
 ### 4.1 Masked Multi-Head Self-Attention
 The first sub-layer in the decoder is a modified version of the self-attention found in the encoder. Its primary purpose is to ensure the model remains **causal**.
 
-* **The Problem:** During training (Teacher Forcing), we provide the model with the entire target sentence. Without a mask, the model would simply "look ahead" at the next word in the sequence rather than learning to predict it.
-* **The Solution (Look-Ahead Mask):** We apply a mask to the attention scores. Specifically, for any position $i$, the model is prevented from attending to any position $j$ where $j > i$. 
-* **Mathematical Implementation:** In the attention calculation, we set the values of the future positions to $-\infty$ before the softmax:
-    $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top + \text{Mask}}{\sqrt{d_k}}\right)V$$
+- **The Problem:** During training (Teacher Forcing), we provide the model with the entire target sentence. Without a mask, the model would simply "look ahead" at the next word in the sequence rather than learning to predict it.
+- **The Solution (Look-Ahead Mask):** We apply a mask to the attention scores. Specifically, for any position $i$, the model is prevented from attending to any position $j$ where $j > i$. 
+- **Mathematical Implementation:** In the attention calculation, we set the values of the future positions to $-\infty$ before the softmax:
+    
+  $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top + \text{Mask}}{\sqrt{d_k}}\right)V$$
+  
     Where the mask is $0$ for allowed positions and $-\infty$ for illegal (future) positions.
 
 
