@@ -132,3 +132,35 @@ $$\text{FFN}(x) = \left[ \text{ReLU}(xW_1 + b_1) \right] W_2 + b_2$$
 2.  **Preparation:** This representation is then ready for the final Linear and Softmax layers to convert the hidden state into an actual word prediction.
 
 > **Deep Dive:** Why have two attention layers in the decoder but only one in the encoder? The encoder only needs to understand the input. The decoder, however, has two tasks: it must understand the **internal consistency** of the output it has generated so far (Masked Self-Attention) and it must maintain **faithfulness** to the original input (Cross-Attention).
+
+
+## 5. Output Stage: Linear and Softmax
+
+Once the final Decoder block has finished processing the sequence, the resulting vectors must be converted into a format that allows us to select a specific word from our vocabulary. This is handled by a two-step final layer.
+
+### 5.1 The Linear Layer
+The output of the Decoder stack is a vector of size $d_{model}$ (e.g., 512). The **Linear Layer** is a simple fully connected (dense) layer that projects this vector into a much larger space: the **Vocabulary Size**.
+
+* **Mapping:** If your model knows 50,000 words, this layer expands the 512-dimension vector into a 50,000-dimension vector.
+* **Logits:** The raw numbers produced by this layer are called "Logits." These represent the "score" for each word in the vocabulary, but they are not yet probabilities.
+
+### 5.2 The Softmax Layer
+To turn these scores into a readable format, we apply the **Softmax function**. This transforms the logits into a probability distribution:
+
+$$\text{Softmax}(z_i) = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}$$
+
+* **Sum to 1:** Every word in the vocabulary is assigned a probability between 0 and 1, and the sum of all probabilities equals 1.
+* **Selection:** During inference, the word with the highest probability is typically selected as the model's prediction for that position.
+
+
+
+### Final Output Summary Table
+
+| Stage | Input Shape | Output Shape | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Decoder Output** | $[Batch, Seq, d_{model}]$ | $[Batch, Seq, d_{model}]$ | Rich contextual hidden state. |
+| **Linear Layer** | $[Batch, Seq, d_{model}]$ | $[Batch, Seq, Vocab]$ | Maps hidden state to word scores (Logits). |
+| **Softmax** | $[Batch, Seq, Vocab]$ | $[Batch, Seq, Vocab]$ | Converts scores to probabilities. |
+
+> **Tutor Insight:** In real-world data science, we don't always just take the highest probability word (Greedy Search). We often use techniques like **Beam Search** or **Nucleus Sampling** (Top-p) to make the generation more diverse and less repetitive. However, for understanding the architecture, the Softmax layer is the definitive "finish line."
+
