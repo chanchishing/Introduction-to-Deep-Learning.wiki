@@ -131,9 +131,6 @@ By using the Decoder's query to probe the Encoder's keys, the model identifies w
 ### 4.3 Position-wise Feed-Forward Network (FFN)
 After the two attention stages, the decoder uses the same FFN architecture as the encoder to process the combined information.
 
-#### The Formula
-As established, we use the bracketed notation to clearly separate the expansion and contraction phases:
-
 $$\text{FFN}(x) = \left[ \text{ReLU}(xW_1 + b_1) \right] W_2 + b_2$$
 
 #### Function in the Decoder
