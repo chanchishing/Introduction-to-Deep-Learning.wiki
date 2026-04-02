@@ -119,17 +119,17 @@ $$\text{Output} = \text{LayerNorm}(x + \text{Sublayer}(x))$$
 
 > **Tutor Insight:** Think of the Residual Connection as a "highway" that allows the raw signal to pass through the network. The sub-layers (Attention/FFN) only need to learn the "residual" (the change) required to improve that signal, rather than relearning the entire input from scratch.
 
-## 3.5 The Add & Norm Layer: Residuals and LayerNorm
+### 3.5 The Add & Norm Layer: Residuals and LayerNorm
 
 Every sub-layer in the Transformer (Attention and FFN) is wrapped in a **Residual Connection** followed by **Layer Normalization**. This "Add & Norm" structure is what makes training extremely deep Transformer stacks possible.
 
 
-### 3.5.1 Residual (Skip) Connections
+#### 3.5.1 Residual (Skip) Connections
 The output of a sub-layer is added back to its input: $\text{Output} = \text{LayerNorm}(x + \text{Sublayer}(x))$.
 * **Gradient Flow:** By adding the original input $x$ to the result, we create a "highway" for gradients to flow directly during backpropagation, solving the **Vanishing Gradient Problem**.
 * **Information Preservation:** It allows the model to retain original information from lower layers while only learning "residual" changes in higher layers.
 
-### 3.5.2 Layer Normalization vs. Batch Normalization
+#### 3.5.2 Layer Normalization vs. Batch Normalization
 While Batch Normalization (BN) is common in Computer Vision, Transformers exclusively use **Layer Normalization (LN)** because BN fails for sequential data.
 
 | Feature | Batch Normalization (BN) | Layer Normalization (LN) |
@@ -140,7 +140,7 @@ While Batch Normalization (BN) is common in Computer Vision, Transformers exclus
 
 [Image comparing Batch Normalization vs Layer Normalization axes]
 
-### 3.5.3 The LayerNorm Formula
+#### 3.5.3 The LayerNorm Formula
 Layer Normalization stabilizes training by keeping activations in a reasonable range. It is computed per sample, across features:
 
 $$\text{LayerNorm}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta$$
@@ -148,7 +148,7 @@ $$\text{LayerNorm}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} 
 * **Mean ($\mu$) and Variance ($\sigma^2$):** Calculated across the hidden dimensions for each individual token.
 * **Learnable Parameters ($\gamma, \beta$):** These allow the model to shift and scale the normalized values back if necessary.
 
-### 3.5.4 Architecture Variations: Post-LN vs. Pre-LN
+#### 3.5.4 Architecture Variations: Post-LN vs. Pre-LN
 Modern Transformers (like GPT) often use **Pre-LN**, while the original Transformer used **Post-LN**.
 
 * **Post-LN (Original):** Normalization occurs *after* the addition.
