@@ -94,11 +94,11 @@ While the Encoder is designed to understand the entire input at once, the **Deco
 ```mermaid
 graph BT
     subgraph Decoder_Block
-    MHA[Masked Self-Attention] --> AN1[Add & Norm]
-    AN1 --> CA[Cross-Attention]
+    MHA[4.1 Masked Self-Attention] --> AN1[Add & Norm]
+    AN1 --> CA[4.2 Cross-Attention]
     EncOut[Encoder Output] -.-> CA
     CA --> AN2[Add & Norm]
-    AN2 --> FFN[Feed Forward]
+    AN2 --> FFN[4.3 Feed Forward]
     FFN --> AN3[Add & Norm]
     end
     In[Shifted Output Tokens] --> MHA
@@ -110,21 +110,15 @@ The first sub-layer in the decoder is a modified version of the self-attention f
 
 - **The Problem:** During training (Teacher Forcing), we provide the model with the entire target sentence. Without a mask, the model would simply "look ahead" at the next word in the sequence rather than learning to predict it.
 - **The Solution (Look-Ahead Mask):** We apply a mask to the attention scores. Specifically, for any position $i$, the model is prevented from attending to any position $j$ where $j > i$. 
-- **Mathematical Implementation:** In the attention calculation, we set the values of the future positions to $-\infty$ before the softmax:
+- **Mathematical Implementation:** In the attention calculation, we set the values of the future positions to $-\infty$ before the softmax, where the mask is $0$ for allowed positions and $-\infty$ for illegal (future) positions:
     
-  $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top + \text{Mask}}{\sqrt{d_k}}\right)V$$
+$$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top + \text{Mask}}{\sqrt{d_k}}\right)V$$
   
-    Where the mask is $0$ for allowed positions and $-\infty$ for illegal (future) positions.
-
-
-
 ### 4.2 Multi-Head Cross-Attention (Encoder-Decoder Attention)
 This layer is the "bridge" that allows the decoder to access the information processed by the encoder. It works similarly to standard attention, but the source of the vectors changes:
 
 * **Queries ($Q$):** Come from the previous layer of the **Decoder** (representing the current word being generated).
 * **Keys ($K$) and Values ($V$):** Come from the final output of the **Encoder** stack (representing the context of the entire input sentence).
-
-
 
 By using the Decoder's query to probe the Encoder's keys, the model identifies which parts of the input sentence are most relevant to the word currently being produced.
 
