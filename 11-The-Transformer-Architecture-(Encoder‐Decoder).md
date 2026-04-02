@@ -66,18 +66,6 @@ Rather than performing a single attention function, we split the $Q, K, V$ into 
 * **Parallel Learning:** Each head can focus on a different type of relationship (e.g., one head focuses on grammar, another on coreference resolution like "he" referring to "John").
 * **Concatenation:** The outputs of all heads are concatenated and projected back to the original dimension.
 
-### Step C: Position-wise Feed-Forward Network (FFN)
-After attention, each position is passed through a small neural network independently:
-
-$$\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2$$
-
-This adds non-linearity and allows the model to process the information extracted by the attention heads.
-
-| Component | Function |
-| :--- | :--- |
-| **Self-Attention** | Identifies dependencies between words (Context). |
-| **FFN** | Processes the identified features at each position (Transformation). |
-
 > **Tutor Insight:** In exams, you might be asked why we scale by $\sqrt{d_k}$. Remember: as dimensions grow, the dot product $QK^\top$ can grow very large in magnitude, pushing the softmax into regions with extremely small gradients. The scaling factor "tames" these values to ensure stable backpropagation.
 
 ### Step C: Position-wise Feed-Forward Network (FFN)
@@ -87,7 +75,7 @@ While the Attention mechanism is responsible for "routing" information between t
 #### The Formula
 The FFN consists of two linear transformations with a **ReLU** activation in between:
 
-$$\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2$$
+$$\text{FFN}(x) = \left[ \text{ReLU}(xW_1 + b_1) \right] W_2 + b_2$$
 
 #### Key Characteristics
 * **Expansion-Contraction:** It typically follows a "bottleneck" structure. The first layer expands the input dimension ($d_{model} = 512$) to a larger latent space ($d_{ff} = 2048$), and the second layer projects it back to $d_{model}$.
