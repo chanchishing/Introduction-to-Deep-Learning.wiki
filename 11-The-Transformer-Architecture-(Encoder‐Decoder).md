@@ -119,6 +119,46 @@ $$\text{Output} = \text{LayerNorm}(x + \text{Sublayer}(x))$$
 
 > **Tutor Insight:** Think of the Residual Connection as a "highway" that allows the raw signal to pass through the network. The sub-layers (Attention/FFN) only need to learn the "residual" (the change) required to improve that signal, rather than relearning the entire input from scratch.
 
+## 3.5 The Add & Norm Layer: Residuals and LayerNorm
+
+Every sub-layer in the Transformer (Attention and FFN) is wrapped in a **Residual Connection** followed by **Layer Normalization**. This "Add & Norm" structure is what makes training extremely deep Transformer stacks possible.
+
+
+### 3.5.1 Residual (Skip) Connections
+The output of a sub-layer is added back to its input: $\text{Output} = \text{LayerNorm}(x + \text{Sublayer}(x))$.
+* **Gradient Flow:** By adding the original input $x$ to the result, we create a "highway" for gradients to flow directly during backpropagation, solving the **Vanishing Gradient Problem**.
+* **Information Preservation:** It allows the model to retain original information from lower layers while only learning "residual" changes in higher layers.
+
+### 3.5.2 Layer Normalization vs. Batch Normalization
+While Batch Normalization (BN) is common in Computer Vision, Transformers exclusively use **Layer Normalization (LN)** because BN fails for sequential data.
+
+| Feature | Batch Normalization (BN) | Layer Normalization (LN) |
+| :--- | :--- | :--- |
+| **Axis** | Normalizes across the **Batch** (vertical). | Normalizes across **Features** (horizontal). |
+| **Seq. Length** | Fails with variable lengths due to padding issues. | Works with any sequence length. |
+| **Batch Size** | Requires large batches to be reliable. | Works at inference even with Batch Size 1. |
+
+[Image comparing Batch Normalization vs Layer Normalization axes]
+
+### 3.5.3 The LayerNorm Formula
+Layer Normalization stabilizes training by keeping activations in a reasonable range. It is computed per sample, across features:
+
+$$\text{LayerNorm}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta$$
+
+* **Mean ($\mu$) and Variance ($\sigma^2$):** Calculated across the hidden dimensions for each individual token.
+* **Learnable Parameters ($\gamma, \beta$):** These allow the model to shift and scale the normalized values back if necessary.
+
+### 3.5.4 Architecture Variations: Post-LN vs. Pre-LN
+Modern Transformers (like GPT) often use **Pre-LN**, while the original Transformer used **Post-LN**.
+
+* **Post-LN (Original):** Normalization occurs *after* the addition.
+* **Pre-LN (Modern):** Normalization occurs *before* the sub-layer (Attention or FFN). This is generally considered more stable for training very large models.
+
+
+> **Tutor Insight:** Why is Batch Norm so bad for LLMs? In a batch of sentences, some might be 5 words long and others 500. Padding the short sentences to match the long ones creates "fake data" that ruins the statistical mean and variance calculation in Batch Norm. Layer Norm avoids this entirely by treating every token's vector independently.
+
+
+
 ## 4. The Decoder: Auto-regressive Generation
 
 While the Encoder is designed to understand the entire input at once, the **Decoder** is designed to generate the output sequence one token at a time. This is known as **auto-regressive** generation.
