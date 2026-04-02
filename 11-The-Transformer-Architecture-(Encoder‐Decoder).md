@@ -93,6 +93,21 @@ Unlike previous sequence models (like standard LSTMs), the Encoder is natively *
 * **Full Context:** In Step A, when calculating the attention for a token, the mask is all ones. This means a word at the start of the sentence can "see" a word at the end of the sentence and vice versa.
 * **The Stack:** By stacking $N$ layers, the model performs "Iterative Refinement." Layer 1 might understand basic syntax, while Layer 6 understands complex semantic relationships across the entire paragraph.
 
+### 3.5 The Add & Norm Layer
+
+Every sub-layer in the Transformer (Attention and FFN) is wrapped in a "Residual Connection" followed by "Layer Normalization." This is represented as the **AN** boxes in the architecture diagrams.
+
+#### The Formula
+For any sub-layer operation (e.g., Self-Attention), the output is calculated as:
+
+$$\text{Output} = \text{LayerNorm}(x + \text{Sublayer}(x))$$
+
+#### Why is it needed?
+1. **Residual (Skip) Connections:** By adding the original input $x$ back to the output of the sub-layer, we create a direct path for the gradient to flow during backpropagation. This effectively solves the **Vanishing Gradient Problem** in deep stacks.
+2. **Layer Normalization:** This stabilizes the training process by ensuring that the mean and variance of the activations remain within a consistent range, preventing the values from exploding as they move through $N$ layers.
+
+> **Tutor Insight:** Think of the Residual Connection as a "highway" that allows the raw signal to pass through the network. The sub-layers (Attention/FFN) only need to learn the "residual" (the change) required to improve that signal, rather than relearning the entire input from scratch.
+
 ## 4. The Decoder: Auto-regressive Generation
 
 While the Encoder is designed to understand the entire input at once, the **Decoder** is designed to generate the output sequence one token at a time. This is known as **auto-regressive** generation.
