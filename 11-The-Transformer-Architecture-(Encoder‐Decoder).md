@@ -51,6 +51,17 @@ $$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
 
 The Encoder's job is to create a high-level representation of the input. It consists of a **stack of $N$ identical layers** (typically $N=6$). The output of each layer serves as the input to the next, allowing the model to learn increasingly abstract features of the language.
 
+```mermaid
+graph BT
+    subgraph Encoder_Block
+    MHSA[Multi-Head Self-Attention] --> AN1[Add & Norm]
+    AN1 --> FFN[Step C: Feed Forward]
+    FFN --> AN2[Add & Norm]
+    end
+    In[Input Tokens + Positional Encoding] --> MHSA
+    AN2 --> Out[Encoder Output]
+```
+
 ### Step A: Scaled Dot-Product Attention
 The fundamental building block is the Attention mechanism. For every input, we generate three vectors via learned weight matrices $W^Q, W^K, W^V$:
 1.  **Query ($Q$):** Represents the current token looking for context.
