@@ -95,7 +95,7 @@ Unlike previous sequence models (like standard LSTMs), the Encoder is natively *
 
 ### 3.5 The Add & Norm Layer
 
-Every sub-layer in the Transformer (Attention and FFN) is wrapped in a "Residual Connection" followed by "Layer Normalization." This is represented as the **AN** boxes in the architecture diagrams.
+Every sub-layer in the Transformer (Attention and FFN) is wrapped in a "Residual Connection" followed by "Layer Normalization." This is represented as the **Add & Norm** boxes in the architecture diagrams.
 
 #### The Formula
 For any sub-layer operation (e.g., Self-Attention), the output is calculated as:
