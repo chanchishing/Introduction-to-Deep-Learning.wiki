@@ -239,3 +239,6 @@ $$\text{Softmax}(z_i) = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}$$
 
 > **Tutor Insight:** In real-world data science, we don't always just take the highest probability word (Greedy Search). We often use techniques like **Beam Search** or **Nucleus Sampling** (Top-p) to make the generation more diverse and less repetitive. However, for understanding the architecture, the Softmax layer is the definitive "finish line."
 
+
+
+
