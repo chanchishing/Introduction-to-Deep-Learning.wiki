@@ -140,6 +140,23 @@ While Batch Normalization (BN) is common in Computer Vision, Transformers exclus
 
 [Image comparing Batch Normalization vs Layer Normalization axes]
 
+### 3.5.2 Layer Normalization vs. Batch Normalization
+While Batch Normalization (BN) is the standard for Computer Vision, Transformers exclusively use **Layer Normalization (LN)** because BN is ill-suited for the dynamic nature of sequential data.
+
+| Feature | Batch Normalization (BN) | Layer Normalization (LN) |
+| :--- | :--- | :--- |
+| **Normalization Axis** | Across the **Batch** (vertical). | Across the **Features** (horizontal). |
+| **Sequence Length** | Struggles with variable lengths/padding. | Robust to any sequence length. |
+| **Min. Batch Size** | Requires large batches to be stable. | Works perfectly with Batch Size 1. |
+| **Phase Behavior** | **Different:** Uses running stats at inference. | **Identical:** Same calculation in all phases. |
+
+
+
+#### Why Phase Consistency Matters
+A major advantage of Layer Normalization is that it is **deterministic and independent** of other samples. Because it calculates the mean ($\mu$) and variance ($\sigma^2$) using only the current token's features, the mathematical operation remains exactly the same during both training and real-time inference. In contrast, Batch Normalization must "estimate" stats during training to use later at inference, which often leads to performance discrepancies.
+
+> **Tutor Insight:** This "Phase Consistency" is a lifesaver for production models. It means you don't have to worry about your model behaving differently when a single user chats with it versus when you were training it on a cluster of 8 GPUs. If it worked in training, the normalization will work the same way in the app.
+
 #### 3.5.3 The LayerNorm Formula
 Layer Normalization stabilizes training by keeping activations in a reasonable range. It is computed per sample, across features:
 
