@@ -86,3 +86,21 @@ $$\text{FFN}(x) = \left[ \text{ReLU}(xW_1 + b_1) \right] W_2 + b_2$$
 2.  **Knowledge Storage:** If Attention is the "search engine" that finds relevant context, the FFN is the "processor" that transforms those raw signals into meaningful features. It acts as a local memory for the model to store factual and syntactic patterns.
 
 > **Deep Dive:** In practice, the FFN accounts for roughly **two-thirds** of the total parameters in a Transformer. This confirms its role as the primary "computational engine" where the actual transformation of data occurs.
+
+## 4. The Decoder: Auto-regressive Generation
+
+While the Encoder is designed to understand the entire input at once, the **Decoder** is designed to generate the output sequence one token at a time. This is known as **auto-regressive** generation.
+
+```mermaid
+graph BT
+    subgraph Decoder_Block
+    MHA[Masked Self-Attention] --> AN1[Add & Norm]
+    AN1 --> CA[Cross-Attention]
+    EncOut[Encoder Output] -.-> CA
+    CA --> AN2[Add & Norm]
+    AN2 --> FFN[Feed Forward]
+    FFN --> AN3[Add & Norm]
+    end
+    In[Shifted Output Tokens] --> MHA
+    AN3 --> Out[To Linear/Softmax]
+```
