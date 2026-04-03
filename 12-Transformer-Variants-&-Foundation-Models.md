@@ -68,16 +68,6 @@ While BERT focuses on understanding, the GPT family focuses on **Autoregressive 
 
 ```mermaid
 graph TD
-    subgraph GPT_Architecture [GPT: Decoder-Only / Causal]
-        G_In[Input Tokens: The, cat, sat, on] --> G_Dec[GPT Decoder]
-        G_Dec --> G_Mask{Causal Masked Attention}
-        G_Mask --> G_Pred[Predict Next Token: 'the']
-        G_Pred --> G_Loop[Append & Repeat]
-    end
-```
-
-```mermaid
-graph TD
     subgraph GPT_Process [GPT: Autoregressive Decoder-Only]
         direction TB
         Prompt["Input Context (Prompt): 'The cat'"] --> G_Block["GPT Decoder Stack"]
