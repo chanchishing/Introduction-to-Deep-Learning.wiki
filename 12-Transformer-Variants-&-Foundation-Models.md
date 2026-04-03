@@ -78,11 +78,6 @@ graph TD
         Feedback --> G_Block
         G_Block --> Out2["Output: 'on'"]
     end
-
-    subgraph Comparison [Quick Comparison]
-        ED[Encoder-Decoder] -- "Used for" --> Trans[Translation]
-        DO[Decoder-Only / GPT] -- "Used for" --> Gen[Generation/Chat]
-    end
 ```
 
 
