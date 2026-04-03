@@ -49,9 +49,8 @@ Standard language modeling (predicting the next word) is impossible for a bidire
 
 > **Tutor Insight:** Think of BERT as a "Context Expert." It is excellent at extracting features and understanding nuance, making it the industry standard for search, classification, and entity extraction. However, it is fundamentally bad at generating long-form text because it wasn't trained to predict the "next" word.
 
----
 
-## 1.5 Deep Dive: The [CLS] Token
+### 1.5 Deep Dive: The [CLS] Token
 The `[CLS]` token is a "dummy" token added to the start of every input sequence. It does not represent a real word, but rather acts as a **pooling mechanism** for the entire sentence.
 
 ### Why is it at the beginning?
@@ -67,8 +66,6 @@ In a Transformer Encoder, every token in a layer attends to every other token in
 * The model is trained to compress the "essence" of the entire sentence into this single vector during the pre-training phase (specifically for the **Next Sentence Prediction** task).
 
 > **Tutor Insight:** Think of the `[CLS]` token as the **"Class Representative."** While the other tokens are busy figuring out their own contextual meanings, the `[CLS]` token's only job is to sit in the front of the room, listen to everyone else, and summarize the collective "vibe" of the sentence for the final classifier.
-
----
 
 ## 2. GPT: Generative Pre-trained Transformer
 
