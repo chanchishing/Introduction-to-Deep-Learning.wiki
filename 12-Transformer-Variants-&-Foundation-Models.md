@@ -84,6 +84,17 @@ $$\text{Logits} = \text{Softmax}(W \cdot h_{CLS} + b)$$
 
 While BERT focuses on understanding, the GPT family focuses on **Autoregressive Generation**.
 
+```mermaid
+graph TD
+    subgraph GPT_Architecture [GPT: Decoder-Only / Causal]
+        G_In[Input Tokens: The, cat, sat, on] --> G_Dec[GPT Decoder]
+        G_Dec --> G_Mask{Causal Masked Attention}
+        G_Mask --> G_Pred[Predict Next Token: 'the']
+        G_Pred --> G_Loop[Append & Repeat]
+    end
+```
+
+
 ### 2.1 Architecture: Decoder-Only
 * **Mechanism:** Uses **Causal (Masked) Self-Attention**. 
 * **Directionality:** Each token can only attend to its **past** (left context). It is strictly prohibited from seeing the "future" during training.
