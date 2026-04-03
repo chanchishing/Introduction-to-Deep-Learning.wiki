@@ -116,6 +116,26 @@ While a standard GPT model is an expert at predicting the next word, it doesn't 
 
 Unlike the original Transformer (which had both an Encoder and a Decoder), GPT is a **Decoder-only** architecture. It does not receive input from an external encoder; instead, it treats the initial user prompt as the starting "context."
 
+```mermaid
+graph TD
+    subgraph GPT_Process [GPT: Autoregressive Decoder-Only]
+        direction TB
+        Prompt["Input Context (Prompt): 'The cat'"] --> G_Block["GPT Decoder Stack"]
+        G_Block --> Mask["Causal Masking (Prevents seeing future)"]
+        Mask --> Out1["Output: 'sat'"]
+        
+        Out1 -- "Append to Sequence" --> Feedback["New Context: 'The cat sat'"]
+        Feedback --> G_Block
+        G_Block --> Out2["Output: 'on'"]
+    end
+
+    subgraph Comparison [Quick Comparison]
+        ED[Encoder-Decoder] -- "Used for" --> Trans[Translation]
+        DO[Decoder-Only / GPT] -- "Used for" --> Gen[Generation/Chat]
+    end
+```
+
+
 ### 2.1 Architecture: Decoder-Only
 * **Mechanism:** Uses **Causal (Masked) Self-Attention**. 
 * **No Cross-Attention:** Since there is no encoder, the "Cross-Attention" layers found in the original Transformer are removed. Every layer in GPT is a self-attention layer.
