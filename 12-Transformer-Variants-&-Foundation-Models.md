@@ -272,3 +272,26 @@ If we visualize the **Cosine Similarity** between the learned positional embeddi
 
 
 > **Tutor Insight:** This is a perfect example of **Representation Learning**. We don't have to hard-code the rules of geometry into the model (like we do with the "sliding window" in CNNs). Given enough data, the Transformer *inductively* learns that images have a 2D structure because that is the most efficient way to reduce the loss function.
+
+```mermaid
+graph TD
+    subgraph Grid_Logic [2D Image Grid]
+        P1[Patch 1] --- P2[Patch 2]
+        P1 --- P17[Patch 17]
+    end
+
+    subgraph Embedding_Logic [1D Embedding Vector Space]
+        E1[E_pos 1]
+        E2[E_pos 2]
+        E17[E_pos 17]
+    end
+
+    P1 -- "Maps to" --> E1
+    P2 -- "Maps to" --> E2
+    P17 -- "Maps to" --> E17
+
+    E1 <.. "Learned Similarity" ..> E2
+    E1 <.. "Learned Similarity" ..> E17
+    
+    linkStyle 4,5 stroke:#3498db,stroke-width:2px,stroke-dasharray: 5 5
+```
