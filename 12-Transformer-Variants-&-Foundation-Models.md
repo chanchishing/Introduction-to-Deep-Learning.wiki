@@ -45,6 +45,18 @@ graph TD
     subgraph BERT_Architecture [BERT: Encoder-Only / Bidirectional]
         B_In[Input Tokens: CLS, The, cat, sat, SEP] --> B_Enc[BERT Encoder: 12-24 Layers]
         B_Enc --> B_Attn{Bidirectional Attention}
+        B_Attn --> B_Out["Contextualized Embeddings: h_CLS, h_1, h_2, h_3, h_SEP"]
+        B_Out -- "Use h_CLS" --> B_Task[Task: Classification/NER]
+    end
+```
+
+
+
+```mermaid
+graph TD
+    subgraph BERT_Architecture [BERT: Encoder-Only / Bidirectional]
+        B_In[Input Tokens: CLS, The, cat, sat, SEP] --> B_Enc[BERT Encoder: 12-24 Layers]
+        B_Enc --> B_Attn{Bidirectional Attention}
         B_Attn --> B_Out[Contextual Embeddings: h0, h1, h2, h3, h4]
         B_Out --> B_Task[Task: Classification/NER]
     end
