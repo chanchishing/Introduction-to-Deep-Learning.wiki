@@ -187,17 +187,7 @@ The fundamental breakthrough of ViT is treating an image exactly like a sentence
 * **Mantra:** "An Image is Worth 16x16 Words."
 
 ### 4.2 Architecture and Workflow
-The architecture remains almost identical to the BERT encoder, which allows it to scale efficiently with massive datasets.
-
-```mermaid
-graph LR
-    Img[Input Image] --> Split[Split into 16x16 Patches]
-    Split --> PE[Patch Embedding + Position]
-    PE --> CLS[Prepend CLS Token]
-    CLS --> Enc[Transformer Encoder - L Layers]
-    Enc --> MLP[MLP Head]
-    MLP --> Class[Output: Image Class]
-```
+The architecture remains almost identical to the BERT encoder, which allows it to scale efficiently with massive datasets.  The ViT architecture follows a strictly sequential flow. The image is "serialized" into a sequence of tokens, allowing the Transformer to treat visual data with the same mathematical framework used for text in BERT.
 
 ```mermaid
 graph TD
