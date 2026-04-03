@@ -6,24 +6,6 @@ BERT marks a pivotal shift toward **Transfer Learning** in NLP. Instead of train
 
 For different specific downstream applications, this pre-trained BERT model serves as a high-quality "starting point." Through **Fine-Tuning**, we add a small task-specific layer on top and train the entire stack on a much smaller, labeled dataset. This allows the model to leverage its existing "knowledge" of language to excel at specific tasks with far less data.
 
-
-```mermaid
-graph TD
-    subgraph BERT_Architecture [BERT: Encoder-Only / Bidirectional]
-        B_In[Input Tokens: CLS, The, cat, sat, SEP] --> B_Enc[BERT Encoder: 12-24 Layers]
-        B_Enc --> B_Attn{Bidirectional Attention}
-        B_Attn --> B_Out["Contextualized Embeddings: h_CLS, h_1, h_2, h_3, h_SEP"]
-        B_Out -- "Use h_CLS" --> B_Task[Task: Classification/NER]
-    end
-
-    subgraph GPT_Architecture [GPT: Decoder-Only / Causal]
-        G_In[Input Tokens: The, cat, sat, on] --> G_Dec[GPT Decoder]
-        G_Dec --> G_Mask{Causal Masked Attention}
-        G_Mask --> G_Pred[Predict Next Token: 'the']
-        G_Pred --> G_Loop[Append & Repeat]
-    end
-```
-
 ```mermaid
 graph TD
     subgraph BERT_Architecture [BERT: Encoder-Only / Bidirectional]
@@ -124,10 +106,6 @@ graph TD
 2.  **Predict:** The model outputs probabilities for the next token; we sample "sat".
 3.  **Append:** The new input becomes "The cat sat" and is fed back into the model.
 4.  **Repeat:** Continues until an `<End of String>` token is reached.
-
-### 2.3 Scaling Laws
-GPT development is driven by the observation that model performance improves predictably as we scale **Parameters**, **Data Size**, and **Compute**.
-* **GPT-3 (175B parameters)**: Showed "emergent abilities" like **In-Context Learning**, where the model learns a task just from a few examples in the prompt without any weight updates.
 
 ### 2.3 Scaling Laws
 GPT development is driven by the observation that model performance improves predictably as we scale **Parameters**, **Data Size**, and **Compute**.
