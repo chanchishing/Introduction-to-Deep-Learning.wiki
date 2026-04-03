@@ -199,6 +199,38 @@ graph LR
     MLP --> Class[Output: Image Class]
 ```
 
+```mermaid
+graph TD
+    subgraph Input_Stage [1. Input Processing]
+        Img[Input Image: 224x224x3] --> Split[Split into Fixed-size Patches: 16x16]
+        Split --> Flat[Flatten Patches: 16*16*3 = 768]
+    end
+
+    subgraph Embedding_Stage [2. Linear Projection & Positional Encoding]
+        Flat --> Proj[Linear Projection to Dimension D]
+        Proj --> Add_CLS[Prepend Learnable CLS Token]
+        Add_CLS --> Add_Pos[Add 1D Position Embeddings]
+    end
+
+    subgraph Encoder_Stage [3. Transformer Backbone]
+        Add_Pos --> L_Layers[Transformer Encoder: L Layers]
+        L_Layers --> MSA[Multi-Head Self-Attention]
+        MSA --> Norm[Layer Normalization]
+        Norm --> MLP_Inside[MLP Block]
+    end
+
+    subgraph Output_Stage [4. Head]
+        MLP_Inside --> Extract["Extract h_0 (CLS Output Vector)"]
+        Extract --> MLP_Head[MLP Classification Head]
+        MLP_Head --> Class[Final Prediction: Image Class]
+    end
+
+    style Input_Stage fill:#f5f5f5,stroke:#333
+    style Embedding_Stage fill:#e1f5fe,stroke:#01579b
+    style Encoder_Stage fill:#fff3e0,stroke:#e65100
+    style Output_Stage fill:#f1f8e9,stroke:#33691e
+```
+
 1.  **Linear Projection:** Raw patches are projected into a constant latent vector size $D$ using a learnable matrix.
 2.  **Special [CLS] Token:** Similar to BERT, a learnable `[CLS]` embedding is prepended to the sequence. The final hidden state of this token ($h_{CLS}$) is used for the image classification task.
 3.  **Position Embeddings:** Since Transformers have no inherent sense of spatial order, learnable 1D position embeddings are added to the patch embeddings to retain the geometry of the image.
