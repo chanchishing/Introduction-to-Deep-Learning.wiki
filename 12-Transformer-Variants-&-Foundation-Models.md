@@ -177,3 +177,13 @@ graph LR
 ```
 
 > **Tutor Insight:** For your exams, remember that "Pre-training" (the next-token prediction) provides the **knowledge**, while "RLHF" (the reinforcement learning) provides the **behavior and safety**. This is why ChatGPT feels much more conversational than the raw GPT-3 model.
+
+## 3. Comparison: BERT vs. GPT
+
+| Feature | BERT | GPT |
+| :--- | :--- | :--- |
+| **Architecture** | Encoder-Only | Decoder-Only |
+| **Context** | Bidirectional (Left + Right) | Causal (Left Only) |
+| **Goal** | Natural Language Understanding (NLU) | Natural Language Generation (NLG) |
+| **Pre-training** | Masked Language Modeling (MLM) | Autoregressive (Next Token Prediction) |
+| **Best For** | Classification, NER, Sentiment | Chatbots, Summarization, Coding |
