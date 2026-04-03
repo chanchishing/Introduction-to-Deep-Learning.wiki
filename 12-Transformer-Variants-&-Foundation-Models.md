@@ -172,3 +172,64 @@ graph TD
 | **Use Cases** | Classification, NER, Search | Chatbots, Creative Writing | Translation, Summarization |
 
 > **Tutor Insight:** If you are asked on an exam which model to use for **Legal Document Analysis**, choose **BERT** (it needs to understand every word in context). If asked what to use for a **Poetry Generator**, choose **GPT**. If asked for **English-to-French Translation**, choose an **Encoder-Decoder** model.
+
+
+---
+
+## 4. ViT: Vision Transformer
+
+The Vision Transformer (ViT) represents a paradigm shift in computer vision by proving that the Transformer architecture—originally designed for NLP—is "modality-agnostic." It effectively replaces traditional Convolutional Neural Networks (CNNs) with a standard Transformer Encoder.
+
+### 4.1 The Key Insight: Image Patches as Tokens
+The fundamental breakthrough of ViT is treating an image exactly like a sentence. 
+* **Tokenization:** An input image (e.g., $224 \times 224$) is split into fixed-size square patches (e.g., $16 \times 16$). 
+* **Visual Words:** These patches are flattened and treated as a sequence of "visual words."
+* **Mantra:** "An Image is Worth 16x16 Words."
+
+### 4.2 Architecture and Workflow
+The architecture remains almost identical to the BERT encoder, which allows it to scale efficiently with massive datasets.
+
+```mermaid
+graph LR
+    Img[Input Image] --> Split[Split into 16x16 Patches]
+    Split --> PE[Patch Embedding + Position]
+    PE --> CLS[Prepend CLS Token]
+    CLS --> Enc[Transformer Encoder - L Layers]
+    Enc --> MLP[MLP Head]
+    MLP --> Class[Output: Image Class]
+```
+
+1.  **Linear Projection:** Raw patches are projected into a constant latent vector size $D$ using a learnable matrix.
+2.  **Special [CLS] Token:** Similar to BERT, a learnable `[CLS]` embedding is prepended to the sequence. The final hidden state of this token ($h_{CLS}$) is used for the image classification task.
+3.  **Position Embeddings:** Since Transformers have no inherent sense of spatial order, learnable 1D position embeddings are added to the patch embeddings to retain the geometry of the image.
+4.  **Transformer Encoder:** The sequence passes through $L$ layers of Multi-Head Self-Attention (MSA) and MLP blocks.
+5.  **MLP Head:** A final classification head is attached to $h_{CLS}$ to predict the object category.
+
+### 4.3 Patch Embedding: The Math
+To convert a 3D image patch into a 1D vector that the Transformer can process, we use the following projection:
+
+* **Flattening:** A $16 \times 16 \times 3$ (RGB) patch is flattened into a vector $x_p$ of size $768$.
+* **Initial Input ($z_0$):** The input sequence to the first layer is defined as:
+    $$z_0 = [x_{cls}; x_p^1 E; x_p^2 E; \dots; x_p^N E] + E_{pos}$$
+* **Variables:**
+    * $x_{cls}$: The learnable [CLS] token.
+    * $E$: The Patch Embedding projection matrix.
+    * $E_{pos}$: The Position Embedding matrix.
+
+### 4.4 ViT vs. CNN: Inductive Bias and Scaling
+CNNs (like ResNet) possess **Inductive Bias** (Translation Invariance and Locality). ViT lacks these, which leads to distinct performance trade-offs:
+
+* **Data Hunger:** ViT generally requires significantly more training data (e.g., JFT-300M) because it must *learn* the concept of spatial relationships from scratch.
+* **The Tipping Point:** On small datasets (ImageNet-1k), CNNs often outperform ViT. However, as data scales to "foundation model" sizes, ViT performance overtakes CNNs and scales much more efficiently.
+
+### 4.5 Why ViT Works: Global Context
+The primary advantage of the attention mechanism over convolution is the **Global Receptive Field**.
+
+* **Global Attention:** In a CNN, a pixel only "sees" its immediate neighbors. In ViT, every patch can attend to every other patch in the entire image from the very first layer.
+* **Feature Evolution:**
+    * **Early Layers:** The model learns to focus on both local edges and global structures simultaneously.
+    * **Later Layers:** The model focuses on complex object-level reasoning across the entire image.
+
+> **Tutor Insight:** Think of a CNN as someone exploring a dark room with a small flashlight—they see edges and corners first and slowly piece the room together. ViT is like someone who turns on the overhead lights instantly; they see the "big picture" immediately, but they might need to look at thousands of different rooms to understand what a "kitchen" generally looks like.
+
+> **Deep Dive:** Why 1D Position Embeddings? Interestingly, the ViT paper found that 2D position embeddings (explicitly telling the model X and Y coordinates) didn't provide a significant boost over simple 1D sequences. The model is powerful enough to learn the 2D structure of the image just from the 1D order!
