@@ -62,7 +62,9 @@ Technically, because the Transformer uses **Self-Attention**, the `[CLS]` token 
 In a Transformer Encoder, every token in a layer attends to every other token in the previous layer. This means:
 * By the time the signal reaches the final layer, the hidden state of the `[CLS]` token ($h_{CLS}$) has "absorbed" information from every other token in the sentence via self-attention.
 * **The Math:** For a classification task (like Sentiment Analysis), we take $h_{CLS} \in \mathbb{R}^d$ and pass it through a simple linear layer with weights $W$:
-    $$\text{Logits} = \text{Softmax}(W \cdot h_{CLS} + b)$$
+
+$$\text{Logits} = \text{Softmax}(W \cdot h_{CLS} + b)$$
+
 * The model is trained to compress the "essence" of the entire sentence into this single vector during the pre-training phase (specifically for the **Next Sentence Prediction** task).
 
 > **Tutor Insight:** Think of the `[CLS]` token as the **"Class Representative."** While the other tokens are busy figuring out their own contextual meanings, the `[CLS]` token's only job is to sit in the front of the room, listen to everyone else, and summarize the collective "vibe" of the sentence for the final classifier.
