@@ -51,6 +51,25 @@ Standard language modeling (predicting the next word) is impossible for a bidire
 
 ---
 
+## 1.5 Deep Dive: The [CLS] Token
+The `[CLS]` token is a "dummy" token added to the start of every input sequence. It does not represent a real word, but rather acts as a **pooling mechanism** for the entire sentence.
+
+### Why is it at the beginning?
+Technically, because the Transformer uses **Self-Attention**, the `[CLS]` token could be placed anywhere (beginning, middle, or end) and it would still "see" every other word in the sentence. However, placing it at **Position 0** offers several advantages:
+1.  **Consistency:** It provides a fixed, predictable location for the model to extract a single vector representing the whole sequence, regardless of how long the sentence is.
+2.  **Engineering Simplicity:** When writing code (e.g., in PyTorch or TensorFlow), you can always slice the output tensor at index `0` (`output[:, 0, :]`) to get the sentence-level representation.
+
+### How does it relate to Classification?
+In a Transformer Encoder, every token in a layer attends to every other token in the previous layer. This means:
+* By the time the signal reaches the final layer, the hidden state of the `[CLS]` token ($h_{CLS}$) has "absorbed" information from every other token in the sentence via self-attention.
+* **The Math:** For a classification task (like Sentiment Analysis), we take $h_{CLS} \in \mathbb{R}^d$ and pass it through a simple linear layer with weights $W$:
+    $$\text{Logits} = \text{Softmax}(W \cdot h_{CLS} + b)$$
+* The model is trained to compress the "essence" of the entire sentence into this single vector during the pre-training phase (specifically for the **Next Sentence Prediction** task).
+
+> **Tutor Insight:** Think of the `[CLS]` token as the **"Class Representative."** While the other tokens are busy figuring out their own contextual meanings, the `[CLS]` token's only job is to sit in the front of the room, listen to everyone else, and summarize the collective "vibe" of the sentence for the final classifier.
+
+---
+
 ## 2. GPT: Generative Pre-trained Transformer
 
 While BERT focuses on understanding, the GPT family focuses on **Autoregressive Generation**.
