@@ -273,28 +273,44 @@ If we visualize the **Cosine Similarity** between the learned positional embeddi
 
 > **Tutor Insight:** This is a perfect example of **Representation Learning**. We don't have to hard-code the rules of geometry into the model (like we do with the "sliding window" in CNNs). Given enough data, the Transformer *inductively* learns that images have a 2D structure because that is the most efficient way to reduce the loss function.
 
-```mermaid
-graph TD
-    subgraph Grid_Logic [2D Image Grid]
-        P1[Patch 1] --- P2[Patch 2]
-        P1 --- P17[Patch 17]
-    end
 
-    subgraph Embedding_Logic [1D Embedding Vector Space]
-        E1[E_pos 1]
-        E2[E_pos 2]
-        E17[E_pos 17]
-    end
+## 5. CLIP: Contrastive Language-Image Pre-training
 
-    P1 --> E1
-    P2 --> E2
-    P17 --> E17
+CLIP (OpenAI, 2021) represents a shift from "learning to label" to "learning to match." Traditionally, computer vision models were limited to a fixed set of classes (e.g., ImageNet's 1,000 categories). CLIP breaks this by learning from **400 million image-text pairs** found on the internet.
 
-    %% Dotted lines represent learned similarity/proximity
-    E1 -. "Learned Similarity" .-> E2
-    E1 -. "Learned Similarity" .-> E17
-    
-    style E1 fill:#e1f5fe,stroke:#01579b
-    style E2 fill:#e1f5fe,stroke:#01579b
-    style E17 fill:#e1f5fe,stroke:#01579b
-```
+### 5.1 The Core Idea: Dual-Encoder Architecture
+CLIP consists of two separate models that project their respective inputs into a **shared embedding space**:
+1.  **Image Encoder:** Can be a **ViT** (Vision Transformer) or a ResNet. It converts an image into a vector $I_i$.
+2.  **Text Encoder:** A **Transformer** (Encoder-only or Decoder-only) that converts a text description into a vector $T_i$.
+
+
+
+### 5.2 Training: Contrastive Pre-training
+Unlike standard classification where the model predicts a specific category index, CLIP uses a **Contrastive Objective**:
+* **The Process:** Given a batch of $N$ image-text pairs, the model generates $N$ image vectors and $N$ text vectors.
+* **The Similarity Matrix:** This results in an $N \times N$ matrix of cosine similarities between all possible pairings.
+* **The Goal:** * **Maximize** the similarity of the $N$ correct pairs (the diagonal of the matrix).
+    * **Minimize** the similarity of the $N^2 - N$ incorrect pairs (everything else).
+
+### 5.3 Zero-Shot Classification
+CLIP's most famous capability is **Zero-Shot Transfer**. It can classify images into categories it has never explicitly seen during training.
+
+1.  **The Problem:** The Image Encoder outputs a vector, not a class name.
+2.  **The Solution (Prompting):** We turn labels into sentences, like *"A photo of a [label]"*. 
+3.  **The Comparison:** We pass these sentences through the Text Encoder. The label whose sentence vector has the **highest cosine similarity** to the Image vector is chosen as the winner.
+
+> **Tutor Insight:** This makes CLIP "Label Agnostic." You can classify anything—from "A photo of a space station" to "A sketch of a cat"—without ever retraining the model, as long as the Text Encoder understands the words.
+
+### 5.4 Robustness: CLIP vs. Standard Models
+A major finding in the CLIP slides is the difference in **Robustness** compared to models like ResNet-101.
+* **ImageNet Accuracy:** While a standard ResNet might match CLIP's accuracy on the specific ImageNet test set, it often fails on "distribution shifts."
+* **Generalization:** CLIP maintains much higher accuracy on sketches, cartoons, or distorted images because it has learned the *concept* of the object through language, rather than just specific pixel patterns found in a single dataset.
+
+| Feature | Standard CV (ResNet) | CLIP |
+| :--- | :--- | :--- |
+| **Labels** | Fixed (e.g., 1,000 classes) | Open (Natural Language) |
+| **Learning Task** | Predicting a Class Index | Matching Image to Text |
+| **Flexibility** | Needs retraining for new labels | Zero-shot (No retraining) |
+| **Strength** | High precision on specific tasks | High robustness and generalization |
+
+> **Deep Dive:** Why use "A photo of a..." instead of just the word "dog"? The CLIP authors found that **Prompt Engineering** is vital. Since the training data (internet captions) usually consists of full sentences, providing context to the Text Encoder significantly improves classification accuracy.
