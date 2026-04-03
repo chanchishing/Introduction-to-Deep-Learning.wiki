@@ -16,14 +16,7 @@ Standard language modeling (predicting the next word) is impossible for a bidire
 * **The Task:** Randomly mask $15\%$ of input tokens (using the `[MASK]` token) and force the model to predict them.
 * **Objective:** Forces the model to learn deep semantic relationships and syntax to "fill in the blanks."
 
-
-
 > **Tutor Insight:** Before BERT, we used static embeddings like Word2Vec. The problem? "Bank" always had the same vector regardless of meaning. BERT’s transfer learning approach changed the game because the "starting point" isn't just a vocabulary list; it's a model that understands how words interact in a sentence.
-
-### 1.2 Pre-training: Masked Language Modeling (MLM)
-Standard language modeling (predicting the next word) is impossible for a bidirectional model because the model could "see" the answer in the future context. BERT solves this via **Masking**:
-* **The Task:** Randomly mask $15\%$ of input tokens (using the `[MASK]` token) and force the model to predict them.
-* **Objective:** Forces the model to learn deep semantic relationships and syntax to "fill in the blanks."
 
 ### 1.3 The [CLS] and [SEP] Tokens
 * **`[CLS]` (Classification):** A special token always placed at **Position 0**. Its final hidden state ($h_{CLS}$) serves as a summary of the entire sequence for sentence-level tasks.
