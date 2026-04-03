@@ -87,29 +87,18 @@ While BERT focuses on understanding, the GPT family focuses on **Autoregressive 
 ### 2.1 Architecture: Decoder-Only
 * **Mechanism:** Uses **Causal (Masked) Self-Attention**. 
 * **Directionality:** Each token can only attend to its **past** (left context). It is strictly prohibited from seeing the "future" during training.
-* **Training Objective:** Predict the next token given all previous tokens.
+* **Training Objective:** Predict the next token ($token_t$) given all previous tokens.
     $$P(token_t | token_1, \dots, token_{t-1})$$
 
 ### 2.2 Autoregressive Generation Process
 1.  **Input:** A prompt (e.g., "The cat").
-2.  **Predict:** The model outputs a probability distribution for the next token; we sample "sat".
-3.  **Append:** The new input becomes "The cat sat".
-4.  **Repeat:** This continues until an `<End of String>` token is generated.
+2.  **Predict:** The model outputs probabilities for the next token; we sample "sat".
+3.  **Append:** The new input becomes "The cat sat" and is fed back into the model.
+4.  **Repeat:** Continues until an `<End of String>` token is reached.
 
-### 2.3 Scaling Laws & The GPT Family
-A core finding of the GPT project is that model performance (measured by Loss) improves predictably as we scale three factors: **Parameters**, **Data Size**, and **Compute**.
-
-| Model | Year | Parameters | Notable Feature |
-| :--- | :--- | :--- | :--- |
-| **GPT-1** | 2018 | 117M | Proved generative pre-training works. |
-| **GPT-2** | 2019 | 1.5B | Zero-shot capabilities emerged. |
-| **GPT-3** | 2020 | 175B | **Emergent abilities**: In-context learning (few-shot). |
-| **ChatGPT** | 2022 | ~GPT-3.5 | Added **RLHF** (Reinforcement Learning from Human Feedback). |
-| **GPT-4** | 2023 | ~1T? | Multimodal and massive reasoning jump. |
-
-> **Deep Dive:** Why the "Masked" Attention in GPT? If we didn't mask the future tokens in the self-attention matrix, the model would simply "cheat" by looking at the word it is supposed to predict. The causal mask ensures the model actually learns the underlying patterns of language.
-
----
+### 2.3 Scaling Laws
+GPT development is driven by the observation that model performance improves predictably as we scale **Parameters**, **Data Size**, and **Compute**.
+* **GPT-3 (175B parameters)**: Showed "emergent abilities" like **In-Context Learning**, where the model learns a task just from a few examples in the prompt without any weight updates.
 
 ## 3. Comparison: BERT vs. GPT
 
