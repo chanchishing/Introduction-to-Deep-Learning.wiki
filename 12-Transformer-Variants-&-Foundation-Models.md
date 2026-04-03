@@ -331,7 +331,16 @@ Unlike standard "Generative" training (where a model tries to reconstruct pixels
 * **Lower Complexity:** The model doesn't need to learn how to *draw* a cat; it only needs to learn how to *distinguish* a cat from a dog.
 * **Feature Alignment:** It forces the Vision model to adopt linguistic concepts (e.g., "sunset," "fuzzy," "vintage") because those concepts are present in the text descriptions.
 
+CLIP is found more robust compared to models like ResNet-101:
+* **ImageNet Accuracy:** While a standard ResNet might match CLIP's accuracy on the specific ImageNet test set, it often fails on "distribution shifts."
+* **Generalization:** CLIP maintains much higher accuracy on sketches, cartoons, or distorted images because it has learned the *concept* of the object through language, rather than just specific pixel patterns found in a single dataset.
 
+| Feature | Standard CV (ResNet) | CLIP |
+| :--- | :--- | :--- |
+| **Labels** | Fixed (e.g., 1,000 classes) | Open (Natural Language) |
+| **Learning Task** | Predicting a Class Index | Matching Image to Text |
+| **Flexibility** | Needs retraining for new labels | Zero-shot (No retraining) |
+| **Strength** | High precision on specific tasks | High robustness and generalization |
 
 ### 5.4 Zero-Shot Classification & Prompt Engineering
 CLIP's classification relies on "Prompting." 
@@ -352,7 +361,5 @@ CLIP is rarely used as a standalone classifier; its true impact is acting as a *
 | **Accuracy on Distortions** | Low (Fails) | High |
 
 > **Tutor Insight:** The "Secret Sauce" of CLIP isn't just the architecture—it's the **Scale** of the data and the **Contrastive Loss**. By comparing 400 million pairs, the model learns a "universal" understanding of how the visual world is described by humans.
-
-
 
 
