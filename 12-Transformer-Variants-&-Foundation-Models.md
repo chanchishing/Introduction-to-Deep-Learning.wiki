@@ -76,20 +76,6 @@ graph TD
         
         Out1 -- "Append to Sequence" --> Feedback["New Context: 'The cat sat'"]
         Feedback --> G_Block
-        G_Block --> Out2["Output: 'on'"]
-    end
-```
-
-```mermaid
-graph TD
-    subgraph GPT_Process [GPT: Autoregressive Decoder-Only]
-        direction TB
-        Prompt["Input Context (Prompt): 'The cat'"] --> G_Block["GPT Decoder Stack"]
-        G_Block --> Mask["Causal Masking (Prevents seeing future)"]
-        Mask --> Out1["Output: 'sat'"]
-        
-        Out1 -- "Append to Sequence" --> Feedback["New Context: 'The cat sat'"]
-        Feedback --> G_Block
         G_Block --> Out2["Output: 'on' &lt;masked&gt;"]
     end
 ```
