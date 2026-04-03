@@ -94,6 +94,24 @@ graph TD
     end
 ```
 
+```mermaid
+graph TD
+    subgraph GPT_Process [GPT: Autoregressive Decoder-Only]
+        direction TB
+        Prompt["Input Context (Prompt): 'The cat'"] --> G_Block["GPT Decoder Stack"]
+        G_Block --> Mask["Causal Masking (Prevents seeing future)"]
+        Mask --> Out1["Output: 'sat'"]
+        
+        Out1 -- "Append to Sequence" --> Feedback["New Context: 'The cat sat'"]
+        Feedback --> G_Block
+        G_Block --> Out2["Output: 'on'"]
+    end
+
+    subgraph Comparison [Quick Comparison]
+        ED[Encoder-Decoder] -- "Used for" --> Trans[Translation]
+        DO[Decoder-Only / GPT] -- "Used for" --> Gen[Generation/Chat]
+    end
+```
 
 ### 2.1 Architecture: Decoder-Only
 * **Mechanism:** Uses **Causal (Masked) Self-Attention**. 
