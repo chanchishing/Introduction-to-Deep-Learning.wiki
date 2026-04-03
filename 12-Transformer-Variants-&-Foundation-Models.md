@@ -134,3 +134,52 @@ While a standard GPT model is an expert at predicting the next word, it doesn't 
 | **Goal** | Natural Language Understanding (NLU) | Natural Language Generation (NLG) |
 | **Pre-training** | Masked Language Modeling (MLM) | Autoregressive (Next Token Prediction) |
 | **Best For** | Classification, NER, Sentiment | Chatbots, Summarization, Coding |
+
+
+
+---
+
+## 2. GPT: Generative Pre-trained Transformer
+
+Unlike the original Transformer (which had both an Encoder and a Decoder), GPT is a **Decoder-only** architecture. It does not receive input from an external encoder; instead, it treats the initial user prompt as the starting "context."
+
+### 2.1 Architecture: Decoder-Only
+* **Mechanism:** Uses **Causal (Masked) Self-Attention**. 
+* **No Cross-Attention:** Since there is no encoder, the "Cross-Attention" layers found in the original Transformer are removed. Every layer in GPT is a self-attention layer.
+* **Directionality:** Each token can only attend to its **past** (left context). It is strictly prohibited from seeing the "future" during training.
+* **Training Objective:** Predict the next token ($token_t$) given all previous tokens.
+    $$P(token_t | token_1, \dots, token_{t-1})$$
+
+
+
+### 2.2 Autoregressive Generation Process
+GPT generates text one step at a time, where the output of step $n$ becomes part of the input for step $n+1$.
+
+1.  **Input (The Prompt):** "The cat" (Tokens $x_1, x_2$)
+2.  **Predict:** The model outputs a distribution; we sample "sat" ($x_3$).
+3.  **Feedback Loop:** The new input sequence is now ["The", "cat", "sat"].
+4.  **Repeat:** The model now predicts $x_4$ based on $x_1, x_2, x_3$.
+
+### 2.3 Why "Decoder-Only"?
+By stripping away the encoder, GPT is optimized for **unconstrained generation**. While BERT is great at "filling in the blanks" (understanding), GPT is optimized for "continuing the thought" (generation).
+
+> **Tutor Insight:** If you see a diagram with two towers connected in the middle, that's an **Encoder-Decoder** (like T5 or the original Transformer for translation). If you see a single tower that only looks backward, that's a **Decoder-only** (GPT). The "context" isn't coming from another model; it's just the history of the conversation so far.
+
+### 2.4 Causal Masking: Preventing "Cheating"
+To train GPT effectively, we use a **Triangular Mask** in the self-attention calculation. This ensures that when the model is learning to predict the 3rd word, it physically cannot see the 4th, 5th, or 6th words in the training data.
+
+| Token | Can See |
+| :--- | :--- |
+| **The** | [The] |
+| **cat** | [The, cat] |
+| **sat** | [The, cat, sat] |
+
+### 2.5 From GPT to ChatGPT: The Role of RLHF
+While a standard GPT model is an expert at predicting the next word, it doesn't naturally know how to be a "helpful assistant." To bridge this gap, ChatGPT uses **Reinforcement Learning from Human Feedback (RLHF)**.
+
+* **The Intuition:** Imagine the base GPT model is a student who has read the entire internet but has no manners. RLHF is like a "polishing" phase where human tutors rank the model's various answers from "Best" to "Worst."
+* **The Goal:** This process teaches the model to prioritize answers that are **Helpful, Honest, and Harmless**, moving it from simply "predicting text" to "following instructions."
+
+
+
+> **Tutor Insight:** For your exams, remember that "Pre-training" (the next-token prediction) provides the **knowledge**, while "RLHF" (the reinforcement learning) provides the **behavior and safety**. This is why ChatGPT feels much more conversational than the raw GPT-3 model.
