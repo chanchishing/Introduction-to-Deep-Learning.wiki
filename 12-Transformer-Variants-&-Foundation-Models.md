@@ -152,7 +152,7 @@ The modern NLP landscape is divided based on which part of the original Transfor
 graph TD
     subgraph Comparison [Transformer Architecture Families]
         EO[Encoder-Only / BERT] -- "Optimized for" --> Und[Natural Language Understanding NLU]
-        DO[Decoder-Only / GPT] -- "Optimized for" --> Gen[Natural Language Generation NLG)]
+        DO[Decoder-Only / GPT] -- "Optimized for" --> Gen[Natural Language Generation NLG]
         ED[Encoder-Decoder / T5] -- "Optimized for" --> Trans[Translation / Seq2Seq]
     end
 
