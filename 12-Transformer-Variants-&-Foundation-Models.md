@@ -286,12 +286,15 @@ graph TD
         E17[E_pos 17]
     end
 
-    P1 -- "Maps to" --> E1
-    P2 -- "Maps to" --> E2
-    P17 -- "Maps to" --> E17
+    P1 --> E1
+    P2 --> E2
+    P17 --> E17
 
-    E1 <.. "Learned Similarity" ..> E2
-    E1 <.. "Learned Similarity" ..> E17
+    %% Dotted lines represent learned similarity/proximity
+    E1 -. "Learned Similarity" .-> E2
+    E1 -. "Learned Similarity" .-> E17
     
-    linkStyle 4,5 stroke:#3498db,stroke-width:2px,stroke-dasharray: 5 5
+    style E1 fill:#e1f5fe,stroke:#01579b
+    style E2 fill:#e1f5fe,stroke:#01579b
+    style E17 fill:#e1f5fe,stroke:#01579b
 ```
