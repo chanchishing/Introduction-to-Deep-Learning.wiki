@@ -112,6 +112,8 @@ To train GPT effectively, we use a **Triangular Mask** in the self-attention cal
 | **cat** | [The, cat] |
 | **sat** | [The, cat, sat] |
 
+> **Deep Dive:** Why the "Masked" Attention in GPT? If we didn't mask the future tokens in the self-attention matrix, the model would simply "cheat" by looking at the word it is supposed to predict. The causal mask ensures the model actually learns the underlying patterns of language.
+
 ### 2.5 From GPT to ChatGPT: The Role of RLHF
 While a standard GPT model is an expert at predicting the next word, it doesn't naturally know how to be a "helpful assistant." To bridge this gap, ChatGPT uses **Reinforcement Learning from Human Feedback (RLHF)**.
 
@@ -129,6 +131,18 @@ graph LR
 ```
 
 > **Tutor Insight:** For your exams, remember that "Pre-training" (the next-token prediction) provides the **knowledge**, while "RLHF" (the reinforcement learning) provides the **behavior and safety**. This is why ChatGPT feels much more conversational than the raw GPT-3 model.
+
+### 2.6 Scaling Laws & The GPT Family
+A core finding of the GPT project is that model performance (measured by Loss) improves predictably as we scale three factors: **Parameters**, **Data Size**, and **Compute**.
+
+| Model | Year | Parameters | Notable Feature |
+| :--- | :--- | :--- | :--- |
+| **GPT-1** | 2018 | 117M | Proved generative pre-training works. |
+| **GPT-2** | 2019 | 1.5B | Zero-shot capabilities emerged. |
+| **GPT-3** | 2020 | 175B | **Emergent abilities**: In-context learning (few-shot). |
+| **ChatGPT** | 2022 | ~GPT-3.5 | Added **RLHF** (Reinforcement Learning from Human Feedback). |
+| **GPT-4** | 2023 | ~1T? | Multimodal and massive reasoning jump. |
+
 
 ## 3. Comparison: BERT vs. GPT
 
