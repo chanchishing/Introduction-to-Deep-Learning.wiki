@@ -180,6 +180,14 @@ While a standard GPT model is an expert at predicting the next word, it doesn't 
 * **The Intuition:** Imagine the base GPT model is a student who has read the entire internet but has no manners. RLHF is like a "polishing" phase where human tutors rank the model's various answers from "Best" to "Worst."
 * **The Goal:** This process teaches the model to prioritize answers that are **Helpful, Honest, and Harmless**, moving it from simply "predicting text" to "following instructions."
 
+```mermaid
+graph LR
+    Base[Base GPT Model] -- "Trained on: 'The Internet'" --> Knowledge["Result: Knowledgeable but Unpredictable"]
+    Knowledge -- "Human Trainers Rank Outputs" --> RLHF{RLHF Process}
+    RLHF -- "Learns Human Preferences" --> Assistant["Result: ChatGPT (Instruction Follower)"]
 
+    style Base fill:#f9f,stroke:#333
+    style Assistant fill:#bbf,stroke:#333
+```
 
 > **Tutor Insight:** For your exams, remember that "Pre-training" (the next-token prediction) provides the **knowledge**, while "RLHF" (the reinforcement learning) provides the **behavior and safety**. This is why ChatGPT feels much more conversational than the raw GPT-3 model.
