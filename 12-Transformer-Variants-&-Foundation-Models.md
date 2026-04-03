@@ -148,10 +148,15 @@ A core finding of the GPT project is that model performance (measured by Loss) i
 
 ```mermaid
 graph TD
-    subgraph Comparison [Quick Comparison]
-        ED[Encoder-Decoder] -- "Used for" --> Trans[Translation]
-        DO[Decoder-Only / GPT] -- "Used for" --> Gen[Generation/Chat]
+    subgraph Comparison [Transformer Architecture Families]
+        EO[Encoder-Only / BERT] -- "Optimized for" --> Und[Understanding & NLU]
+        DO[Decoder-Only / GPT] -- "Optimized for" --> Gen[Generation & NLG]
+        ED[Encoder-Decoder / T5] -- "Optimized for" --> Trans[Translation / Seq2Seq]
     end
+
+    style EO fill:#d4edda,stroke:#155724
+    style DO fill:#fff3cd,stroke:#856404
+    style ED fill:#d1ecf1,stroke:#0c5460
 ```
 
 
