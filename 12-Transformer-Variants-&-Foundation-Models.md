@@ -1,20 +1,5 @@
 # Modern Transformer Variants: BERT & GPT
 
-This module explores the two primary branches of the Transformer evolution: **Encoder-only** architectures (optimized for understanding) and **Decoder-only** architectures (optimized for generation).
-
----
-
-## 1. BERT: Bidirectional Encoder Representations from Transformers
-
-BERT marks a shift toward **Transfer Learning** in NLP. Instead of training a model from scratch for every task, we pre-train a **Encoder-only** model, BERT, on a massive corpus and "fine-tune" it. For different specific downstream applications BERT serves as the starting point of further training using Transfer Learning.
-
-### 1.1 Architecture: Encoder-Only
-* **Structure:** Composed of 12 (Base) to 24 (Large) layers of Transformer Encoders.
-* **Key Mechanism:** **Bidirectional Self-Attention**. Unlike traditional models that read text left-to-right, BERT looks at the entire sequence simultaneously.
-* **Output:** Generates **Contextualized Embeddings** ($h_0, h_1, ... h_n$) where the representation of a word (e.g., "bank") changes based on its surrounding context ("river bank" vs. "bank account").
-
----
-
 ## 1. BERT: Bidirectional Encoder Representations from Transformers
 
 BERT marks a pivotal shift toward **Transfer Learning** in NLP. Instead of training a specialized model from scratch for every new task, we pre-train an **Encoder-only** architecture on a massive, unlabeled corpus to learn general linguistic patterns. 
