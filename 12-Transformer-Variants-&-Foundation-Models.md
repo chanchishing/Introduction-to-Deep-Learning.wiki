@@ -144,7 +144,9 @@ A core finding of the GPT project is that model performance (measured by Loss) i
 | **GPT-4** | 2023 | ~1T? | Multimodal and massive reasoning jump. |
 
 
-## 3. Comparison: BERT vs. GPT
+## 3. Comparison: BERT vs. GPT vs. T5
+
+The modern NLP landscape is divided based on which part of the original Transformer architecture is utilized.
 
 ```mermaid
 graph TD
@@ -159,11 +161,12 @@ graph TD
     style ED fill:#d1ecf1,stroke:#0c5460
 ```
 
+| Feature | BERT | GPT | T5 / BART |
+| :--- | :--- | :--- | :--- |
+| **Architecture** | **Encoder-Only** | **Decoder-Only** | **Encoder-Decoder** |
+| **Context** | Bidirectional (Full) | Causal (Left-to-Right) | Bidirectional + Causal |
+| **Goal** | Understanding (NLU) | Generation (NLG) | Sequence-to-Sequence |
+| **Pre-training** | Masked Language (MLM) | Next Token Prediction | Span Masking / Denoising |
+| **Use Cases** | Classification, NER, Search | Chatbots, Creative Writing | Translation, Summarization |
 
-| Feature | BERT | GPT |
-| :--- | :--- | :--- |
-| **Architecture** | Encoder-Only | Decoder-Only |
-| **Context** | Bidirectional (Left + Right) | Causal (Left Only) |
-| **Goal** | Natural Language Understanding (NLU) | Natural Language Generation (NLG) |
-| **Pre-training** | Masked Language Modeling (MLM) | Autoregressive (Next Token Prediction) |
-| **Use Cases(Best For)** | Classification, NER, Sentiment | Chatbots, Summarization, Coding |
+> **Tutor Insight:** If you are asked on an exam which model to use for **Legal Document Analysis**, choose **BERT** (it needs to understand every word in context). If asked what to use for a **Poetry Generator**, choose **GPT**. If asked for **English-to-French Translation**, choose an **Encoder-Decoder** model.
