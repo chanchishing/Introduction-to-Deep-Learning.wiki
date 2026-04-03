@@ -111,6 +111,20 @@ graph TD
 GPT development is driven by the observation that model performance improves predictably as we scale **Parameters**, **Data Size**, and **Compute**.
 * **GPT-3 (175B parameters)**: Showed "emergent abilities" like **In-Context Learning**, where the model learns a task just from a few examples in the prompt without any weight updates.
 
+### 2.3 Scaling Laws
+GPT development is driven by the observation that model performance improves predictably as we scale **Parameters**, **Data Size**, and **Compute**.
+* **GPT-3 (175B parameters)**: Showed "emergent abilities" like **In-Context Learning**, where the model learns a task just from a few examples in the prompt without any weight updates.
+
+## 2.4 From GPT to ChatGPT: The Role of RLHF
+While a standard GPT model is an expert at predicting the next word, it doesn't naturally know how to be a "helpful assistant." To bridge this gap, ChatGPT uses **Reinforcement Learning from Human Feedback (RLHF)**.
+
+* **The Intuition:** Imagine the base GPT model is a student who has read the entire internet but has no manners. RLHF is like a "polishing" phase where human tutors rank the model's various answers from "Best" to "Worst."
+* **The Goal:** This process teaches the model to prioritize answers that are **Helpful, Honest, and Harmless**, moving it from simply "predicting text" to "following instructions."
+
+
+
+> **Tutor Insight:** For your exams, remember that "Pre-training" (the next-token prediction) provides the **knowledge**, while "RLHF" (the reinforcement learning) provides the **behavior and safety**. This is why ChatGPT feels much more conversational than the raw GPT-3 model.
+
 ## 3. Comparison: BERT vs. GPT
 
 | Feature | BERT | GPT |
