@@ -323,6 +323,28 @@ A major finding in the CLIP slides is the difference in **Robustness** compared 
 
 CLIP (OpenAI, 2021) represents a shift from "learning to label" to "learning to match." Traditionally, computer vision models were limited to a fixed set of classes. CLIP breaks this by learning from **400 million image-text pairs** found on the internet.
 
+```mermaid
+graph TD
+    subgraph Training_Process [1. Training: Contrastive Alignment]
+        Batch_I[Image Batch i=1..N] --> I_Enc[Image Encoder]
+        Batch_T[Text Batch j=1..N] --> T_Enc[Text Encoder]
+        I_Enc --> Matrix[NxN Similarity Matrix]
+        T_Enc --> Matrix
+        Matrix -- "InfoNCE Loss" --> Update[Optimize Diagonal]
+    end
+
+    subgraph Inference_Process [2. Inference: Zero-Shot Classification]
+        New_Img[Input Image] --> I_Enc_Inf[Image Encoder]
+        Prompts["'A photo of a cat' <br> 'A photo of a dog' <br> 'A photo of a car'"] --> T_Enc_Inf[Text Encoder]
+        I_Enc_Inf --> Sim_Rank[Ranking by Cosine Similarity]
+        T_Enc_Inf --> Sim_Rank
+        Sim_Rank --> Top1[Predicted Label]
+    end
+
+    style Training_Process fill:#fdf2f2,stroke:#a94442
+    style Inference_Process fill:#f2f9ff,stroke:#31708f
+```
+
 ### 5.1 The Process: Pre-training vs. Inference
 The CLIP workflow is divided into two distinct phases:
 
@@ -333,6 +355,7 @@ The CLIP workflow is divided into two distinct phases:
 To train the shared space, CLIP uses the **InfoNCE (Information Noise Contrastive Estimation)** loss. This loss function forces the model to identify the one "positive" match out of a set of "noise" (negative) samples.
 
 For a batch of $N$ pairs, the loss for an image $i$ is:
+
 $$\mathcal{L}_{i}^{(I)} = -\log \frac{\exp(\text{sim}(I_i, T_i) / \tau)}{\sum_{j=1}^{N} \exp(\text{sim}(I_i, T_j) / \tau)}$$
 
 * **$\text{sim}(I, T)$:** Cosine similarity between image and text vectors.
