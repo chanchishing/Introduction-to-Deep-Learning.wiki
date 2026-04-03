@@ -255,3 +255,20 @@ The primary advantage of the attention mechanism over convolution is the **Globa
 > **Tutor Insight:** Think of a CNN as someone exploring a dark room with a small flashlight—they see edges and corners first and slowly piece the room together. ViT is like someone who turns on the overhead lights instantly; they see the "big picture" immediately, but they might need to look at thousands of different rooms to understand what a "kitchen" generally looks like.
 
 > **Deep Dive:** Why 1D Position Embeddings? Interestingly, the ViT paper found that 2D position embeddings (explicitly telling the model X and Y coordinates) didn't provide a significant boost over simple 1D sequences. The model is powerful enough to learn the 2D structure of the image just from the 1D order!
+
+### 4.6 Deep Dive: Learnable Positional Embeddings
+In the original ViT paper, the authors experimented with various ways to tell the model "where" a patch is located. They reached a surprising conclusion that simplified the architecture significantly.
+
+* **Learnable vs. Fixed:** Unlike the original Transformer which used fixed sine/cosine functions, ViT uses **learnable parameters** ($E_{pos} \in \mathbb{R}^{(N+1) \times D}$). These are initialized randomly and optimized via backpropagation.
+* **1D vs. 2D:** Even though an image is 2D, ViT typically uses a **1D sequence** of embeddings. You might think this would hide the 2D structure, but it doesn't.
+* **The "Discovery":** Because the model is trained on millions of images, the self-attention mechanism learns that patch #1 is spatially close to patch #2 (horizontally) and patch #17 (vertically, if the grid is 16x16). 
+
+#### Evidence of 2D Learning
+If we visualize the **Cosine Similarity** between the learned positional embeddings, we see a clear 2D grid pattern:
+1.  Embeddings for patches in the same row have high similarity.
+2.  Embeddings for patches in the same column have high similarity.
+3.  The model effectively "reconstructs" the 2D map of the image inside its 1D vector space.
+
+
+
+> **Tutor Insight:** This is a perfect example of **Representation Learning**. We don't have to hard-code the rules of geometry into the model (like we do with the "sliding window" in CNNs). Given enough data, the Transformer *inductively* learns that images have a 2D structure because that is the most efficient way to reduce the loss function.
