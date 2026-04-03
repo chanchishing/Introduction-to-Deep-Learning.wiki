@@ -6,12 +6,34 @@ This module explores the two primary branches of the Transformer evolution: **En
 
 ## 1. BERT: Bidirectional Encoder Representations from Transformers
 
-BERT marks a shift toward **Transfer Learning** in NLP. Instead of training a model from scratch for every task, we pre-train BERT on a massive corpus and "fine-tune" it for specific downstream applications.
+BERT marks a shift toward **Transfer Learning** in NLP. Instead of training a model from scratch for every task, we pre-train a **Encoder-only** model, BERT, on a massive corpus and "fine-tune" it. For different specific downstream applications BERT serves as the starting point of further training using Transfer Learning.
 
 ### 1.1 Architecture: Encoder-Only
 * **Structure:** Composed of 12 (Base) to 24 (Large) layers of Transformer Encoders.
 * **Key Mechanism:** **Bidirectional Self-Attention**. Unlike traditional models that read text left-to-right, BERT looks at the entire sequence simultaneously.
 * **Output:** Generates **Contextualized Embeddings** ($h_0, h_1, ... h_n$) where the representation of a word (e.g., "bank") changes based on its surrounding context ("river bank" vs. "bank account").
+
+---
+
+## 1. BERT: Bidirectional Encoder Representations from Transformers
+
+BERT marks a pivotal shift toward **Transfer Learning** in NLP. Instead of training a specialized model from scratch for every new task, we pre-train an **Encoder-only** architecture on a massive, unlabeled corpus to learn general linguistic patterns. 
+
+For different specific downstream applications, this pre-trained BERT model serves as a high-quality "starting point." Through **Fine-Tuning**, we add a small task-specific layer on top and train the entire stack on a much smaller, labeled dataset. This allows the model to leverage its existing "knowledge" of language to excel at specific tasks with far less data.
+
+### 1.1 Architecture: Encoder-Only
+* **Structure:** Composed of 12 (Base) to 24 (Large) layers of Transformer Encoders.
+* **Key Mechanism:** **Bidirectional Self-Attention**. Unlike traditional models that read text left-to-right, BERT looks at the entire sequence simultaneously.
+* **Output:** Generates **Contextualized Embeddings** ($h_0, h_1, \dots, h_n$) where the representation of a word (e.g., "bank") changes based on its surrounding context ("river bank" vs. "bank account").
+
+### 1.2 Pre-training: Masked Language Modeling (MLM)
+Standard language modeling (predicting the next word) is impossible for a bidirectional model because the model could "see" the answer in the future context. BERT solves this via **Masking**:
+* **The Task:** Randomly mask $15\%$ of input tokens (using the `[MASK]` token) and force the model to predict them.
+* **Objective:** Forces the model to learn deep semantic relationships and syntax to "fill in the blanks."
+
+
+
+> **Tutor Insight:** Before BERT, we used static embeddings like Word2Vec. The problem? "Bank" always had the same vector regardless of meaning. BERT’s transfer learning approach changed the game because the "starting point" isn't just a vocabulary list; it's a model that understands how words interact in a sentence.
 
 ### 1.2 Pre-training: Masked Language Modeling (MLM)
 Standard language modeling (predicting the next word) is impossible for a bidirectional model because the model could "see" the answer in the future context. BERT solves this via **Masking**:
