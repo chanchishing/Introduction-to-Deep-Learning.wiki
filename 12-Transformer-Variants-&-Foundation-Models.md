@@ -76,7 +76,7 @@ graph TD
         
         Out1 -- "Append to Sequence" --> Feedback["New Context: 'The cat sat'"]
         Feedback --> G_Block
-        G_Block --> Out2["Output: 'on'"]
+        G_Block --> Out2["Output: 'on' <masked>"]
     end
 ```
 
