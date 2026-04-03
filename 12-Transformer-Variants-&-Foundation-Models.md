@@ -19,7 +19,8 @@ graph TD
 ### 1.1 Architecture: Encoder-Only
 * **Structure:** Composed of 12 (Base) to 24 (Large) layers of Transformer Encoders.
 * **Key Mechanism:** **Bidirectional Self-Attention**. Unlike traditional models that read text left-to-right, BERT looks at the entire sequence simultaneously.
-* **Output:** Generates **Contextualized Embeddings** ($h_0, h_1, \dots, h_n$) where the representation of a word (e.g., "bank") changes based on its surrounding context ("river bank" vs. "bank account").
+* **Output:** Generates **Contextualized Embeddings** ($h_{CLS}, h_1, \dots, h_{SEP}$) where the representation of a word (e.g., "bank") changes based on its surrounding context ("river bank" vs. "bank account"). 
+* **Indexing:** Special tokens are positioned at the boundaries: $h_{CLS}$ is always at position $0$ ($h_0$), and $h_{SEP}$ is at the final position $n$ ($h_n$).
 
 ### 1.2 Pre-training: Masked Language Modeling (MLM)
 Standard language modeling (predicting the next word) is impossible for a bidirectional model because the model could "see" the answer in the future context. BERT solves this via **Masking**:
