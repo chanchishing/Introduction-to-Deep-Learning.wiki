@@ -64,56 +64,6 @@ $$\text{Logits} = \text{Softmax}(W \cdot h_{CLS} + b)$$
 
 ## 2. GPT: Generative Pre-trained Transformer
 
-While BERT focuses on understanding, the GPT family focuses on **Autoregressive Generation**.
-
-```mermaid
-graph TD
-    subgraph GPT_Process [GPT: Autoregressive Decoder-Only]
-        direction TB
-        Prompt["Input Context (Prompt): 'The cat'"] --> G_Block["GPT Decoder Stack"]
-        G_Block --> Mask["Causal Masking (Prevents seeing future)"]
-        Mask --> Out1["Output: 'sat'"]
-        
-        Out1 -- "Append to Sequence" --> Feedback["New Context: 'The cat sat'"]
-        Feedback --> G_Block
-        G_Block --> Out2["Output: 'on'"]
-    end
-
-    subgraph Comparison [Quick Comparison]
-        ED[Encoder-Decoder] -- "Used for" --> Trans[Translation]
-        DO[Decoder-Only / GPT] -- "Used for" --> Gen[Generation/Chat]
-    end
-```
-
-### 2.1 Architecture: Decoder-Only
-* **Mechanism:** Uses **Causal (Masked) Self-Attention**. 
-* **Directionality:** Each token can only attend to its **past** (left context). It is strictly prohibited from seeing the "future" during training.
-* **Training Objective:** Predict the next token ($token_t$) given all previous tokens.
-    $$P(token_t | token_1, \dots, token_{t-1})$$
-
-### 2.2 Autoregressive Generation Process
-1.  **Input:** A prompt (e.g., "The cat").
-2.  **Predict:** The model outputs probabilities for the next token; we sample "sat".
-3.  **Append:** The new input becomes "The cat sat" and is fed back into the model.
-4.  **Repeat:** Continues until an `<End of String>` token is reached.
-
-### 2.3 Scaling Laws
-GPT development is driven by the observation that model performance improves predictably as we scale **Parameters**, **Data Size**, and **Compute**.
-* **GPT-3 (175B parameters)**: Showed "emergent abilities" like **In-Context Learning**, where the model learns a task just from a few examples in the prompt without any weight updates.
-
-### 2.4 From GPT to ChatGPT: The Role of RLHF
-While a standard GPT model is an expert at predicting the next word, it doesn't naturally know how to be a "helpful assistant." To bridge this gap, ChatGPT uses **Reinforcement Learning from Human Feedback (RLHF)**.
-
-* **The Intuition:** Imagine the base GPT model is a student who has read the entire internet but has no manners. RLHF is like a "polishing" phase where human tutors rank the model's various answers from "Best" to "Worst."
-* **The Goal:** This process teaches the model to prioritize answers that are **Helpful, Honest, and Harmless**, moving it from simply "predicting text" to "following instructions."
-
-
-
-> **Tutor Insight:** For your exams, remember that "Pre-training" (the next-token prediction) provides the **knowledge**, while "RLHF" (the reinforcement learning) provides the **behavior and safety**. This is why ChatGPT feels much more conversational than the raw GPT-3 model.
-
-
-## 2. GPT: Generative Pre-trained Transformer
-
 Unlike the original Transformer (which had both an Encoder and a Decoder), GPT is a **Decoder-only** architecture. It does not receive input from an external encoder; instead, it treats the initial user prompt as the starting "context."
 
 ```mermaid
@@ -187,10 +137,19 @@ graph LR
 
 ## 3. Comparison: BERT vs. GPT
 
+```mermaid
+graph TD
+    subgraph Comparison [Quick Comparison]
+        ED[Encoder-Decoder] -- "Used for" --> Trans[Translation]
+        DO[Decoder-Only / GPT] -- "Used for" --> Gen[Generation/Chat]
+    end
+```
+
+
 | Feature | BERT | GPT |
 | :--- | :--- | :--- |
 | **Architecture** | Encoder-Only | Decoder-Only |
 | **Context** | Bidirectional (Left + Right) | Causal (Left Only) |
 | **Goal** | Natural Language Understanding (NLU) | Natural Language Generation (NLG) |
 | **Pre-training** | Masked Language Modeling (MLM) | Autoregressive (Next Token Prediction) |
-| **Best For** | Classification, NER, Sentiment | Chatbots, Summarization, Coding |
+| **Use Cases(Best For)** | Classification, NER, Sentiment | Chatbots, Summarization, Coding |
