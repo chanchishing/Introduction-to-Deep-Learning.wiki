@@ -174,7 +174,7 @@ graph TD
 > **Tutor Insight:** If you are asked on an exam which model to use for **Legal Document Analysis**, choose **BERT** (it needs to understand every word in context). If asked what to use for a **Poetry Generator**, choose **GPT**. If asked for **English-to-French Translation**, choose an **Encoder-Decoder** model.
 
 
----
+
 
 ## 4. ViT: Vision Transformer
 
@@ -424,3 +424,23 @@ CLIP is significantly more robust than traditional models like ResNet-101:
 | **Strength** | High precision on specific tasks | High robustness and generalization |
 
 > **Tutor Insight:** Remember that **CV** stands for **Computer Vision**. While a standard CV model is like a specialist who only knows 1,000 words, CLIP is like a generalist who has read the whole dictionary and can apply that knowledge to pictures.
+
+### 5.4 Zero-Shot Classification & Prompt Engineering
+CLIP's classification relies on "Prompting." 
+* **The Issue:** A single word like "boxer" is ambiguous (is it an athlete or a dog?). 
+* **The Fix:** Using a template like *"A photo of a {label}, a type of dog"* provides the Text Encoder with context, significantly boosting accuracy over using raw labels.
+
+### 5.5 CLIP’s Impact & Downstream Applications
+CLIP is rarely used as a standalone classifier; its true impact is acting as a **Multimodal Bridge**:
+
+1.  **Image Search:** Search a database of images using natural language queries without manual tagging.
+2.  **Generative AI (DALL-E / Stable Diffusion):** The CLIP text encoder guides the image generation process to ensure the output matches the user's prompt.
+3.  **Robustness to Distribution Shift:** Because CLIP learns language-based concepts, it is far more robust to "Sketches," "Cartoons," or distortions than models trained on standard datasets like ImageNet.
+
+| Metric | ImageNet Model (ResNet) | CLIP (Zero-Shot) |
+| :--- | :--- | :--- |
+| **Accuracy on Photos** | Very High | High |
+| **Accuracy on Sketches** | Low (Fails) | High |
+| **Accuracy on Distortions** | Low (Fails) | High |
+
+> **Tutor Insight:** The "Secret Sauce" of CLIP isn't just the architecture—it's the **Scale** of the data and the **Contrastive Loss**. By comparing 400 million pairs, the model learns a "universal" understanding of how the visual world is described by humans.
