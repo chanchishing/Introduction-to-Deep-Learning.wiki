@@ -370,6 +370,34 @@ The CLIP workflow is divided into two distinct phases:
     * **Optimizing the Diagonal:** In a batch of $N$ pairs, there are $N^2$ possible combinations. However, only the pairs where the indices match (e.g., $I_1$ with $T_1$) are correct. These form the **diagonal** of the similarity matrix. Training focuses on maximizing these diagonal values while minimizing all off-diagonal "noise" (incorrect pairings).
 2.  **Zero-Shot Prediction:** At test time, the model predicts which text prompt best matches the input image vector by calculating the highest cosine similarity.
 
+```mermaid
+graph TD
+    subgraph Training_Process [1. Training: Contrastive Alignment]
+        direction TB
+        Batch_I[Image Batch i=1..N] --> I_Enc[Image Encoder]
+        Batch_T[Text Batch j=1..N] --> T_Enc[Text Encoder]
+        I_Enc --> Matrix[NxN Similarity Matrix]
+        T_Enc --> Matrix
+        Matrix -- "InfoNCE Loss" --> Update[Optimize Diagonal]
+    end
+
+    %% Added a spacer link to ensure vertical stacking
+    Update --- Spacer(( )) --- New_Img
+    style Spacer label:none,fill:none,stroke:none
+
+    subgraph Inference_Process [2. Inference: Zero-Shot Classification]
+        direction TB
+        New_Img[Input Image] --> I_Enc_Inf[Image Encoder]
+        Prompts["'A photo of a cat' <br> 'A photo of a dog' <br> 'A photo of a car'"] --> T_Enc_Inf[Text Encoder]
+        I_Enc_Inf --> Sim_Rank[Ranking by Cosine Similarity]
+        T_Enc_Inf --> Sim_Rank
+        Sim_Rank --> Top1[Predicted Label]
+    end
+
+    style Training_Process fill:#fdf2f2,stroke:#a94442
+    style Inference_Process fill:#f2f9ff,stroke:#31708f
+```
+
 ### 5.2 Mathematical Core: InfoNCE Loss
 To train the shared space, CLIP uses the **InfoNCE (Information Noise Contrastive Estimation)** loss. It is essentially a Softmax over the similarity scores:
 
