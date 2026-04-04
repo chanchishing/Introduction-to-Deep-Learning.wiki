@@ -282,90 +282,6 @@ CLIP (OpenAI, 2021) represents a shift from "learning to label" to "learning to 
 ### 5.1 The Process: Pre-training vs. Inference
 The CLIP workflow is divided into two distinct phases:
 
-```mermaid
-graph TD
-    subgraph Training_Process [1. Training: Contrastive Alignment]
-        direction TB
-        Batch_I[Image Batch i=1..N] --> I_Enc[Image Encoder]
-        Batch_T[Text Batch j=1..N] --> T_Enc[Text Encoder]
-        I_Enc --> Matrix[NxN Similarity Matrix]
-        T_Enc --> Matrix
-        Matrix -- "InfoNCE Loss" --> Update[Optimize Diagonal]
-    end
-
-    %% Added a spacer link to ensure vertical stacking
-    Update --- Spacer(( )) --- New_Img
-    style Spacer label:none,fill:none,stroke:none
-
-    subgraph Inference_Process [2. Inference: Zero-Shot Classification]
-        direction TB
-        New_Img[Input Image] --> I_Enc_Inf[Image Encoder]
-        Prompts["'A photo of a cat' <br> 'A photo of a dog' <br> 'A photo of a car'"] --> T_Enc_Inf[Text Encoder]
-        I_Enc_Inf --> Sim_Rank[Ranking by Cosine Similarity]
-        T_Enc_Inf --> Sim_Rank
-        Sim_Rank --> Top1[Predicted Label]
-    end
-
-    style Training_Process fill:#fdf2f2,stroke:#a94442
-    style Inference_Process fill:#f2f9ff,stroke:#31708f
-```
-
-
-1.  **Contrastive Pre-training:** The model learns a shared embedding space by looking at millions of (Image, Text) pairs. It learns that the vector for a picture of a dog should be mathematically "near" the vector for the sentence "a photo of a dog."
-2.  **Zero-Shot Prediction:** At test time, the model doesn't predict a class index. Instead, it predicts which text description (prompt) best matches the input image vector.
-
-### 5.2 Mathematical Core: InfoNCE Loss
-To train the shared space, CLIP uses the **InfoNCE (Information Noise Contrastive Estimation)** loss. This loss function forces the model to identify the one "positive" match out of a set of "noise" (negative) samples.
-
-For a batch of $N$ pairs, the loss for an image $i$ is:
-
-$$\mathcal{L}_{i}^{(I)} = -\log \frac{\exp(\text{sim}(I_i, T_i) / \tau)}{\sum_{j=1}^{N} \exp(\text{sim}(I_i, T_j) / \tau)}$$
-
-* **$\text{sim}(I, T)$:** Cosine similarity between image and text vectors.
-* **Numerator:** The similarity of the **correct** pair (should be high).
-* **Denominator:** The sum of similarities for **all** pairs in the batch (mostly incorrect).
-* **$\tau$ (tau):** A learnable "temperature" parameter that scales the distribution.
-
-### 5.3 Why Contrastive Learning Works
-Unlike standard "Generative" training (where a model tries to reconstruct pixels/words), **Contrastive Learning** is much more efficient because:
-* **Lower Complexity:** The model doesn't need to learn how to *draw* a cat; it only needs to learn how to *distinguish* a cat from a dog.
-* **Feature Alignment:** It forces the Vision model to adopt linguistic concepts (e.g., "sunset," "fuzzy," "vintage") because those concepts are present in the text descriptions.
-
-CLIP is found more robust compared to models like ResNet-101:
-* **ImageNet Accuracy:** While a standard ResNet might match CLIP's accuracy on the specific ImageNet test set, it often fails on "distribution shifts."
-* **Generalization:** CLIP maintains much higher accuracy on sketches, cartoons, or distorted images because it has learned the *concept* of the object through language, rather than just specific pixel patterns found in a single dataset.
-
-| Feature | Standard CV (ResNet) | CLIP |
-| :--- | :--- | :--- |
-| **Labels** | Fixed (e.g., 1,000 classes) | Open (Natural Language) |
-| **Learning Task** | Predicting a Class Index | Matching Image to Text |
-| **Flexibility** | Needs retraining for new labels | Zero-shot (No retraining) |
-| **Strength** | High precision on specific tasks | High robustness and generalization |
-
-### 5.4 Zero-Shot Classification & Prompt Engineering
-CLIP's classification relies on "Prompting." 
-* **The Issue:** A single word like "boxer" is ambiguous (is it an athlete or a dog?). 
-* **The Fix:** Using a template like *"A photo of a {label}, a type of dog"* provides the Text Encoder with context, significantly boosting accuracy over using raw labels.
-
-### 5.5 CLIP’s Impact & Downstream Applications
-CLIP is rarely used as a standalone classifier; its true impact is acting as a **Multimodal Bridge**:
-
-1.  **Image Search:** Search a database of images using natural language queries without manual tagging.
-2.  **Generative AI (DALL-E / Stable Diffusion):** The CLIP text encoder guides the image generation process to ensure the output matches the user's prompt.
-3.  **Robustness to Distribution Shift:** Because CLIP learns language-based concepts, it is far more robust to "Sketches," "Cartoons," or distortions than models trained on standard datasets like ImageNet.
-
-| Metric | ImageNet Model (ResNet) | CLIP (Zero-Shot) |
-| :--- | :--- | :--- |
-| **Accuracy on Photos** | Very High | High |
-| **Accuracy on Sketches** | Low (Fails) | High |
-| **Accuracy on Distortions** | Low (Fails) | High |
-
-> **Tutor Insight:** The "Secret Sauce" of CLIP isn't just the architecture—it's the **Scale** of the data and the **Contrastive Loss**. By comparing 400 million pairs, the model learns a "universal" understanding of how the visual world is described by humans.
-
-
-### 5.1 The Process: Pre-training vs. Inference
-The CLIP workflow is divided into two distinct phases:
-
 1.  **Contrastive Pre-training:** The model learns a shared embedding space using a batch of $N$ image-text pairs.
     * **Optimizing the Diagonal:** In a batch of $N$ pairs, there are $N^2$ possible combinations. However, only the pairs where the indices match (e.g., $I_1$ with $T_1$) are correct. These form the **diagonal** of the similarity matrix. Training focuses on maximizing these diagonal values while minimizing all off-diagonal "noise" (incorrect pairings).
 2.  **Zero-Shot Prediction:** At test time, the model predicts which text prompt best matches the input image vector by calculating the highest cosine similarity.
@@ -416,14 +332,14 @@ Unlike "Generative" training (predicting pixels), **Contrastive Learning** is ef
 CLIP is significantly more robust than traditional models like ResNet-101:
 * **Generalization:** CLIP maintains high accuracy on sketches, cartoons, or distorted images because it has learned the linguistic *concept* (e.g., "dog-ness") rather than just specific pixel textures.
 
-| Feature | Standard **CV** (Computer Vision) | CLIP |
+| Feature | Standard **Computer Vision** (CV) | CLIP |
 | :--- | :--- | :--- |
 | **Labels** | Fixed (e.g., 1,000 classes) | Open (Natural Language) |
 | **Learning Task** | Predicting a Class Index | Matching Image to Text |
 | **Flexibility** | Needs retraining for new labels | Zero-shot (No retraining) |
 | **Strength** | High precision on specific tasks | High robustness and generalization |
 
-> **Tutor Insight:** Remember that **CV** stands for **Computer Vision**. While a standard CV model is like a specialist who only knows 1,000 words, CLIP is like a generalist who has read the whole dictionary and can apply that knowledge to pictures.
+> **Tutor Insight:** While a standard CV model is like a specialist who only knows 1,000 words, CLIP is like a generalist who has read the whole dictionary and can apply that knowledge to pictures.
 
 ### 5.4 Zero-Shot Classification & Prompt Engineering
 CLIP's classification relies on "Prompting." 
