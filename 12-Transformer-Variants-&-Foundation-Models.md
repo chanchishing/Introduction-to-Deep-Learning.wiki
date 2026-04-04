@@ -360,3 +360,26 @@ CLIP is rarely used as a standalone classifier; its true impact is acting as a *
 | **Accuracy on Distortions** | Low (Fails) | High |
 
 > **Tutor Insight:** The "Secret Sauce" of CLIP isn't just the architecture—it's the **Scale** of the data and the **Contrastive Loss**. By comparing 400 million pairs, the model learns a "universal" understanding of how the visual world is described by humans.
+
+
+## 6. Summary: Model Paradigms and Comparisons
+
+The above models can be categorized  by their "paradigm" — the fundamental way they process and relate to data.
+
+### 6.1 Three Paradigms of Learning
+* **Generative Models:** These models learn the underlying probability distribution of a dataset to produce entirely new, synthetic samples. By understanding how data is "made," they can generate original content, such as GPT predicting the next token in a sentence.
+
+* **Discriminative Models:** These models learn the decision boundaries between different categories to classify or label input data. Rather than creating data, they focus on identifying what a specific input is, such as BERT classifying sentiment or ViT identifying an object in a photo.
+
+* **Contrastive Models:** These models learn to align different data types (modalities) into a shared mathematical space by maximizing the similarity of matching pairs. Instead of labeling or creating, they focus on "matchmaking" between different inputs, like CLIP connecting a caption to its corresponding image.
+
+### 6.2 Comparison Table: BERT, GPT, ViT, and CLIP
+
+| Model | Paradigm | Primary Function | Core Strength |
+| :--- | :--- | :--- | :--- |
+| **BERT** | **Discriminative** | Natural Language Understanding (NLU) | Deep contextual understanding of entire sentences. |
+| **GPT** | **Generative** | Natural Language Generation (NLG) | Creating highly fluent, human-like original content. |
+| **ViT** | **Discriminative** | Image Classification | Scaling vision tasks using the Transformer's global attention. |
+| **CLIP** | **Contrastive** | Multimodal Alignment | Connecting text and images in a robust, zero-shot way. |
+
+> **Tutor Insight:** If you’re ever confused on an exam, remember the "Art Room" analogy. **GPT** is the student drawing a new picture; **BERT** and **ViT** are the judges identifying what is in the picture; and **CLIP** is the librarian matching the right title to the right book.
