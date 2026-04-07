@@ -301,7 +301,7 @@ Pooling provides several advantages:
 - reduces the spatial size of feature maps
 - reduces computation in later layers
 - reduces the number of parameters in later layers
-- increases the effective receptive field of later neurons
+- increases the effective receptive field (See 8.5) of later neurons
 - provides some robustness to small translations in the input
 
 
@@ -425,6 +425,21 @@ Global Average Pooling is often used near the end of a CNN, before the final cla
 - greatly reduces the number of parameters
 - avoids flattening a large feature map into a huge vector
 - commonly used before the final dense / softmax classification layer
+
+### 8.5 Receptive Field
+
+The **receptive field** refers to the spatial extent of the portion of the **original input image** that a specific feature (neuron) in a deeper layer is "looking at."
+
+While a $3 \times 3$ filter always covers a $3 \times 3$ area of its immediate input, its "view" of the original pixels expands as we move deeper into the network.
+
+
+
+#### How the Receptive Field Grows
+1.  **Stacking Layers:** Each consecutive convolution adds to the total area covered. For example, two stacked $3 \times 3$ layers provide a $5 \times 5$ receptive field.
+2.  **Pooling & Stride:** These are the most aggressive ways to increase the receptive field. By downsampling the data (e.g., $2 \times 2$ Max Pooling), you effectively "zoom out," allowing a small filter in the next layer to see a much larger percentage of the original image.
+
+> **Tutor Insight:** > A large receptive field is critical for tasks like **Object Detection**. If a neuron's receptive field is only $10 \times 10$ pixels, it might see a "yellow patch" but won't have enough context to know if that patch belongs to a "school bus" or a "banana." Deep layers need a large receptive field to "see" the whole object.
+
 
 ## 9. Typical CNN Architecture Pattern
 
