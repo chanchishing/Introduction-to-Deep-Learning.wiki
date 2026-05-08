@@ -57,15 +57,40 @@ The SOM (or Kohonen Map) is used for **Dimensionality Reduction** and **Data Vis
 *   **Input Layer:** Fully connected to the output layer.
 *   **Output Layer (2D Grid):** A lattice of neurons, where each neuron $j$ is associated with a weight vector $w_j$ of the same dimension as the input.
 
+```mermaid
+graph TD
+    subgraph Input_Space
+        In[Input Vector: x]
+    end
+
+    subgraph Competitive_Layer_2D_Grid
+        direction TB
+        N1((n1)) --- N2((n2)) --- N3((n3))
+        N4((n4)) --- BMU(((BMU))) --- N5((n5))
+        N6((n6)) --- N7((n7)) --- N8((n8))
+    end
+
+    In -- "Weights: w_j" --> N1
+    In -- "Weights: w_j" --> BMU
+    In -- "Weights: w_j" --> N8
+
+    style BMU fill:#f96,stroke:#333,stroke-width:4px
+    note1[Weights of BMU and Neighbors move toward x]
+```
+
+
 ### Intuition
 SOMs utilize **Competitive Learning**. Instead of backpropagation, neurons compete for the right to respond to an input. The neuron with weights most similar to the input is the "winner," and it (along with its neighbors) updates its weights to become more like the input. Imagine a 2D mesh "wrapping" itself around a 3D data cloud.
 
 ### Optimization Logic
 The SOM identifies the **Best Matching Unit (BMU)** for an input $x$:
+
 $$ i(x) = \arg\min_j \|x - w_j\| $$
 
 The weight update rule for neuron $j$ is:
+
 $$ w_j(t+1) = w_j(t) + \eta(t) \cdot h_{ij}(t) \cdot [x - w_j(t)] $$
+
 where $\eta(t)$ is the learning rate and $h_{ij}(t)$ is the neighborhood function.
 
 ## 3. Generative Adversarial Networks (GAN)
@@ -77,6 +102,25 @@ GANs are **Generative Models** designed to create new, synthetic data samples th
 GANs consist of two neural networks playing a **Zero-Sum Game**:
 *   **Generator ($G$):** Takes random noise $z$ and transforms it into a fake data sample $G(z)$.
 *   **Discriminator ($D$):** A binary classifier that determines if a sample is "Real" (from the dataset) or "Fake" (from the Generator).
+
+```mermaid
+graph LR
+    subgraph Training_Process
+        Z[Random Noise: z] --> G[Generator: G]
+        G -- "Fake Sample: G(z)" --> D{Discriminator: D}
+        Real[Real Data: x] --> D
+    end
+
+    subgraph Feedback_Loop
+        D -- "Classification: Real or Fake?" --> Loss[Binary Cross-Entropy Loss]
+        Loss -.->|Backprop: Update D| D
+        Loss -.->|Backprop: Update G| G
+    end
+
+    style G fill:#bbdefb,stroke:#1976d2
+    style D fill:#ffcdd2,stroke:#d32f2f
+    style Real fill:#c8e6c9
+```
 
 ### Intuition
 The Generator acts as a "counterfeiter," trying to produce realistic fakes, while the Discriminator acts as "police," trying to detect them. As they train simultaneously, the Generator becomes better at creating realism, and the Discriminator becomes better at detection, eventually reaching a **Nash Equilibrium**.
