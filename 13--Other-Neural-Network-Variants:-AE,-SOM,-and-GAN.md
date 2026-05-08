@@ -1,0 +1,73 @@
+# Neural Network Variants: AE, SOM, and GAN
+
+This section provides a general introduction to three specialized Neural Network architectures used primarily in unsupervised learning and generative modeling.
+
+## 1. Autoencoder (AE)
+
+### Purpose
+The primary goal of an Autoencoder is **Unsupervised Representation Learning**. It is designed to learn a compressed, efficient "code" (latent representation) of input data, typically for dimensionality reduction, feature extraction, or denoising.
+
+### Architecture
+An AE consists of a symmetrical structure with two main components:
+*   **Encoder ($f$):** Maps the input $x$ to a lower-dimensional latent space $z$.
+*   **Bottleneck:** The layer containing $z$, which represents the compressed information.
+*   **Decoder ($g$):** Maps the latent representation $z$ back to the original input space to produce a reconstruction $\hat{x}$.
+
+### Intuition
+By forcing the network to pass information through a lower-dimensional bottleneck, the model is prevented from simply learning the identity function (memorization). It must capture the most salient features (the "signal") while discarding the "noise" to successfully reconstruct the data.
+
+### Loss Function
+The model is trained by minimizing the **Reconstruction Loss**, which quantifies the difference between the input and the output.
+
+$$
+\begin{alignat*}{4}
+&& L(x, \hat{x}) &= \|x - \hat{x}\|^2 && \text{For continuous data (MSE)} \\
+&& L(x, \hat{x}) &= -\sum [x \log(\hat{x}) + (1-x) \log(1-\hat{x})] \quad && \text{For binary data (Cross-Entropy)}
+\end{alignat*}
+$$
+
+## 2. Self-Organizing Maps (SOM)
+
+### Purpose
+The SOM (or Kohonen Map) is used for **Dimensionality Reduction** and **Data Visualization**. Unlike other networks, it produces a discrete, low-dimensional (usually 2D) representation of the input space while preserving its **topological properties**.
+
+### Architecture
+*   **Input Layer:** Fully connected to the output layer.
+*   **Output Layer (2D Grid):** A lattice of neurons, where each neuron $j$ is associated with a weight vector $w_j$ of the same dimension as the input.
+
+### Intuition
+SOMs utilize **Competitive Learning**. Instead of backpropagation, neurons compete for the right to respond to an input. The neuron with weights most similar to the input is the "winner," and it (along with its neighbors) updates its weights to become more like the input. Imagine a 2D mesh "wrapping" itself around a 3D data cloud.
+
+### Optimization Logic
+The SOM identifies the **Best Matching Unit (BMU)** for an input $x$:
+$$ i(x) = \arg\min_j \|x - w_j\| $$
+
+The weight update rule for neuron $j$ is:
+$$ w_j(t+1) = w_j(t) + \eta(t) \cdot h_{ij}(t) \cdot [x - w_j(t)] $$
+where $\eta(t)$ is the learning rate and $h_{ij}(t)$ is the neighborhood function.
+
+## 3. Generative Adversarial Networks (GAN)
+
+### Purpose
+GANs are **Generative Models** designed to create new, synthetic data samples that are indistinguishable from a target distribution (e.g., generating realistic human faces).
+
+### Architecture
+GANs consist of two neural networks playing a **Zero-Sum Game**:
+*   **Generator ($G$):** Takes random noise $z$ and transforms it into a fake data sample $G(z)$.
+*   **Discriminator ($D$):** A binary classifier that determines if a sample is "Real" (from the dataset) or "Fake" (from the Generator).
+
+### Intuition
+The Generator acts as a "counterfeiter," trying to produce realistic fakes, while the Discriminator acts as "police," trying to detect them. As they train simultaneously, the Generator becomes better at creating realism, and the Discriminator becomes better at detection, eventually reaching a **Nash Equilibrium**.
+
+### Loss Function
+The training is framed as a **Minimax** objective:
+
+$$
+\begin{alignat*}{4}
+&& \min_{G} \max_{D} V(D, G) &= \mathbb{E}_{x \sim p_{data}(x)}[\log D(x)] + \mathbb{E}_{z \sim p_{z}(z)}[\log(1 - D(G(z)))] &&
+\end{alignat*}
+$$
+
+> **Tutor Insight:** 
+> * **AE vs. SOM:** Use AE when you need a continuous latent space for downstream tasks (like Deep Learning features). Use SOM when the primary goal is human-readable visualization of clusters on a 2D map.
+> * **GAN Stability:** Unlike AE, GANs are notoriously difficult to train because $D$ and $G$ must improve at a similar pace. If $D$ becomes too perfect too quickly, the gradient for $G$ vanishes, and learning stops.
