@@ -103,6 +103,36 @@ GANs consist of two neural networks playing a **Zero-Sum Game**:
 *   **Generator ($G$):** A differentiable function that transforms random noise $z$ into a synthetic sample $G(z)$.
 *   **Discriminator ($D$):** A binary classifier that outputs a probability $D(x)$ representing the likelihood that $x$ came from the real data distribution rather than $G$.
 
+```mermaid
+graph LR
+    subgraph Latent_Space
+        Z[Random Noise: z]
+    end
+
+    subgraph Networks
+        G[Generator: G]
+        D[Discriminator: D]
+    end
+
+    subgraph Data_Sources
+        Real[Real Dataset: p_data]
+    end
+
+    Z --> G
+    G -- "Fake Sample: G(z)" --> D
+    Real -- "Real Sample: x" --> D
+
+    D -- "D(x) / D(G(z))" --> Out{Classification}
+    
+    Out -- "Feedback to D" --> D
+    Out -- "Feedback to G" --> G
+
+    style G fill:#bbdefb,stroke:#1976d2,stroke-width:2px
+    style D fill:#ffcdd2,stroke:#d32f2f,stroke-width:2px
+    style Out fill:#fff9c4,stroke:#fbc02d
+```
+
+
 ### Intuition
 The Generator acts as a "counterfeiter," trying to produce realistic fakes, while the Discriminator acts as "police," trying to detect them. As they train simultaneously, the Generator becomes better at creating realism, and the Discriminator becomes better at detection. Ideally, the system reaches a **Nash Equilibrium** where $D(x) = 0.5$, meaning the Discriminator can no longer distinguish real from fake.
 
