@@ -96,37 +96,18 @@ where $\eta(t)$ is the learning rate and $h_{ij}(t)$ is the neighborhood functio
 ## 3. Generative Adversarial Networks (GAN)
 
 ### Purpose
-GANs are **Generative Models** designed to create new, synthetic data samples that are indistinguishable from a target distribution (e.g., generating realistic human faces).
+GANs are **Generative Models** designed to create new, synthetic data samples that are indistinguishable from a target distribution. Unlike Autoencoders, which map inputs to a latent space, GANs learn to sample from a prior distribution (noise) to generate novel data.
 
 ### Architecture
 GANs consist of two neural networks playing a **Zero-Sum Game**:
-*   **Generator ($G$):** Takes random noise $z$ and transforms it into a fake data sample $G(z)$.
-*   **Discriminator ($D$):** A binary classifier that determines if a sample is "Real" (from the dataset) or "Fake" (from the Generator).
-
-```mermaid
-graph LR
-    subgraph Training_Process
-        Z[Random Noise: z] --> G[Generator: G]
-        G -- "Fake Sample: G(z)" --> D{Discriminator: D}
-        Real[Real Data: x] --> D
-    end
-
-    subgraph Feedback_Loop
-        D -- "Classification: Real or Fake?" --> Loss[Binary Cross-Entropy Loss]
-        Loss -.->|Backprop: Update D| D
-        Loss -.->|Backprop: Update G| G
-    end
-
-    style G fill:#bbdefb,stroke:#1976d2
-    style D fill:#ffcdd2,stroke:#d32f2f
-    style Real fill:#c8e6c9
-```
+*   **Generator ($G$):** A differentiable function that transforms random noise $z$ into a synthetic sample $G(z)$.
+*   **Discriminator ($D$):** A binary classifier that outputs a probability $D(x)$ representing the likelihood that $x$ came from the real data distribution rather than $G$.
 
 ### Intuition
-The Generator acts as a "counterfeiter," trying to produce realistic fakes, while the Discriminator acts as "police," trying to detect them. As they train simultaneously, the Generator becomes better at creating realism, and the Discriminator becomes better at detection, eventually reaching a **Nash Equilibrium**.
+The Generator acts as a "counterfeiter," trying to produce realistic fakes, while the Discriminator acts as "police," trying to detect them. As they train simultaneously, the Generator becomes better at creating realism, and the Discriminator becomes better at detection. Ideally, the system reaches a **Nash Equilibrium** where $D(x) = 0.5$, meaning the Discriminator can no longer distinguish real from fake.
 
-### Loss Function
-The training is framed as a **Minimax** objective:
+### Loss Function: The Minimax Game
+The objective is modeled using Binary Cross-Entropy (BCE). The goal is to find a saddle point where $V(D, G)$ is maximized with respect to $D$ and minimized with respect to $G$.
 
 $$
 \begin{alignat*}{4}
@@ -134,6 +115,16 @@ $$
 \end{alignat*}
 $$
 
+**What is the loss measuring?**
+*   **For the Discriminator ($D$):** The loss measures its ability to correctly label real data as "1" (the first term $\log D(x)$) and generated data as "0" (the second term $\log(1 - D(G(z)))$). $D$ wants to maximize this value.
+*   **For the Generator ($G$):** The loss measures its failure to fool the Discriminator. $G$ wants to minimize the second term, which is equivalent to maximizing $D(G(z))$—making the Discriminator believe the fake data is real.
+
+**Notation Key:**
+*   $V(D, G)$: The Value function of the minimax game.
+*   $D(x)$: The Discriminator's estimate of the probability that real data instance $x$ is real.
+*   $G(z)$: The Generator's output when given noise $z$.
+*   $D(G(z))$: The Discriminator's estimate of the probability that a fake instance is real.
+*   $\mathbb{E}$: The expected value over the indicated distribution.
+
 > **Tutor Insight:** 
-> * **AE vs. SOM:** Use AE when you need a continuous latent space for downstream tasks (like Deep Learning features). Use SOM when the primary goal is human-readable visualization of clusters on a 2D map.
-> * **GAN Stability:** Unlike AE, GANs are notoriously difficult to train because $D$ and $G$ must improve at a similar pace. If $D$ becomes too perfect too quickly, the gradient for $G$ vanishes, and learning stops.
+> In practice, the Generator often suffers from "Vanishing Gradients" early in training because $D$ can easily tell the fakes are fake ($D(G(z)) \approx 0$). To fix this, researchers often train the Generator to maximize $\log D(G(z))$ instead of minimizing $\log(1 - D(G(z)))$. This provides much stronger gradients in the early stages of the game.
