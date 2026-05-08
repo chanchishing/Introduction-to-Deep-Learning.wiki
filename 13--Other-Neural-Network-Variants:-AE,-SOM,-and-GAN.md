@@ -146,8 +146,8 @@ $$
 $$
 
 **What is the loss measuring?**
-*   **For the Discriminator ($D$):** The loss measures its ability to correctly label real data as "1" (the first term $\log D(x)$) and generated data as "0" (the second term $\log(1 - D(G(z)))$). $D$ wants to maximize this value.
-*   **For the Generator ($G$):** The loss measures its failure to fool the Discriminator. $G$ wants to minimize the second term, which is equivalent to maximizing $D(G(z))$—making the Discriminator believe the fake data is real.
+*   **For the Discriminator ($D$):** The loss measures its ability to correctly label real data as "1" ( the first term $\log D(x)$ ) and generated data as "0" ( the second term $\log(1 - D(G(z)))$ ). $D$ wants to maximize this value.
+*   **For the Generator ($G$):** The loss measures its failure to fool the Discriminator. $G$ wants to minimize the second term, which is equivalent to maximizing $D(G(z))$ — making the Discriminator believe the fake data is real.
 
 **Notation Key:**
 *   $V(D, G)$: The Value function of the minimax game.
@@ -157,4 +157,4 @@ $$
 *   $\mathbb{E}$: The expected value over the indicated distribution.
 
 > **Tutor Insight:** 
-> In practice, the Generator often suffers from "Vanishing Gradients" early in training because $D$ can easily tell the fakes are fake ($D(G(z)) \approx 0$). To fix this, researchers often train the Generator to maximize $\log D(G(z))$ instead of minimizing $\log(1 - D(G(z)))$. This provides much stronger gradients in the early stages of the game.
+> In practice, the Generator often suffers from "Vanishing Gradients" early in training because $D$ can easily tell the fakes are fake ( $D(G(z)) \approx 0$ ). To fix this, researchers often train the Generator to maximize $\log D(G(z))$ instead of minimizing $\log(1 - D(G(z)))$. This provides much stronger gradients in the early stages of the game.
