@@ -13,6 +13,28 @@ An AE consists of a symmetrical structure with two main components:
 *   **Bottleneck:** The layer containing $z$, which represents the compressed information.
 *   **Decoder ($g$):** Maps the latent representation $z$ back to the original input space to produce a reconstruction $\hat{x}$.
 
+```mermaid
+graph LR
+    subgraph Encoder
+        A[Input Layer: x] --> B[Hidden Layer 1]
+        B --> C[Hidden Layer 2]
+    end
+
+    subgraph Bottleneck
+        C --> D((Latent Space: z))
+    end
+
+    subgraph Decoder
+        D --> E[Hidden Layer 3]
+        E --> F[Hidden Layer 4]
+        F --> G[Reconstructed: x̂]
+    end
+
+    style D fill:#f96,stroke:#333,stroke-width:2px
+    style A fill:#dfd
+    style G fill:#dfd
+```
+
 ### Intuition
 By forcing the network to pass information through a lower-dimensional bottleneck, the model is prevented from simply learning the identity function (memorization). It must capture the most salient features (the "signal") while discarding the "noise" to successfully reconstruct the data.
 
